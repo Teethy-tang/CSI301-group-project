@@ -1,0 +1,9 @@
+PASS emulator-5556 author_update
+PASS emulator-5558 reader_updated_copy_independent
+{"project":"fogmap-7f21f","collection":"posts","id":"verification-89ce0dd2bcec","result":"hidden"}
+PASS emulator-5556 author_cannot_unhide
+PASS emulator-5558 reader_hidden
+{"project":"fogmap-7f21f","collection":"posts","id":"verification-89ce0dd2bcec","result":"visible"}
+{"project":"fogmap-7f21f","collection":"feedbackTickets","id":"verification-89ce0dd2bcec","result":"--apply"}
+PASS emulator-5556 author_withdraw
+PASS emulator-5558 reader_withdrawn

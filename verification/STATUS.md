@@ -1,0 +1,89 @@
+# Verification status — 2026-11-28
+
+首版主要流程已实现；以下按各轮实际结果记录，内容覆盖和未实测边界在末尾单列。
+
+## 当前摘要（2026-11-28）
+
+- 最近一次实际单元测试在 2026-11-27，13 项通过。最新样式细化后构建、Lint、API 36 的 4 项 LayoutFlowTest 及小屏大字体教师信息测试通过，该轮未重复单元或云端验证。
+- 真实 Firebase 两设备共享、权限及 API 36 重启提醒等验证记录来自 2026-11-26；后续 UI 变更不等于这些检查已全量重跑。
+- 最近独立源码重建记录 `archive-build.json` 对应 2026-11-27 的教师信息与全屏图谱阶段，使用已有 SDK/Gradle 缓存；之后样式细化未再做独立源码重建。
+- 2026-11-28 用户反馈：已在 Android Studio 上进行几轮简单使用测试，认为基本功能已较完整。这是用户报告的定性反馈，未提供逐项用例或多人试用记录，不计作正式全量验收。
+- 本次只校正文档、补充一般协作背景及来源说明，未改应用代码、数据包或云端配置，未运行构建／设备／云端测试，也未重新打包现有 APK／源码 ZIP。
+
+## 初期工程与基础流程验证（2026-11-25–26）
+
+- JDK 17、Gradle Wrapper 8.13、AGP 8.13.2、SDK 36 的 Debug 构建成功。
+- BoM 35.2.0 触发 Kotlin 2.4 元数据兼容问题；34.19.0 已通过编译、单元测试、Lint。PDF 复制改为 API 26 可用的缓冲循环。
+- 内容校验通过：2 门课程、6 个 Lecture、46 个节点、49 条关系、8 份 PDF、7 个事件；校验哈希、物理页边界、引用、前置无环和历史提醒限制。
+- Firestore Emulator 11 项权限测试全部通过；真实数据库规则与 13 个复合索引已部署且 Ready。7 条审核课程事件已初始化，重复执行为 0 写入、7 跳过。
+- 现有 API 37 模拟器完成访客 Courses → DNS 搜索 → 知识点 → 关联 PDF 物理页 → Activity 重建 → 返回恢复搜索词。首次启动发现工具栏传入资源 0 崩溃，已修复并复测通过。
+- API 33 与 API 36 官方系统镜像安装并通过官方 SHA-1 校验；分别创建独立 FogMap_API33／FogMap_API36 AVD，不清除原有用户 AVD。
+- `connectedDebugAndroidTest '-Pandroid.testInstrumentationRunnerArguments.emulatorBackend=true'` 实际成功：两个版本各 6 项测试，合计 12 项，0 失败、0 跳过。覆盖 CAN201 搜索/PDF往返与 Activity 重建、AIP304 三级入口/横屏/无结果状态、Room 多文档与草稿重开隔离、本地 Auth/Firestore 两账号读写/复制/旧回调、编辑器草稿恢复/保存/放弃、实际 AlarmManager 后台通知及完成后的通知取消。
+- 发现并修复首次保存后编辑器仍引用旧缓冲的问题；增加“保存后再次编辑并保存”的断言，两个版本各 3 项相关 UI 测试复测通过。当时 `assembleDebug testDebugUnitTest lintDebug` 通过，10 项单元测试无失败。
+- API 33 的 720×1280、320 dpi、字体 140% 组合走通两课程学习测试。人工查看截图后，将 PDF 高度按可用屏幕和字体自适应，使翻页和缩放控件在小屏可见；修正系统栏重复留白及 API 26 导航栏兼容处理。必要截图保存在 `screenshots/`。
+- 另一干净源码目录 `assembleDebug testDebugUnitTest lintDebug --offline` 成功：排除 raw、原构建产物、本机配置和 Firebase 配置，使用已安装 SDK 与已有 Gradle 依赖缓存。这证明源码目录独立可重建，不代表全新网络环境重新下载依赖已验证。
+- APK 审核含 8 份实际引用的审核 PDF，无原始课件目录；校验值及清单见 `apk-audit.json`。当前 APK 含实际 Firebase 客户端配置；配置文件留在本机且被 Git 忽略。
+
+以上账号均为自动测试生成，不是真实用户试用记录。下面的真实云端结果使用实际 fogmap-7f21f 项目，与本机 Emulator 结果分开记录。
+
+
+## 真实云端与恢复回归（2026-11-26）
+
+- API 33 作者设备 + API 36 读者设备：8 个 `LiveBackendTest` 分阶段检查通过。实际注册后退出再登录、新账号本机为空；同 ID 发布重试仍为 revision 1；另一设备读取并重映射复制 ID；私人修改不自动更新公开内容，主动更新后原副本不变；作者撤回后公开列表消失而副本保留。
+- 真实服务拒绝访客读分享、他人修改、伪造作者及作者解除维护者下架；公开课程事件访客可读。IAM 维护者下架/恢复及工单处理已实际执行，工单仅提交者可读。测试公开分享已撤回，工单已 resolved。
+- API 36 `LiveCommunityUiTest` 通过实际页面的预览、发布确认、收藏、复制、取消收藏、撤回。发现 Firebase 空昵称使规则拒绝发布，补充默认昵称及客户端非空校验后复测通过。
+- API 36 关闭 Wi-Fi 与移动数据后：两课程搜索、PDF 往返、Activity 重建和私人编辑共 3 项通过；离线发布明确拒绝，恢复网络后服务端确认没有自动创建分享，另 1 项通过。测试后已恢复设备网络。
+- `RecoveryUiTest` 2 项通过：用 Executor 屏障让保存跨越 Activity 重建，确认正式 revision 和再次编辑保存正确；主动损坏可重建的 PDF 缓存，确认错误后重试从内置原件恢复到正确物理页。修复不删除私人文档或原始课件。
+- 最新 `assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug` 成功，11 项单元测试通过；覆盖空昵称拒绝与无效公共事件的提前过滤。提醒接收器改为等待异步重建结束后再 finish。
+
+## 重试、系统提醒与交付
+
+- API 36 的发布预览先保存不可变快照和请求 ID，旋转后仍使用原请求。发布按钮通过网络预检后，用 Executor 屏障在网络请求前关闭 Wi-Fi/移动数据；页面显示待确认/重试，重建页面、恢复网络并查询后成功发布。断言该原稿仅有一个发布请求，最终收藏、复制和撤回仍通过。这里没有模拟“服务端已提交但确认包恰好丢失”；该边界由真实同 ID 重试与版本检查覆盖部分风险。
+- API 36 实际 `adb reboot` 后，由针对测试 APK 自身的独立 Instrumentation 观察系统通知，未启动/强停被测 App 来伪造调度。通知真实出现，点击打开对应事项；随后确认 Room delivered 记录和未保存草稿恢复，分别通过。截图见 `screenshots/notification-open-event-api36.png`。
+- API 36 撤销通知权限后无闹钟且日程可用；重新授权后改期使用 revision 2 的唯一身份、旧身份被取消；取消事件移除调度；退出清理通知并拒绝旧 UID/会话回调，全部通过。API 33/36 正常后台与完成取消的早期测试另见上文。
+- 重启验收曾受测试进程强停、模拟器从锁屏启动而被判为 never-used、以及长时间暂停后系统时钟陈旧影响；修正独立观察器、正常前台启动和时钟前置检查后通过。API 33 后续 AVD 无法响应系统命令，最新重启验收使用 API 36，不声称 API 33 同项复测通过。没有清空任何账号数据库或原始材料。
+- `tools/verify_device_lifecycle.ps1` 保存上述重启/拒绝/改期取消/退出顺序；只允许专用 emulator 和 verification ID，实际运行参数见 README。工具的复现脚本由同一组已执行命令整理，未另重复整套慢速重启。
+- 最终源码 ZIP 已解压到全新目录，包含实际 Android Firebase 客户端配置，`assembleDebug testDebugUnitTest lintDebug --offline` 全部成功（11 项单元测试）；结果见 `archive-build.json`。另一次排除客户端配置的独立源码构建也通过。两次均使用现有 SDK/Gradle 缓存，不代表新网络下的依赖下载被重新验证。
+- 最终 API 36 退出账号后的访客两课程流程与损坏 PDF 缓存重试共 3 项再次通过。
+- 早期 `live-tail.log` 的工单工具输出字段误打印为 `--apply`，服务端实际状态已由 `reader_withdrawn` 测试断言为 resolved；工具的显示错误已修复，原始日志不篡改。
+
+## 界面整理与筛选回归（2026-11-27）
+
+- Courses 首页仅保留两个课程入口，版本与覆盖说明移入课程信息页。课程先显示基本信息及真实参考日程，点击学习按钮后进入图谱；搜索仍直接可用。没有把参考稿的示例日期、教师或课表导入正式内容。
+- 共用卡片、标题、正文、辅助文字、分隔线、按钮与间距已统一；知识点列表分开 Lecture 元信息和解释，图谱操作说明可展开。个人连接、社区正文/预览、反馈与设置同步整理；纯文字分享不再显示空图谱。
+- Schedule 增加课程与类别组合筛选（全部、考核、教学、个人），用 SavedStateHandle 保存。事件标题右侧显示带色点的文字状态，课程、时间、提醒说明分别成行。来源状态、个人状态、历史提醒限制保持原语义。
+- 设备测试发现课程源异步刷新会重建筛选控件、打断点击，已改为只刷新事件列表。筛选在 Activity 重建及事件详情返回后保留；无结果与重置入口可用。
+- 最终 `assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug` 成功；13 项单元测试全部通过（含新增组合筛选规则），Lint 无错误，仍有非阻断警告。
+- API 36 默认屏幕完成 2 项布局/筛选测试；720×1280、320 dpi、140% 字体完成 4 项布局与学习流程测试，均无失败。覆盖课程信息先行、筛选/重建/返回、CAN201 搜索与 PDF 往返、AIP304 横屏搜索。查看实际截图后修正大字体筛选文字断行和搜索提示截断；测试结束恢复屏幕、密度与字体设置。
+- 最新 APK 已覆盖安装到 FogMap_API36，未清除本机账号数据。本轮没有重复真实 Firebase 发布、通知重启或 API 33 全套回归；这些能力的历史证据见上文，不能将本轮界面测试当作新的全套验收。
+- 截图见 `screenshots/layout-2026-11-27/`；构建和设备原始日志见 `logs/layout-*.log`。源码 ZIP 的最新独立重建结果见 `archive-build.json`。
+
+## 教师信息分组与全屏图谱（2026-11-27）
+
+- 核对 CAN201、AIP304 Handbook 物理第 1 页的表格，逐人保存姓名、Office hour、Office 与来源。CAN201 两位教师各自一张卡，AIP304 一张；保留历史版本/当前适用性及署名冲突提示。Lecture 与 Lab / Tutorial 单列，未确认的时间与教室显示待确认。基本信息字段为 schemaVersion 1 的兼容扩展，包 datasetVersion 为 2，没有改变稳定课程 ID 或私人数据库。
+- 课程、Lecture、知识点局部图新增全屏入口；使用同一 GraphView，隐藏底部导航，保留平移、缩放、聚焦与列表跳转，工具栏返回和退出按钮均回原页面。只通过 ID、范围和视口传递状态；Activity 重建及退出全屏保留视口。
+- 内容校验通过：2 包、46 节点、49 关系、8 PDF；新增逐人信息与来源检查。`assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug` 成功，13 项单元测试通过，Lint 0 错误。
+- API 36 默认屏幕 6 项设备测试通过（教师办公室/时间归属、全屏进入/退出/Activity 重建/列表跳转、日程筛选、两课程搜索/PDF/横屏学习流程）。720×1280、320 dpi、140% 字体下 4 项 LayoutFlowTest 通过，并查看教师卡片与全屏图谱截图；结束后恢复设备显示设置。
+- 新 APK 覆盖安装保留本机数据；源码包独立重建结果见 `archive-build.json`。本次没有重新验证云端共享及后台提醒。截图在 `screenshots/staff-graph-2026-11-27/`，原始日志在 `logs/staff-graph-*.log`。
+
+## Course information 容器调整（2026-11-27）
+
+- 根据进一步反馈，将学期、逐人教师信息及教学安排合并到同一个 Course information 卡片；教师姓名、各自的 Office hour／Office 按顺序分组，教师之间用分隔线区分，重复的来源提示只显示一次。Course schedule 继续使用独立卡片。无数据格式或业务逻辑改动。
+- `assembleDebug assembleDebugAndroidTest lintDebug` 成功；API 36 的 4 项 LayoutFlowTest 最终全部通过，检查了实际截图。首轮教师测试有一次入口等待超时，单独复测通过；教师布局测试改为直接进入目标课程，课程卡片点击导航仍由另一条既有测试覆盖，完整复测通过。
+- 本次未重复单元、云端或独立源码目录构建；这些历史结果见前文。当前 APK 与源码 ZIP 已重新打包，安装更新保留本机数据。日志 `logs/course-info-group-*.log`，截图 `screenshots/course-info-group/`。
+
+## 内容与尚未实测的边界
+
+最新视觉细化（2026-11-27）：Course information 卡片标题 21sp 粗体；分组标题 13sp 蓝色 medium；教师姓名 15sp medium；正文 14sp；字段标签及来源备注 12sp。各教师信息使用淡蓝背景、统一内边距，多天 Office hour 明确分行；仍位于同一 Course information 外框，Course schedule 独立展示。仅修改显示样式及对应既有测试的换行匹配。构建与 Lint 成功（0 错误）；API 36 的 4 项 LayoutFlowTest 全部通过，小屏 720×1280 / 320 dpi / 140% 字体的教师信息测试通过，并检查实际截图。证据见 `logs/course-hierarchy-*.log` 和 `screenshots/course-hierarchy/`；本轮未重新运行单元、云端或独立源码构建。
+
+- CAN201 Lecture 3–5 与 AIP304 Lecture 1–3 只有标明覆盖范围的真实内容样例。完整课程整理、独立人工复核、AIP304 编号冲突和两门课当前学期日程仍待核实；历史及未知日期不建立活动提醒。
+- 已使用 API 33/36 官方模拟器和真实 Firebase 服务；学校指定实体手机、多人正式试用及密码重置邮件的收件箱投递尚未验证；已有用户简单使用反馈见顶部摘要。
+- 各厂商节电/强停限制和精确到网络确认包丢失的故障注入没有穷尽。App 使用非精确提醒并在重新打开时校正，不承诺强停后仍能准时通知。[Android 后台限制](https://developer.android.com/topic/performance/background-optimization)。
+
+开发临时日志存放在忽略的 `tmp/`；关键通过日志的副本在 `verification/logs/`，正式摘要和必要截图保留在本目录。上述验证与文档整理阶段未创建远程仓库或推送，也未制作报告／视频或提交到 LMO；后续仓库建立另记如下。
+
+## GitHub 仓库建立（2026-11-28）
+
+按用户请求建立 [Teethy-tang/CSI301-group-project](https://github.com/Teethy-tang/CSI301-group-project) 私有仓库，以 `main` 保存当前版本。首次上传范围包含工程、审核课程资源、后端规则与索引、测试及文档；排除 raw、构建缓存、AVD、本机路径、Firebase 客户端配置和登录凭据。仓库访问权限与 Firebase 控制台权限分别管理，推送源码不会部署云端规则或改动已有服务。
+
+本轮检查了上传文件清单与凭据匹配；应用实现没有改动，沿用上述构建与设备验证记录，未重新运行应用或云端测试。

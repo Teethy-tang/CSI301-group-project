@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <instrumentation android:name="edu.xjtlu.csi301.fogmap.FogMapTestRunner"
+        android:targetPackage="edu.xjtlu.csi301.fogmap" />
+    <!-- Observes notification UI without force-stopping the application under test. -->
+    <instrumentation android:name="edu.xjtlu.csi301.fogmap.ObserverRunner"
+        android:targetPackage="edu.xjtlu.csi301.fogmap.test" android:functionalTest="true" />
+</manifest>

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "aip304-2026-materials:event-analysis",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "title": "Algorithm Analysis Assignment",
+    "type": "coursework_deadline",
+    "startAt": null,
+    "endAt": null,
+    "dateOnly": "2026-10-28",
+    "zoneId": "Asia/Shanghai",
+    "timeStatus": "date_only",
+    "location": null,
+    "scopeStatus": "unknown",
+    "scopeLectureIds": [],
+    "scopeNodeIds": [],
+    "sourceRefs": [
+      {
+        "materialId": "aip304-2026-materials:handbook",
+        "pageNumber": 4,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "sourceRevision": 1,
+    "sourceStatus": "active",
+    "datasetKind": "reference",
+    "updatedAt": "2026-11-25T12:00:00+08:00"
+  },
+  {
+    "id": "aip304-2026-materials:event-lab",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "title": "Lab Report",
+    "type": "coursework_deadline",
+    "startAt": null,
+    "endAt": null,
+    "dateOnly": "2026-12-07",
+    "zoneId": "Asia/Shanghai",
+    "timeStatus": "date_only",
+    "location": null,
+    "scopeStatus": "unknown",
+    "scopeLectureIds": [],
+    "scopeNodeIds": [],
+    "sourceRefs": [
+      {
+        "materialId": "aip304-2026-materials:handbook",
+        "pageNumber": 4,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "sourceRevision": 1,
+    "sourceStatus": "active",
+    "datasetKind": "reference",
+    "updatedAt": "2026-11-25T12:00:00+08:00"
+  },
+  {
+    "id": "aip304-2026-materials:event-final",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "title": "Written Examination",
+    "type": "final_exam",
+    "startAt": null,
+    "endAt": null,
+    "dateOnly": null,
+    "zoneId": "Asia/Shanghai",
+    "timeStatus": "unknown",
+    "location": null,
+    "scopeStatus": "unknown",
+    "scopeLectureIds": [],
+    "scopeNodeIds": [],
+    "sourceRefs": [
+      {
+        "materialId": "aip304-2026-materials:handbook",
+        "pageNumber": 5,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "sourceRevision": 1,
+    "sourceStatus": "active",
+    "datasetKind": "reference",
+    "updatedAt": "2026-11-25T12:00:00+08:00"
+  }
+]

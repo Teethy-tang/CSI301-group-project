@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-27",
+  "apkSha256": "b0971ab3cfabf76df020f436770c43aae136383a12221436a9a3d7e013d038bd",
+  "apkBytes": 34150806,
+  "pdfCount": 8,
+  "bundledPdfs": [
+    "assets/courses/AIP304/pdf/handbook.pdf",
+    "assets/courses/AIP304/pdf/lecture-01.pdf",
+    "assets/courses/AIP304/pdf/lecture-02.pdf",
+    "assets/courses/AIP304/pdf/lecture-03.pdf",
+    "assets/courses/CAN201/pdf/handbook.pdf",
+    "assets/courses/CAN201/pdf/lecture-03.pdf",
+    "assets/courses/CAN201/pdf/lecture-04.pdf",
+    "assets/courses/CAN201/pdf/lecture-05.pdf"
+  ],
+  "rawCourseEntries": []
+}

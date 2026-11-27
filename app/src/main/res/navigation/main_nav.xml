@@ -1,0 +1,13 @@
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/main_nav" app:startDestination="@id/courses">
+    <fragment android:id="@+id/courses" android:name="edu.xjtlu.csi301.fogmap.ui.course.CoursesFragment" android:label="@string/courses" />
+    <fragment android:id="@+id/study" android:name="edu.xjtlu.csi301.fogmap.ui.course.StudyFragment" android:label="@string/courses" />
+    <fragment android:id="@+id/fullscreen_graph_page" android:name="edu.xjtlu.csi301.fogmap.ui.graph.FullscreenGraphFragment" android:label="@string/graph_title" />
+    <fragment android:id="@+id/reader" android:name="edu.xjtlu.csi301.fogmap.ui.reader.ReaderFragment" android:label="@string/sources" />
+    <fragment android:id="@+id/personal" android:name="edu.xjtlu.csi301.fogmap.ui.personal.PersonalFragment" android:label="@string/personal" />
+    <fragment android:id="@+id/community" android:name="edu.xjtlu.csi301.fogmap.ui.community.CommunityFragment" android:label="@string/community" />
+    <fragment android:id="@+id/schedule" android:name="edu.xjtlu.csi301.fogmap.ui.schedule.ScheduleFragment" android:label="@string/schedule" />
+    <fragment android:id="@+id/auth" android:name="edu.xjtlu.csi301.fogmap.ui.account.AuthFragment" android:label="@string/sign_in" />
+    <fragment android:id="@+id/settings" android:name="edu.xjtlu.csi301.fogmap.ui.account.SettingsFragment" android:label="@string/settings" />
+    <fragment android:id="@+id/feedback" android:name="edu.xjtlu.csi301.fogmap.ui.community.FeedbackFragment" android:label="@string/feedback" />
+    <fragment android:id="@+id/review" android:name="edu.xjtlu.csi301.fogmap.ui.course.ReviewFragment" android:label="@string/review_learning" />
+</navigation>

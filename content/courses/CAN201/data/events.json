@@ -1,0 +1,122 @@
+[
+  {
+    "id": "can201-2025-26-s1:event-cw1",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "title": "Coursework Part 1",
+    "type": "coursework_deadline",
+    "startAt": "2025-11-17T23:59:00+08:00",
+    "endAt": null,
+    "dateOnly": null,
+    "zoneId": "Asia/Shanghai",
+    "timeStatus": "confirmed",
+    "location": null,
+    "scopeStatus": "unknown",
+    "scopeLectureIds": [],
+    "scopeNodeIds": [],
+    "sourceRefs": [
+      {
+        "materialId": "can201-2025-26-s1:handbook",
+        "pageNumber": 2,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "sourceRevision": 1,
+    "sourceStatus": "active",
+    "datasetKind": "reference",
+    "updatedAt": "2026-11-25T12:00:00+08:00"
+  },
+  {
+    "id": "can201-2025-26-s1:event-test",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "title": "In-class Test",
+    "type": "in_class_test",
+    "startAt": "2025-11-21T20:00:00+08:00",
+    "endAt": null,
+    "dateOnly": null,
+    "zoneId": "Asia/Shanghai",
+    "timeStatus": "confirmed",
+    "location": null,
+    "scopeStatus": "unknown",
+    "scopeLectureIds": [],
+    "scopeNodeIds": [],
+    "sourceRefs": [
+      {
+        "materialId": "can201-2025-26-s1:handbook",
+        "pageNumber": 2,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "sourceRevision": 1,
+    "sourceStatus": "active",
+    "datasetKind": "reference",
+    "updatedAt": "2026-11-25T12:00:00+08:00"
+  },
+  {
+    "id": "can201-2025-26-s1:event-cw2",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "title": "Coursework Part 2",
+    "type": "coursework_deadline",
+    "startAt": "2025-12-12T22:00:00+08:00",
+    "endAt": null,
+    "dateOnly": null,
+    "zoneId": "Asia/Shanghai",
+    "timeStatus": "confirmed",
+    "location": null,
+    "scopeStatus": "unknown",
+    "scopeLectureIds": [],
+    "scopeNodeIds": [],
+    "sourceRefs": [
+      {
+        "materialId": "can201-2025-26-s1:handbook",
+        "pageNumber": 3,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "sourceRevision": 1,
+    "sourceStatus": "active",
+    "datasetKind": "reference",
+    "updatedAt": "2026-11-25T12:00:00+08:00"
+  },
+  {
+    "id": "can201-2025-26-s1:event-final",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "title": "Final Exam",
+    "type": "final_exam",
+    "startAt": null,
+    "endAt": null,
+    "dateOnly": null,
+    "zoneId": "Asia/Shanghai",
+    "timeStatus": "unknown",
+    "location": null,
+    "scopeStatus": "unknown",
+    "scopeLectureIds": [],
+    "scopeNodeIds": [],
+    "sourceRefs": [
+      {
+        "materialId": "can201-2025-26-s1:handbook",
+        "pageNumber": 2,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "sourceRevision": 1,
+    "sourceStatus": "active",
+    "datasetKind": "reference",
+    "updatedAt": "2026-11-25T12:00:00+08:00"
+  }
+]

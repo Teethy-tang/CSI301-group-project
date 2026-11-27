@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "bundles": [
+    "courses/CAN201",
+    "courses/AIP304"
+  ]
+}

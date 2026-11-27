@@ -1,0 +1,7 @@
+<resources>
+    <color name="course_info_title">#183552</color>
+    <color name="course_info_accent">#365E8B</color>
+    <color name="course_info_body">#293D52</color>
+    <color name="course_info_muted">#617187</color>
+    <color name="course_info_staff_surface">#F1F5FB</color>
+</resources>

@@ -1,0 +1,103 @@
+{
+  "id": "aip304",
+  "code": "AIP304",
+  "name": "Machine Learning",
+  "courseVersionId": "aip304-2026-materials",
+  "description": "Study concepts, follow their prerequisites and check the original lecture pages.",
+  "academicYear": null,
+  "semester": "SEM1",
+  "zoneId": "Asia/Shanghai",
+  "datasetKind": "reference",
+  "scheduleEnabled": false,
+  "staff": [
+    {
+      "value": "Siyue Yu",
+      "sources": [
+        {
+          "materialId": "aip304-2026-materials:handbook",
+          "pageNumber": 1,
+          "printedPageLabel": null,
+          "url": null,
+          "sourceText": null,
+          "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+        }
+      ],
+      "verificationStatus": "reviewed",
+      "note": "Handbook reference. Current applicability requires confirmation.",
+      "officeHour": {
+        "value": "Monday 14:00–18:00",
+        "sources": [
+          {
+            "materialId": "aip304-2026-materials:handbook",
+            "pageNumber": 1,
+            "printedPageLabel": null,
+            "url": null,
+            "sourceText": null,
+            "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+          }
+        ],
+        "verificationStatus": "reviewed",
+        "note": null
+      },
+      "office": {
+        "value": "SD553",
+        "sources": [
+          {
+            "materialId": "aip304-2026-materials:handbook",
+            "pageNumber": 1,
+            "printedPageLabel": null,
+            "url": null,
+            "sourceText": null,
+            "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+          }
+        ],
+        "verificationStatus": "reviewed",
+        "note": null
+      }
+    }
+  ],
+  "teachingInfo": [
+    {
+      "value": null,
+      "sources": [
+        {
+          "materialId": "aip304-2026-materials:handbook",
+          "pageNumber": 1,
+          "printedPageLabel": null,
+          "url": null,
+          "sourceText": null,
+          "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+        }
+      ],
+      "verificationStatus": "unreviewed",
+      "note": null,
+      "kind": "lecture"
+    },
+    {
+      "value": null,
+      "sources": [
+        {
+          "materialId": "aip304-2026-materials:handbook",
+          "pageNumber": 1,
+          "printedPageLabel": null,
+          "url": null,
+          "sourceText": null,
+          "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+        }
+      ],
+      "verificationStatus": "unreviewed",
+      "note": null,
+      "kind": "lab_tutorial"
+    }
+  ],
+  "sources": [
+    {
+      "materialId": "aip304-2026-materials:handbook",
+      "pageNumber": 1,
+      "printedPageLabel": null,
+      "url": null,
+      "sourceText": null,
+      "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+    }
+  ]
+}

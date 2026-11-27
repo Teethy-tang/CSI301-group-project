@@ -1,0 +1,731 @@
+[
+  {
+    "id": "aip304-2026-materials:edge-supervised-targets",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:supervised",
+    "toNodeId": "aip304-2026-materials:targets",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: The target determines which prediction task is being learned.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 28,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 32,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-features-nearest",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:features",
+    "toNodeId": "aip304-2026-materials:nearest",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: Distances are computed between feature vectors.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 30,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 33,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-nearest-knn",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:nearest",
+    "toNodeId": "aip304-2026-materials:knn",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: KNN extends one-neighbour prediction to voting.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 33,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 38,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-knn-complexity",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:knn",
+    "toNodeId": "aip304-2026-materials:complexity",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: Changing k changes the smoothness of the classifier.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 38,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 42,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-complexity-validation",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:complexity",
+    "toNodeId": "aip304-2026-materials:validation",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: Validation helps choose a suitable model complexity.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 42,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 44,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-features-linear",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:features",
+    "toNodeId": "aip304-2026-materials:linear",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: Linear regression combines numerical input features.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 30,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 4,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-targets-linear",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:targets",
+    "toNodeId": "aip304-2026-materials:linear",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: Regression uses real-valued targets.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 32,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 4,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-linear-loss",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:linear",
+    "toNodeId": "aip304-2026-materials:loss",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: The loss compares the linear prediction with the target.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 4,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 7,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-linear-matrix",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:linear",
+    "toNodeId": "aip304-2026-materials:matrix",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: The design matrix applies the same linear model to many inputs.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 4,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 10,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-linear-feature-map",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:linear",
+    "toNodeId": "aip304-2026-materials:feature-map",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: Mapped features can still be fitted by a linear model.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 4,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 19,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-loss-regularization",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:loss",
+    "toNodeId": "aip304-2026-materials:regularization",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: The regulariser augments the fitting cost.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 7,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 28,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-validation-regularization",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:validation",
+    "toNodeId": "aip304-2026-materials:regularization",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: The penalty strength is a hyperparameter.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 44,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 28,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-loss-gradient",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:loss",
+    "toNodeId": "aip304-2026-materials:gradient",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: A differentiable cost defines the direction of an update.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 7,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 32,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-gradient-rate",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:gradient",
+    "toNodeId": "aip304-2026-materials:rate",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: The rate controls the length of a gradient step.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 32,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 37,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-gradient-sgd",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:gradient",
+    "toNodeId": "aip304-2026-materials:sgd",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: SGD estimates the full gradient from sampled data.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 32,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 40,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-sgd-minibatch",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:sgd",
+    "toNodeId": "aip304-2026-materials:minibatch",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: A group of examples reduces the variance of a sampled gradient.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 40,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 41,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-features-binary",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:features",
+    "toNodeId": "aip304-2026-materials:binary",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: A linear classifier operates in a feature space.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 30,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 3,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-binary-zero-one",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:binary",
+    "toNodeId": "aip304-2026-materials:zero-one",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: Zero-one loss compares the predicted and true classes.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 3,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 14,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-binary-sigmoid",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:binary",
+    "toNodeId": "aip304-2026-materials:sigmoid",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: A linear score is transformed into a probability-like output.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 3,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 21,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-sigmoid-cross-entropy",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:sigmoid",
+    "toNodeId": "aip304-2026-materials:cross-entropy",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: The binary loss uses the predicted class probability.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 21,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 23,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-sigmoid-logistic",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:sigmoid",
+    "toNodeId": "aip304-2026-materials:logistic",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: The model uses a sigmoid of a linear score.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 21,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 24,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-cross-entropy-logistic",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:cross-entropy",
+    "toNodeId": "aip304-2026-materials:logistic",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: Cross-entropy provides the training objective.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 23,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 24,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-gradient-logistic",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:gradient",
+    "toNodeId": "aip304-2026-materials:logistic",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: Gradient descent from Lecture 2 trains the logistic model in Lecture 3.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 32,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 24,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-one-hot-softmax",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:one-hot",
+    "toNodeId": "aip304-2026-materials:softmax",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: One-hot targets identify the desired class in multiclass loss.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 31,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 34,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-cross-entropy-softmax",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:cross-entropy",
+    "toNodeId": "aip304-2026-materials:softmax",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: Multiclass cross-entropy extends the binary probability loss.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 23,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 34,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-binary-nonlinear",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:binary",
+    "toNodeId": "aip304-2026-materials:nonlinear",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: Linear boundaries cannot separate every class pattern.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 3,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 38,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-feature-map-nonlinear",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:feature-map",
+    "toNodeId": "aip304-2026-materials:nonlinear",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: Mapped features can overcome some limits of the original feature space.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 19,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 38,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  }
+]

@@ -1,0 +1,126 @@
+<resources>
+    <string name="office_hour">Office hour</string>
+    <string name="office">Office</string>
+    <string name="info_pending">To be confirmed</string>
+    <string name="lecture_arrangement">Lecture</string>
+    <string name="lab_arrangement">Lab / Tutorial</string>
+    <string name="timetable_pending">Time and classroom to be confirmed</string>
+    <string name="fullscreen_graph">Open full-screen graph</string>
+    <string name="exit_fullscreen">Exit full screen</string>
+    <string name="graph_title">Graph</string>
+    <string name="graph_items">Browse graph items</string>
+    <string name="app_name">FogMap</string>
+    <string name="default_display_name">Learner</string>
+    <string name="courses">Courses</string><string name="personal">My Understanding</string><string name="community">Community</string><string name="schedule">Schedule</string>
+    <string name="settings">Account and settings</string><string name="back">Back</string><string name="loading">Loading…</string><string name="retry">Retry</string><string name="cancel">Cancel</string><string name="close">Close</string>
+    <string name="load_error">Content could not be loaded. %1$s</string>
+    <string name="course_intro">Find your next step in understanding.</string>
+    <string name="course_subtitle">Explore the course structure, follow prerequisites and return to the original slides.</string>
+    <string name="version_coverage">%1$s · %2$s</string>
+    <string name="reference">Reference material</string><string name="demo">Demo</string>
+    <string name="search_hint">Search names, aliases or explanations</string>
+    <string name="search_scope">Search scope: %1$s</string><string name="whole_course">Search whole course</string>
+    <string name="no_results">No matching knowledge points. Try another keyword or clear the search to browse.</string>
+    <string name="enter_learning">Explore course graph</string><string name="course_info">Course information</string>
+    <string name="lecture_format">Lecture %1$d · %2$s</string><string name="overview">Course overview</string>
+    <string name="open_slides">Open lecture slides</string><string name="view_source">Read original PDF</string>
+    <string name="source_format">%1$s · physical page %2$d</string><string name="select_source">Choose a source</string>
+    <string name="explanation">Explanation</string><string name="examples">Example</string><string name="sources">Sources</string><string name="relations">Connections and reasons</string>
+    <string name="prerequisite">Prerequisite</string><string name="related">Related concept</string><string name="learning_order">My learning order</string>
+    <string name="edge_format">%1$s → %2$s\n%3$s\n%4$s</string>
+    <string name="editorial">Editorial learning explanation based on the cited sources. Examples and suggested prerequisite reasons are not teacher quotations.</string>
+    <string name="directory">Knowledge points</string><string name="graph_hint">Tap a node · drag background to pan · pinch to zoom. Solid arrows: prerequisites. Dashed lines: related concepts.</string>
+    <string name="structure_hint">Lecture structure. These cards are not prerequisite relationships.</string>
+    <string name="focus">Focus graph</string><string name="expand">Expand neighbours</string><string name="collapse">One-hop view</string>
+    <string name="graph_accessibility">Knowledge graph. Use the list below for all nodes and relationships.</string>
+    <string name="missing_content">This content is unavailable in the installed course version.</string>
+    <string name="page_format">Page %1$d of %2$d</string><string name="previous">Previous</string><string name="next">Next</string><string name="jump">Go to page</string><string name="page_number">Physical page number</string>
+    <string name="invalid_page">Enter a page between 1 and %1$d.</string><string name="zoom_in">Zoom in</string><string name="zoom_out">Zoom out</string><string name="reset_zoom">Fit page</string>
+    <string name="pdf_error">This PDF could not be opened. %1$s</string><string name="page_nodes">Knowledge points on this page</string>
+    <string name="sign_in">Sign in</string><string name="sign_out">Sign out</string><string name="register">Create account</string><string name="reset_password">Reset password</string>
+    <string name="email">Email</string><string name="password">Password</string><string name="display_name">Public display name</string>
+    <string name="auth_needed">Sign in to use your private local content and community features. Course reading remains available without an account.</string>
+    <string name="cloud_missing">Cloud services are not configured in this build. Add the Firebase client configuration and rebuild. Guest courses and PDFs remain available.</string>
+    <string name="not_implemented">This feature is still in development. No data has been saved or published.</string>
+    <string name="choose_course">Choose a course</string><string name="local_only">Private content stays on this device. Signing in does not provide a cloud backup or restore after uninstalling.</string>
+    <string name="empty_personal">No personal documents yet. Create one or copy a course concept.</string><string name="new_document">New understanding</string><string name="copy_preset">Copy to My Understanding</string>
+    <string name="save">Save</string><string name="discard">Discard</string><string name="keep_editing">Keep editing</string><string name="delete">Delete</string><string name="edit">Edit</string>
+    <string name="title">Title</string><string name="overall">Overall explanation</string><string name="saved">Saved on this device.</string><string name="draft_saved">Draft saved on this device. Explicitly save to update the document.</string>
+    <string name="unsaved_title">Save your changes?</string><string name="unsaved_body">Save the document, discard this draft, or continue editing.</string>
+    <string name="recover_draft">A recoverable draft exists.</string><string name="restore">Restore draft</string>
+    <string name="add_node">Add node</string><string name="add_edge">Add connection</string><string name="node_title">Node title</string><string name="node_explanation">Node explanation</string><string name="node_examples">Examples (one per line)</string><string name="node_links">Reference links (http/https, one per line)</string>
+    <string name="delete_node_body">Delete this node and its %1$d connected relationships?</string><string name="edit_hint">Tap to edit a node · drag nodes to arrange · drag background to pan. Use connections below to edit relationships.</string>
+    <string name="connection_reason">Why are these connected?</string><string name="select_start">Select a start node</string><string name="select_end">Select an end node</string><string name="select_type">Select a relationship type</string>
+    <string name="invalid_graph">This connection is invalid or creates a prerequisite cycle.</string><string name="required_title">Please enter a title.</string><string name="operation_error">The operation could not be completed: %1$s</string>
+    <string name="bookmarks">Bookmarks and learning states</string><string name="bookmark">Bookmark</string><string name="unbookmark">Remove bookmark</string><string name="mark_status">Set learning status</string>
+    <string name="status_none">No status</string><string name="status_in_progress">In progress</string><string name="status_stuck">Stuck</string><string name="status_review_later">Review later</string><string name="status_completed">Completed (self marked)</string>
+    <string name="account_format">Signed in as %1$s</string><string name="auth_success">Signed in. Private data remains local.</string><string name="reset_sent">Password reset requested. Check the account inbox if the address is registered.</string><string name="auth_invalid">Enter an email and a password of at least 6 characters.</string>
+    <string name="empty_schedule">No course events available.</string><string name="time_unknown">Time to be confirmed</string><string name="inactive_schedule">Reference schedule · reminders disabled for this course version</string><string name="source_status">Source revision %1$d · %2$s</string>
+    <string name="preview">Preview publication</string><string name="publish">Publish snapshot</string><string name="update_post">Update public snapshot</string><string name="withdraw">Withdraw public post</string><string name="my_posts">Manage my public posts</string>
+    <string name="new_event">Add personal event</string><string name="note">Personal note</string><string name="no_time">No time set</string><string name="no_course">No course</string><string name="set_time">Set date and time</string><string name="clear_time">Clear time</string><string name="complete">Mark complete</string><string name="cancel_event">Cancel event</string>
+    <string name="reminder">Reminder</string><string name="reminder_off">Off</string><string name="lead_15">15 minutes before</string><string name="lead_60">1 hour before</string><string name="lead_1440">24 hours before</string>
+    <string name="notification_permission">Allow event notifications</string><string name="notification_channel">Study event reminders</string><string name="notification_description">Optional reminders for your confirmed course and personal events.</string>
+    <string name="notification_private">Open FogMap to view your event.</string><string name="reminder_inexact">Reminders use approximate system scheduling. Missing time, past reminders and inactive or conflicting events are not scheduled.</string>
+    <string name="feedback">Report a correction or concern</string><string name="feedback_reason">Describe the issue</string><string name="submit">Submit</string><string name="tickets">My feedback tickets</string>
+    <string name="empty_community">No public posts match this course and filter.</string><string name="refresh">Refresh</string><string name="load_more">Load next 20</string><string name="copy_post">Copy independent local document</string><string name="publication_pending">Awaiting server confirmation. Recheck this same request before retrying.</string><string name="publication_confirmed">Server confirmed the public snapshot.</string>
+    <string name="offline">Network unavailable. Local content is still available.</string><string name="permission_denied">The server denied this request. Check access permissions.</string><string name="revision_conflict">The public version changed. Refresh before updating; your local draft is preserved.</string>
+    <string name="clear_local">Clear all local data for this account</string><string name="clear_local_body">This permanently clears this account’s local documents, drafts, learning records and personal events. Public posts remain published; manage them separately before clearing. Other accounts are unaffected.</string>
+    <string name="delete_document_body">Delete this local document and draft? Any public snapshot and copies held by other people remain independent.</string>
+    <string name="nudge_enabled">Allow gentle reading suggestions</string><string name="stats_enabled">Record optional visit and reading statistics</string><string name="clear_stats">Clear optional statistics</string>
+    
+    <string name="conflict_time">The course time changed while you had a personal override. Reminders are paused until you choose.</string><string name="use_source">Use source time</string><string name="keep_override">Keep personal time</string><string name="override_time">Override time for me</string>
+    <string name="publication_scope">Choose nodes to publish. Only connections between selected nodes are included.</string><string name="include_overall">Include overall explanation</string><string name="public_notice">This snapshot will be visible to signed-in users. Private learning states, events and drafts are excluded.</string>
+    <string name="category_path">Learning path</string><string name="category_explanation">Explanation</string><string name="category_pitfall">Pitfall</string><string name="category_resource">Resource</string><string name="all_categories">All categories</string>
+    <string name="post_metadata">%1$s · revision %2$d · %3$s</string><string name="invalid_post">A malformed public record was skipped.</string><string name="no_records">No records yet.</string>
+    <string name="gentle_nudge">Related perspectives</string><string name="nudge_message">There are shared explanations for this knowledge point. Would you like to take a look?</string>
+    <string name="view_shares">View related shares</string><string name="skip">Skip</string><string name="disable_nudge">Turn these off</string>
+    <string name="learning_marks">My learning marks</string><string name="remove_bookmark">Remove bookmark</string><string name="learning_status">My status: %1$s</string>
+    <string name="state_none">No status</string><string name="state_in_progress">In progress</string><string name="state_stuck">Stuck here</string><string name="state_review">Review later</string><string name="state_completed">Completed (self marked)</string>
+    <string name="feedback_notice">Only your submitted report and the selected content reference are sent to the maintainer. Your private notes stay on this device.</string><string name="feedback_limit">Enter a reason of 1–4000 characters.</string><string name="my_feedback">My reports and corrections</string><string name="empty_feedback">You have not submitted any reports.</string><string name="ticket_state">Status: %1$s</string>
+    <string name="review_learning">Resume and review</string><string name="resume_learning">Resume %1$s</string><string name="bookmarked_share">Bookmarked community share</string><string name="empty_review">No saved reading positions or learning marks yet.</string>
+    <string name="reminder_note">You marked “%1$s” for attention. Open this event to revisit it.</string><string name="suggested_review">Based on your learning marks</string><string name="dismiss_note">Do not suggest this point again</string>
+    <string name="clear_feature">Clear one type of local data</string><string name="clear_positions">Reading and recent positions</string><string name="clear_marks">Bookmarks and learning marks</string><string name="clear_documents">Personal documents and drafts</string><string name="clear_events">Personal events and reminder preferences</string>
+    <string name="reverse_edge">Reverse direction</string><string name="source_refreshed">Course events checked: %1$s</string><string name="source_cached">Showing the last available course event source.</string>
+    <string name="notes_enabled">Add one relevant learning note to event reminders</string>
+    <string name="pdf_revision_changed">This PDF was updated. Open the current version from page 1.</string>
+    <string name="edit_note">Edit private event note</string>
+    <string name="report_connection">Report this connection</string>
+    <string name="search_short">Search concepts</string>
+    <string name="academic_period">Academic period</string>
+    <string name="teaching_staff">Teaching staff</string>
+    <string name="timetable">Teaching arrangements</string>
+    <string name="course_schedule">Course schedule</string>
+    <string name="reference_schedule_notice">Dates from the course materials. Current-semester arrangements remain to be confirmed.</string>
+    <string name="view_course_schedule">View course schedule</string>
+    <string name="content_sources">Content and sources</string>
+    <string name="coverage">Content coverage</string>
+    <string name="course_version">Course version</string>
+    <string name="lectures">Lectures</string>
+    <string name="graph_guide">Graph guide</string>
+    <string name="graph_gestures">Tap a node to select it.\nDrag the background to pan.\nPinch with two fingers to zoom.</string>
+    <string name="solid_arrow">Solid arrow · prerequisite → target</string>
+    <string name="dashed_line">Dashed line · related concepts</string>
+    <string name="dash_dot_arrow">Dash-dot arrow · personal learning sequence</string>
+    <string name="explanation_source">About this explanation</string>
+    <string name="open_connected">Open connected concept</string>
+    <string name="filter_course">Course</string>
+    <string name="filter_all_courses">All courses</string>
+    <string name="filter_all_events">All events</string>
+    <string name="filter_assessment">Assessments</string>
+    <string name="filter_teaching">Teaching</string>
+    <string name="filter_personal">Personal</string>
+    <string name="filter_no_results">No events match these filters.</string>
+    <string name="event_active">Active</string>
+    <string name="event_cancelled">Cancelled</string>
+    <string name="event_completed">Completed</string>
+    <string name="event_conflict">Time conflict</string>
+    <string name="event_historical">Reference course · reminders disabled</string>
+    <string name="event_reminder_off">Reminder off</string>
+    <string name="event_reminder_on">Reminder enabled</string>
+    <string name="event_date">Date and time</string>
+    <string name="event_source">Source</string>
+    <string name="event_source_course">Course materials</string>
+    <string name="event_source_personal">Personal event</string>
+    <string name="schedule_help">About reminders</string>
+    <string name="filter_clear">Reset filters</string>
+</resources>

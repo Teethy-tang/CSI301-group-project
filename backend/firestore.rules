@@ -1,0 +1,69 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function maintainer() { return signedIn() && request.auth.token.get('maintainer', false) == true; }
+    function shortString(s, limit) { return s is string && s.size() > 0 && s.size() <= limit; }
+    function post(d, id) {
+      return d.keys().hasOnly(['id','authorUid','authorDisplayName','courseId','courseVersionId','category','title','linkedLectureIds','linkedNodeIds','payload','origin','revision','publicationStatus','moderationStatus','createdAt','updatedAt','schemaVersion','datasetKind'])
+        && d.keys().hasAll(['id','authorUid','authorDisplayName','courseId','courseVersionId','category','title','linkedLectureIds','linkedNodeIds','payload','revision','publicationStatus','moderationStatus','createdAt','updatedAt','schemaVersion','datasetKind'])
+        && d.id == id && shortString(d.authorUid,128) && shortString(d.authorDisplayName,100)
+        && shortString(d.courseId,100) && shortString(d.courseVersionId,150) && shortString(d.title,200)
+        && d.category in ['path','explanation','pitfall','resource'] && d.datasetKind in ['reference','demo']
+        && d.schemaVersion == 1 && d.revision is int && d.revision >= 1
+        && d.publicationStatus in ['published','withdrawn'] && d.moderationStatus in ['visible','hidden']
+        && d.linkedLectureIds is list && d.linkedLectureIds.size() <= 100
+        && d.linkedNodeIds is list && d.linkedNodeIds.size() <= 100
+        && d.payload is map && d.payload.keys().hasOnly(['overallExplanation','nodes','edges'])
+        && d.payload.keys().hasAll(['overallExplanation','nodes','edges'])
+        && d.payload.overallExplanation is string && d.payload.overallExplanation.size() <= 20000
+        && d.payload.nodes is list && d.payload.nodes.size() <= 100
+        && d.payload.edges is list && d.payload.edges.size() <= 300
+        && d.createdAt is timestamp && d.updatedAt == request.time;
+    }
+    match /posts/{id} {
+      // Missing IDs can be checked by authenticated clients to reconcile a pending publication.
+      allow get: if signedIn() && (!exists(/databases/$(database)/documents/posts/$(id)) || resource.data.authorUid == request.auth.uid || maintainer() || (resource.data.publicationStatus == 'published' && resource.data.moderationStatus == 'visible'));
+      allow list: if signedIn() && (resource.data.authorUid == request.auth.uid || maintainer() || (resource.data.publicationStatus == 'published' && resource.data.moderationStatus == 'visible'));
+      allow create: if signedIn() && post(request.resource.data,id) && request.resource.data.authorUid == request.auth.uid && request.resource.data.revision == 1 && request.resource.data.publicationStatus == 'published' && request.resource.data.moderationStatus == 'visible' && request.resource.data.createdAt == request.time;
+      allow update: if signedIn() && (
+        (resource.data.authorUid == request.auth.uid && post(request.resource.data,id)
+          && request.resource.data.authorUid == resource.data.authorUid
+          && request.resource.data.courseId == resource.data.courseId
+          && request.resource.data.courseVersionId == resource.data.courseVersionId
+          && request.resource.data.datasetKind == resource.data.datasetKind
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.moderationStatus == resource.data.moderationStatus
+          && request.resource.data.revision == resource.data.revision + 1)
+        || (maintainer() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['moderationStatus','updatedAt']) && request.resource.data.moderationStatus in ['visible','hidden'] && request.resource.data.updatedAt == request.time));
+      allow delete: if false;
+    }
+    match /feedbackTickets/{id} {
+      allow get: if signedIn() && (!exists(/databases/$(database)/documents/feedbackTickets/$(id)) || resource.data.reporterUid == request.auth.uid || maintainer());
+      allow list: if signedIn() && (resource.data.reporterUid == request.auth.uid || maintainer());
+      allow create: if signedIn() && request.resource.data.keys().hasOnly(['id','reporterUid','targetKind','targetId','courseVersionId','reason','status','resolution','createdAt','updatedAt'])
+        && request.resource.data.id == id && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.targetKind in ['preset_node','preset_edge','post','course_event']
+        && shortString(request.resource.data.targetId,200) && shortString(request.resource.data.courseVersionId,150)
+        && shortString(request.resource.data.reason,4000) && request.resource.data.status == 'open'
+        && request.resource.data.get('resolution',null) == null
+        && request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time;
+      allow update: if maintainer() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','resolution','updatedAt'])
+        && request.resource.data.status in ['open','in_review','resolved','dismissed']
+        && (request.resource.data.resolution == null || request.resource.data.resolution is string && request.resource.data.resolution.size() <= 4000)
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+    match /courseEvents/{id} {
+      allow read: if true;
+      // Maintainers use the IAM-controlled Firebase/Google Cloud console. No app-side source writes.
+      allow write: if false;
+    }
+    match /profiles/{uid} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.auth.uid == uid && request.resource.data.keys().hasOnly(['displayName','updatedAt']) && shortString(request.resource.data.displayName,100) && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

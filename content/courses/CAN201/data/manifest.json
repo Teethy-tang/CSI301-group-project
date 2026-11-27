@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "datasetVersion": 2,
+  "courseId": "can201",
+  "courseVersionId": "can201-2025-26-s1",
+  "datasetKind": "reference",
+  "academicYear": "2025/26",
+  "semester": "SEM1",
+  "updatedAt": "2026-11-27T12:00:00+08:00",
+  "files": [
+    "course.json",
+    "lectures.json",
+    "nodes.json",
+    "edges.json",
+    "materials.json",
+    "events.json"
+  ],
+  "coverage": {
+    "lectureIds": [
+      "can201-2025-26-s1:l03",
+      "can201-2025-26-s1:l04",
+      "can201-2025-26-s1:l05"
+    ],
+    "nodeCount": 22,
+    "description": "22 reviewed starter concepts across Lectures 3, 4, 5. Full course coverage and an independent human review remain pending.",
+    "isCompleteCourse": false
+  }
+}

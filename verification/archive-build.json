@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-27",
+  "scope": "staff cards and fullscreen graph",
+  "exitCode": 0,
+  "firebaseClientConfigIncluded": true,
+  "cleanExtractedArchive": true,
+  "dependencyCache": "existing SDK and Gradle cache",
+  "commands": [
+    "assembleDebug",
+    "testDebugUnitTest",
+    "lintDebug",
+    "--offline"
+  ]
+}

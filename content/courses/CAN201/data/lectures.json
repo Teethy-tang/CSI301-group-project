@@ -1,0 +1,74 @@
+[
+  {
+    "id": "can201-2025-26-s1:l03",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureNumber": 3,
+    "teachingWeek": null,
+    "title": "Application Layer: DNS and Sockets",
+    "summary": "Selected concepts from Lecture 3; see the full source PDF for the complete lecture.",
+    "displayOrder": 3,
+    "materialIds": [
+      "can201-2025-26-s1:slides-l03"
+    ],
+    "verificationStatus": "reviewed",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 1,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ]
+  },
+  {
+    "id": "can201-2025-26-s1:l04",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureNumber": 4,
+    "teachingWeek": null,
+    "title": "Transport Layer: UDP and Reliability",
+    "summary": "Selected concepts from Lecture 4; see the full source PDF for the complete lecture.",
+    "displayOrder": 4,
+    "materialIds": [
+      "can201-2025-26-s1:slides-l04"
+    ],
+    "verificationStatus": "reviewed",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 1,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ]
+  },
+  {
+    "id": "can201-2025-26-s1:l05",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureNumber": 5,
+    "teachingWeek": null,
+    "title": "Transport Layer: Pipelining and TCP",
+    "summary": "Selected concepts from Lecture 5; see the full source PDF for the complete lecture.",
+    "displayOrder": 5,
+    "materialIds": [
+      "can201-2025-26-s1:slides-l05"
+    ],
+    "verificationStatus": "reviewed",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 1,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ]
+  }
+]

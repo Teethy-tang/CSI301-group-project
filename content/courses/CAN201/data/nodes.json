@@ -1,0 +1,718 @@
+[
+  {
+    "id": "can201-2025-26-s1:dns",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l03",
+    "title": "Domain Name System",
+    "aliases": [
+      "DNS",
+      "域名系统"
+    ],
+    "keywords": [
+      "DNS",
+      "域名系统"
+    ],
+    "summary": "DNS resolves names using a distributed database and an application-layer protocol.",
+    "explanation": "DNS resolves names using a distributed database and an application-layer protocol. A host name and an IP address serve different purposes.",
+    "examples": [
+      "A browser can resolve a server name before contacting its IP address."
+    ],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 11,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 0,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:dns-hierarchy",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l03",
+    "title": "DNS hierarchy",
+    "aliases": [
+      "Root DNS",
+      "TLD",
+      "域名层次"
+    ],
+    "keywords": [
+      "Root DNS",
+      "TLD",
+      "域名层次"
+    ],
+    "summary": "Root, top-level-domain and authoritative name servers divide responsibility for the DNS namespace.",
+    "explanation": "Root, top-level-domain and authoritative name servers divide responsibility for the DNS namespace. A resolver can follow referrals to the authoritative answer.",
+    "examples": [
+      "For a .com name, a root referral leads towards .com and then the authoritative domain."
+    ],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 14,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 1,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:dns-cache",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l03",
+    "title": "DNS caching",
+    "aliases": [
+      "TTL",
+      "缓存"
+    ],
+    "keywords": [
+      "TTL",
+      "缓存"
+    ],
+    "summary": "A resolver can reuse a learned mapping until its time-to-live expires.",
+    "explanation": "A resolver can reuse a learned mapping until its time-to-live expires. Cached data may be stale after a host changes its address.",
+    "examples": [
+      "Changing an address does not instantly replace every cached answer."
+    ],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 20,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 2,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:sockets",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l03",
+    "title": "Sockets",
+    "aliases": [
+      "Socket",
+      "套接字"
+    ],
+    "keywords": [
+      "Socket",
+      "套接字"
+    ],
+    "summary": "A socket is the interface between an application process and its transport service.",
+    "explanation": "A socket is the interface between an application process and its transport service. The application uses this interface while the operating system implements transport.",
+    "examples": [
+      "A client sends a message through a socket instead of directly constructing every network-layer operation."
+    ],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 73,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 3,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:udp-socket",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l03",
+    "title": "UDP socket communication",
+    "aliases": [
+      "Datagram socket",
+      "UDP套接字"
+    ],
+    "keywords": [
+      "Datagram socket",
+      "UDP套接字"
+    ],
+    "summary": "UDP applications send independent datagrams without first establishing a connection.",
+    "explanation": "UDP applications send independent datagrams without first establishing a connection. Each send specifies the destination address and port; loss and reordering remain possible.",
+    "examples": [
+      "A request and its response are separate datagrams. The application must decide what to do if a response never arrives."
+    ],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 75,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 4,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:tcp-socket",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l03",
+    "title": "TCP socket communication",
+    "aliases": [
+      "Stream socket",
+      "TCP套接字"
+    ],
+    "keywords": [
+      "Stream socket",
+      "TCP套接字"
+    ],
+    "summary": "A TCP server listens for clients and accepts a connection into a separate communication socket.",
+    "explanation": "A TCP server listens for clients and accepts a connection into a separate communication socket. Applications see a reliable, ordered byte stream.",
+    "examples": [
+      "One listening socket can accept multiple clients, each with a separate connection socket."
+    ],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 79,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 5,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:transport",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l04",
+    "title": "Transport-layer services",
+    "aliases": [
+      "Transport layer",
+      "传输层"
+    ],
+    "keywords": [
+      "Transport layer",
+      "传输层"
+    ],
+    "summary": "Transport provides logical communication between application processes on different hosts.",
+    "explanation": "Transport provides logical communication between application processes on different hosts. The network layer delivers between hosts; transport connects the appropriate processes.",
+    "examples": [
+      "Two applications on the same computer can communicate with different remote services."
+    ],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 3,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 6,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:multiplexing",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l04",
+    "title": "Multiplexing and demultiplexing",
+    "aliases": [
+      "Multiplexing",
+      "Demux",
+      "复用",
+      "分用"
+    ],
+    "keywords": [
+      "Multiplexing",
+      "Demux",
+      "复用",
+      "分用"
+    ],
+    "summary": "The sender combines data from sockets with transport headers.",
+    "explanation": "The sender combines data from sockets with transport headers. The receiver uses header information to deliver each segment to the appropriate socket.",
+    "examples": [
+      "An incoming segment must reach the intended application rather than every running process."
+    ],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 10,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 7,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:ports",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l04",
+    "title": "Port numbers",
+    "aliases": [
+      "Port",
+      "端口"
+    ],
+    "keywords": [
+      "Port",
+      "端口"
+    ],
+    "summary": "Transport headers contain source and destination ports.",
+    "explanation": "Transport headers contain source and destination ports. Together with IP addressing and protocol-specific demultiplexing rules, they identify the intended communication endpoints.",
+    "examples": [
+      "A server port identifies a service endpoint while the client uses its own port."
+    ],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 19,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 8,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:udp",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l04",
+    "title": "User Datagram Protocol",
+    "aliases": [
+      "UDP",
+      "用户数据报协议"
+    ],
+    "keywords": [
+      "UDP",
+      "用户数据报协议"
+    ],
+    "summary": "UDP is connectionless and handles datagrams independently.",
+    "explanation": "UDP is connectionless and handles datagrams independently. It does not itself guarantee delivery or order; an application can add its own recovery behaviour.",
+    "examples": [
+      "A lost UDP request can be retried by an application, but UDP does not perform that retry itself."
+    ],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 25,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 9,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:udp-header",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l04",
+    "title": "UDP segment header",
+    "aliases": [
+      "UDP header",
+      "UDP首部"
+    ],
+    "keywords": [
+      "UDP header",
+      "UDP首部"
+    ],
+    "summary": "The UDP header carries source port, destination port, length and checksum.",
+    "explanation": "The UDP header carries source port, destination port, length and checksum. Length includes both the header and payload.",
+    "examples": [
+      "Two datagrams sent to the same server port can carry different application messages."
+    ],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 29,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 10,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:checksum",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l04",
+    "title": "Checksum error detection",
+    "aliases": [
+      "Checksum",
+      "校验和"
+    ],
+    "keywords": [
+      "Checksum",
+      "校验和"
+    ],
+    "summary": "The Internet checksum combines 16-bit values using ones-complement arithmetic to detect transmission errors.",
+    "explanation": "The Internet checksum combines 16-bit values using ones-complement arithmetic to detect transmission errors. A matching checksum does not prove that no error occurred.",
+    "examples": [
+      "Error detection reports a damaged segment; it does not by itself repair or retransmit it."
+    ],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 32,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 11,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:ack",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l04",
+    "title": "Acknowledgements and retransmission",
+    "aliases": [
+      "ACK",
+      "NAK",
+      "确认",
+      "重传"
+    ],
+    "keywords": [
+      "ACK",
+      "NAK",
+      "确认",
+      "重传"
+    ],
+    "summary": "Receiver feedback tells a sender whether a packet was received correctly.",
+    "explanation": "Receiver feedback tells a sender whether a packet was received correctly. An error recovery protocol can retransmit after negative feedback. Feedback itself can also be corrupted.",
+    "examples": [
+      "If a negative acknowledgement arrives, the sender resends the affected packet."
+    ],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 57,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 12,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:sequence",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l04",
+    "title": "Sequence numbers and duplicates",
+    "aliases": [
+      "Sequence number",
+      "序号"
+    ],
+    "keywords": [
+      "Sequence number",
+      "序号"
+    ],
+    "summary": "Retransmission can produce duplicate packets when feedback is lost or damaged.",
+    "explanation": "Retransmission can produce duplicate packets when feedback is lost or damaged. Sequence numbers let a receiver distinguish new data from a repeat.",
+    "examples": [
+      "A receiver discards a duplicate payload instead of delivering the same application data twice."
+    ],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 63,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 13,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:rdt",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l04",
+    "title": "Reliable transfer with loss",
+    "aliases": [
+      "rdt3.0",
+      "可靠传输",
+      "Timeout"
+    ],
+    "keywords": [
+      "rdt3.0",
+      "可靠传输",
+      "Timeout"
+    ],
+    "summary": "A sender uses a timer as well as checksums, sequence numbers and acknowledgements to recover from loss.",
+    "explanation": "A sender uses a timer as well as checksums, sequence numbers and acknowledgements to recover from loss. A timeout causes retransmission; sequence numbers handle duplicates caused by delay.",
+    "examples": [
+      "A lost ACK causes a timeout even if the original packet arrived successfully."
+    ],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 84,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 14,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:stop-wait",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l04",
+    "title": "Stop-and-wait utilisation",
+    "aliases": [
+      "Stop and wait",
+      "停等"
+    ],
+    "keywords": [
+      "Stop and wait",
+      "停等"
+    ],
+    "summary": "A stop-and-wait sender waits for acknowledgement before sending another packet.",
+    "explanation": "A stop-and-wait sender waits for acknowledgement before sending another packet. A large round-trip delay relative to transmission time can leave the link mostly idle.",
+    "examples": [
+      "A fast link with a long round trip can still carry little useful traffic under stop-and-wait."
+    ],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 88,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 15,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:pipeline",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l05",
+    "title": "Pipelined transmission",
+    "aliases": [
+      "Pipelining",
+      "流水线"
+    ],
+    "keywords": [
+      "Pipelining",
+      "流水线"
+    ],
+    "summary": "Pipelining allows multiple unacknowledged packets to be in flight.",
+    "explanation": "Pipelining allows multiple unacknowledged packets to be in flight. It requires a larger sequence-number space and buffering at the sender or receiver.",
+    "examples": [
+      "Send several packets before the acknowledgement for the first packet returns."
+    ],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 6,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 16,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:gbn",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l05",
+    "title": "Go-Back-N",
+    "aliases": [
+      "GBN",
+      "回退N帧"
+    ],
+    "keywords": [
+      "GBN",
+      "回退N帧"
+    ],
+    "summary": "Go-Back-N uses a sending window and cumulative acknowledgements.",
+    "explanation": "Go-Back-N uses a sending window and cumulative acknowledgements. A timeout for the oldest outstanding packet retransmits that packet and later outstanding packets in the window.",
+    "examples": [
+      "If packet 2 times out while 2, 3 and 4 are outstanding, the sender retransmits all three."
+    ],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 9,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 17,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:sr",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l05",
+    "title": "Selective Repeat",
+    "aliases": [
+      "SR",
+      "选择重传"
+    ],
+    "keywords": [
+      "SR",
+      "选择重传"
+    ],
+    "summary": "Selective Repeat acknowledges packets individually and buffers received packets for ordered delivery.",
+    "explanation": "Selective Repeat acknowledges packets individually and buffers received packets for ordered delivery. A timeout retransmits the particular unacknowledged packet.",
+    "examples": [
+      "If only packet 2 is lost, correctly acknowledged packets 3 and 4 need not be resent."
+    ],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 12,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 18,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:tcp",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l05",
+    "title": "Transmission Control Protocol",
+    "aliases": [
+      "TCP",
+      "传输控制协议"
+    ],
+    "keywords": [
+      "TCP",
+      "传输控制协议"
+    ],
+    "summary": "TCP provides a connection-oriented, reliable, ordered byte stream.",
+    "explanation": "TCP provides a connection-oriented, reliable, ordered byte stream. It supports full-duplex data, pipelining and flow control; application message boundaries are not preserved.",
+    "examples": [
+      "Two application writes can be read in a different grouping while preserving byte order."
+    ],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 30,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 19,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:tcp-sequence",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l05",
+    "title": "TCP byte sequence and ACK",
+    "aliases": [
+      "TCP ACK",
+      "字节序号"
+    ],
+    "keywords": [
+      "TCP ACK",
+      "字节序号"
+    ],
+    "summary": "A TCP sequence number identifies the first byte in a segment.",
+    "explanation": "A TCP sequence number identifies the first byte in a segment. The acknowledgement number indicates the next expected byte and cumulatively acknowledges earlier bytes.",
+    "examples": [
+      "A segment starting at byte 100 with 20 bytes can be acknowledged by ACK 120."
+    ],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 34,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 20,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:flow-control",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l05",
+    "title": "TCP flow control",
+    "aliases": [
+      "Receive buffer",
+      "流量控制"
+    ],
+    "keywords": [
+      "Receive buffer",
+      "流量控制"
+    ],
+    "summary": "Flow control addresses the risk that incoming data arrives faster than the receiving application removes it from the socket buffer..",
+    "explanation": "Flow control addresses the risk that incoming data arrives faster than the receiving application removes it from the socket buffer.",
+    "examples": [
+      "A slow reader needs the sender to respect available receiving capacity."
+    ],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 48,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 21,
+    "verificationStatus": "reviewed"
+  }
+]

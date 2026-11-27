@@ -1,0 +1,74 @@
+[
+  {
+    "id": "aip304-2026-materials:l01",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureNumber": 1,
+    "teachingWeek": null,
+    "title": "Supervised Learning and Neighbours",
+    "summary": "Selected concepts from Lecture 1; see the full source PDF for the complete lecture.",
+    "displayOrder": 1,
+    "materialIds": [
+      "aip304-2026-materials:slides-l01"
+    ],
+    "verificationStatus": "reviewed",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 1,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ]
+  },
+  {
+    "id": "aip304-2026-materials:l02",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureNumber": 2,
+    "teachingWeek": null,
+    "title": "Linear Regression and Optimisation",
+    "summary": "Selected concepts from Lecture 2; see the full source PDF for the complete lecture.",
+    "displayOrder": 2,
+    "materialIds": [
+      "aip304-2026-materials:slides-l02"
+    ],
+    "verificationStatus": "reviewed",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 1,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ]
+  },
+  {
+    "id": "aip304-2026-materials:l03",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureNumber": 3,
+    "teachingWeek": null,
+    "title": "Logistic and Multiclass Classification",
+    "summary": "Selected concepts from Lecture 3; see the full source PDF for the complete lecture.",
+    "displayOrder": 3,
+    "materialIds": [
+      "aip304-2026-materials:slides-l03"
+    ],
+    "verificationStatus": "reviewed",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 1,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ]
+  }
+]

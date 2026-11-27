@@ -1,0 +1,790 @@
+[
+  {
+    "id": "aip304-2026-materials:supervised",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l01",
+    "title": "Supervised learning",
+    "aliases": [
+      "Supervised",
+      "监督学习"
+    ],
+    "keywords": [
+      "Supervised",
+      "监督学习"
+    ],
+    "summary": "A supervised training set pairs inputs with targets.",
+    "explanation": "A supervised training set pairs inputs with targets. Learning uses these pairs to build a rule for predicting a target for a new input.",
+    "examples": [
+      "An image is an input and its category is a target."
+    ],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 28,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 0,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:features",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l01",
+    "title": "Feature vectors",
+    "aliases": [
+      "Features",
+      "特征向量"
+    ],
+    "keywords": [
+      "Features",
+      "特征向量"
+    ],
+    "summary": "Inputs such as images or text are represented by numerical vectors so algorithms can compare and manipulate them.",
+    "explanation": "Inputs such as images or text are represented by numerical vectors so algorithms can compare and manipulate them. Representation affects which patterns an algorithm can use.",
+    "examples": [
+      "An image can be represented by raw pixel values or a vector of extracted features."
+    ],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 30,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 1,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:targets",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l01",
+    "title": "Regression and classification",
+    "aliases": [
+      "Target",
+      "Label",
+      "回归",
+      "分类"
+    ],
+    "keywords": [
+      "Target",
+      "Label",
+      "回归",
+      "分类"
+    ],
+    "summary": "Regression predicts a real-valued target; classification predicts a member of a discrete set.",
+    "explanation": "Regression predicts a real-valued target; classification predicts a member of a discrete set. Both can be described using input-target training pairs.",
+    "examples": [
+      "Predicting a temperature is regression; predicting a category is classification."
+    ],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 32,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 2,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:nearest",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l01",
+    "title": "Nearest neighbour",
+    "aliases": [
+      "1-NN",
+      "最近邻"
+    ],
+    "keywords": [
+      "1-NN",
+      "最近邻"
+    ],
+    "summary": "Nearest-neighbour classification finds the closest training input under a chosen distance and copies its label.",
+    "explanation": "Nearest-neighbour classification finds the closest training input under a chosen distance and copies its label. Squared Euclidean distance preserves the nearest-neighbour ordering.",
+    "examples": [
+      "A new point near a labelled red point inherits that label under 1-NN."
+    ],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 33,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 3,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:knn",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l01",
+    "title": "k-Nearest neighbours",
+    "aliases": [
+      "KNN",
+      "kNN",
+      "K近邻"
+    ],
+    "keywords": [
+      "KNN",
+      "kNN",
+      "K近邻"
+    ],
+    "summary": "Instead of using one neighbour, KNN aggregates votes from the k nearest examples.",
+    "explanation": "Instead of using one neighbour, KNN aggregates votes from the k nearest examples. This can reduce sensitivity to one noisy training label.",
+    "examples": [
+      "With k=3, two votes for one class can outweigh one noisy vote for another."
+    ],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 38,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 4,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:complexity",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l01",
+    "title": "Model complexity",
+    "aliases": [
+      "Overfitting",
+      "Underfitting",
+      "过拟合",
+      "欠拟合"
+    ],
+    "keywords": [
+      "Overfitting",
+      "Underfitting",
+      "过拟合",
+      "欠拟合"
+    ],
+    "summary": "Small k can follow fine detail and noise; large k smooths predictions and can miss structure.",
+    "explanation": "Small k can follow fine detail and noise; large k smooths predictions and can miss structure. Complexity should support generalisation rather than just fit training examples.",
+    "examples": [
+      "A classifier that memorises isolated noisy points may fail on new examples."
+    ],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 42,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 5,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:validation",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l01",
+    "title": "Validation and test sets",
+    "aliases": [
+      "Validation",
+      "Test set",
+      "验证集",
+      "测试集"
+    ],
+    "keywords": [
+      "Validation",
+      "Test set",
+      "验证集",
+      "测试集"
+    ],
+    "summary": "Use validation data to select hyperparameters such as k.",
+    "explanation": "Use validation data to select hyperparameters such as k. Reserve the test set for final evaluation of the selected configuration.",
+    "examples": [
+      "Choose k using validation error, then measure the chosen model once on held-out test data."
+    ],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 44,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 6,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:linear",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l02",
+    "title": "Linear regression",
+    "aliases": [
+      "Linear model",
+      "线性回归"
+    ],
+    "keywords": [
+      "Linear model",
+      "线性回归"
+    ],
+    "summary": "Linear regression predicts a real-valued target with a weighted sum of input features plus a bias.",
+    "explanation": "Linear regression predicts a real-valued target with a weighted sum of input features plus a bias. The weights and bias are fitted parameters.",
+    "examples": [
+      "For one input, a prediction can take the form y = w*x + b."
+    ],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 4,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 7,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:loss",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l02",
+    "title": "Squared error and cost",
+    "aliases": [
+      "MSE",
+      "Loss",
+      "损失函数"
+    ],
+    "keywords": [
+      "MSE",
+      "Loss",
+      "损失函数"
+    ],
+    "summary": "Squared error penalises the difference between a prediction and target.",
+    "explanation": "Squared error penalises the difference between a prediction and target. The cost averages the losses across the training examples; the one-half factor simplifies derivatives.",
+    "examples": [
+      "With prediction 4 and target 2, the half-squared error is 2."
+    ],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 7,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 8,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:matrix",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l02",
+    "title": "Design matrix",
+    "aliases": [
+      "Vectorization",
+      "设计矩阵",
+      "向量化"
+    ],
+    "keywords": [
+      "Vectorization",
+      "设计矩阵",
+      "向量化"
+    ],
+    "summary": "Place training examples in rows of a design matrix to calculate many predictions together.",
+    "explanation": "Place training examples in rows of a design matrix to calculate many predictions together. Vectorisation expresses the same model with matrix operations.",
+    "examples": [
+      "For N examples and D features, the feature matrix has N rows and D columns."
+    ],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 10,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 9,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:feature-map",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l02",
+    "title": "Polynomial feature maps",
+    "aliases": [
+      "Basis expansion",
+      "特征映射"
+    ],
+    "keywords": [
+      "Basis expansion",
+      "特征映射"
+    ],
+    "summary": "Map the original input into features such as x and x squared.",
+    "explanation": "Map the original input into features such as x and x squared. The resulting prediction can be nonlinear in x while remaining linear in its fitted weights.",
+    "examples": [
+      "Using features [1, x, x*x] allows a quadratic curve."
+    ],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 19,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 10,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:regularization",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l02",
+    "title": "L2 regularisation",
+    "aliases": [
+      "Ridge",
+      "L2",
+      "正则化"
+    ],
+    "keywords": [
+      "Ridge",
+      "L2",
+      "正则化"
+    ],
+    "summary": "Add a penalty proportional to the sum of squared weights to the fitting cost.",
+    "explanation": "Add a penalty proportional to the sum of squared weights to the fitting cost. Its strength trades fit against weight size and can be selected using validation data.",
+    "examples": [
+      "Increasing the penalty discourages very large fitted weights."
+    ],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 28,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 11,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:gradient",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l02",
+    "title": "Gradient descent",
+    "aliases": [
+      "GD",
+      "梯度下降"
+    ],
+    "keywords": [
+      "GD",
+      "梯度下降"
+    ],
+    "summary": "Gradient descent repeatedly updates parameters in the direction opposite the cost gradient.",
+    "explanation": "Gradient descent repeatedly updates parameters in the direction opposite the cost gradient. A suitably small step can reduce cost, without requiring a closed-form solution.",
+    "examples": [
+      "For a positive derivative, subtracting a small positive multiple of it decreases the parameter."
+    ],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 32,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 12,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:rate",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l02",
+    "title": "Learning rate",
+    "aliases": [
+      "Step size",
+      "学习率"
+    ],
+    "keywords": [
+      "Step size",
+      "学习率"
+    ],
+    "summary": "The learning rate controls each gradient step.",
+    "explanation": "The learning rate controls each gradient step. Too small can make progress slow; too large can cause oscillation or instability.",
+    "examples": [
+      "Inspect training cost over iterations to identify a step size that makes stable progress."
+    ],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 37,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 13,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:sgd",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l02",
+    "title": "Stochastic gradient descent",
+    "aliases": [
+      "SGD",
+      "随机梯度下降"
+    ],
+    "keywords": [
+      "SGD",
+      "随机梯度下降"
+    ],
+    "summary": "SGD updates parameters using a sampled training example rather than computing the full dataset gradient for every step.",
+    "explanation": "SGD updates parameters using a sampled training example rather than computing the full dataset gradient for every step. The resulting direction is noisy.",
+    "examples": [
+      "One update can be calculated before processing every example in the dataset."
+    ],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 40,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 14,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:minibatch",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l02",
+    "title": "Mini-batch gradients",
+    "aliases": [
+      "Mini-batch",
+      "小批量"
+    ],
+    "keywords": [
+      "Mini-batch",
+      "小批量"
+    ],
+    "summary": "A mini-batch estimates the gradient from a sampled group of examples.",
+    "explanation": "A mini-batch estimates the gradient from a sampled group of examples. It balances computation and vectorisation against gradient variance.",
+    "examples": [
+      "A batch of 32 examples can estimate one update without loading all training examples at once."
+    ],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 41,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 15,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:binary",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l03",
+    "title": "Binary linear classifiers",
+    "aliases": [
+      "Decision boundary",
+      "二分类"
+    ],
+    "keywords": [
+      "Decision boundary",
+      "二分类"
+    ],
+    "summary": "A binary linear classifier thresholds a weighted input score to predict one of two classes.",
+    "explanation": "A binary linear classifier thresholds a weighted input score to predict one of two classes. Its boundary is linear in the chosen feature space.",
+    "examples": [
+      "In two dimensions the threshold boundary can be a straight line."
+    ],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 3,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 16,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:zero-one",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l03",
+    "title": "Zero-one loss",
+    "aliases": [
+      "0-1 loss",
+      "零一损失"
+    ],
+    "keywords": [
+      "0-1 loss",
+      "零一损失"
+    ],
+    "summary": "Zero-one loss records whether a predicted class is wrong.",
+    "explanation": "Zero-one loss records whether a predicted class is wrong. Its discrete, nonsmooth structure makes direct optimisation difficult.",
+    "examples": [
+      "A correct label has loss zero regardless of confidence; a wrong label has loss one."
+    ],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 14,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 17,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:sigmoid",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l03",
+    "title": "Logistic sigmoid",
+    "aliases": [
+      "Sigmoid",
+      "逻辑函数"
+    ],
+    "keywords": [
+      "Sigmoid",
+      "逻辑函数"
+    ],
+    "summary": "The logistic function maps a real-valued score into the interval from zero to one.",
+    "explanation": "The logistic function maps a real-valued score into the interval from zero to one. It converts a linear score into a probability-like output.",
+    "examples": [
+      "A score of zero maps to 0.5."
+    ],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 21,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 18,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:cross-entropy",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l03",
+    "title": "Binary cross-entropy",
+    "aliases": [
+      "Log loss",
+      "交叉熵"
+    ],
+    "keywords": [
+      "Log loss",
+      "交叉熵"
+    ],
+    "summary": "Cross-entropy heavily penalises confident predictions of the wrong class.",
+    "explanation": "Cross-entropy heavily penalises confident predictions of the wrong class. For binary targets it combines negative log probabilities of the correct outcome.",
+    "examples": [
+      "Predicting a probability close to zero for a positive example gives a large loss."
+    ],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 23,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 19,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:logistic",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l03",
+    "title": "Logistic regression",
+    "aliases": [
+      "Logistic",
+      "逻辑回归"
+    ],
+    "keywords": [
+      "Logistic",
+      "逻辑回归"
+    ],
+    "summary": "Logistic regression combines a linear score, sigmoid activation and cross-entropy loss.",
+    "explanation": "Logistic regression combines a linear score, sigmoid activation and cross-entropy loss. Its parameters can be learned with gradient descent.",
+    "examples": [
+      "A binary classifier predicts a positive-class probability and can threshold that probability for a label."
+    ],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 24,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 20,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:one-hot",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l03",
+    "title": "One-hot class targets",
+    "aliases": [
+      "One-hot",
+      "独热编码"
+    ],
+    "keywords": [
+      "One-hot",
+      "独热编码"
+    ],
+    "summary": "A multiclass target can be represented by a vector with one entry equal to one and the others zero.",
+    "explanation": "A multiclass target can be represented by a vector with one entry equal to one and the others zero. The position of the one identifies the class.",
+    "examples": [
+      "Class 2 of 3 can be represented as [0, 1, 0]."
+    ],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 31,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 21,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:softmax",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l03",
+    "title": "Softmax regression",
+    "aliases": [
+      "Softmax",
+      "多分类"
+    ],
+    "keywords": [
+      "Softmax",
+      "多分类"
+    ],
+    "summary": "Softmax converts class scores into positive outputs summing to one.",
+    "explanation": "Softmax converts class scores into positive outputs summing to one. Combined with multiclass cross-entropy, it supports learning a classifier with more than two classes.",
+    "examples": [
+      "Equal scores for three classes produce probability 1/3 for each class."
+    ],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 34,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 22,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:nonlinear",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l03",
+    "title": "Limits of linear classification",
+    "aliases": [
+      "XOR",
+      "线性不可分"
+    ],
+    "keywords": [
+      "XOR",
+      "线性不可分"
+    ],
+    "summary": "Some patterns, such as XOR, cannot be separated by a linear boundary in their original features.",
+    "explanation": "Some patterns, such as XOR, cannot be separated by a linear boundary in their original features. Feature mappings can make different boundaries possible.",
+    "examples": [
+      "Adding an interaction feature can change which class patterns become linearly separable."
+    ],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 38,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "displayOrder": 23,
+    "verificationStatus": "reviewed"
+  }
+]

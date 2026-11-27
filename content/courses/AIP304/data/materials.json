@@ -1,0 +1,58 @@
+[
+  {
+    "id": "aip304-2026-materials:slides-l01",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "kind": "slides",
+    "title": "AIP304 Lecture 1",
+    "sourceFile": "AIP304_2026_Lecture_1.pdf",
+    "pdfPath": "pdf/lecture-01.pdf",
+    "pageCount": 46,
+    "sha256": "86c6063e309d24e9206121c4964d888e93be05ac49c8015b8cdcbd1e3be57456",
+    "revision": 1,
+    "sourceDate": null,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:slides-l02",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "kind": "slides",
+    "title": "AIP304 Lecture 2",
+    "sourceFile": "AIP304_2026_Lecture_2.pdf",
+    "pdfPath": "pdf/lecture-02.pdf",
+    "pageCount": 44,
+    "sha256": "c45c2f8c9af7f79a1fe7ad6f4c791065300a7b7c98441e20229181758dbdb9ec",
+    "revision": 1,
+    "sourceDate": null,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:slides-l03",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "kind": "slides",
+    "title": "AIP304 Lecture 3",
+    "sourceFile": "AIP304_2026_Lecture_3.pdf",
+    "pdfPath": "pdf/lecture-03.pdf",
+    "pageCount": 41,
+    "sha256": "df4bfff044cba492aeec798ea9f49fb60be989e10e58bac7f81acab13bd842a7",
+    "revision": 1,
+    "sourceDate": null,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:handbook",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "kind": "handbook",
+    "title": "AIP304 Module Handbook",
+    "sourceFile": "AIP304_Machine_Learning_Module_Handbook.pdf",
+    "pdfPath": "pdf/handbook.pdf",
+    "pageCount": 8,
+    "sha256": "a75e57f03dc9e46c5eb8d7f059662862fee7e5d2f0ccb5d53080cb692bc0c968",
+    "revision": 1,
+    "sourceDate": null,
+    "verificationStatus": "reviewed"
+  }
+]

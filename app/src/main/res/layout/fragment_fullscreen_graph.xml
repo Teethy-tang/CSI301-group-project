@@ -1,0 +1,9 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp">
+    <TextView android:id="@+id/graph_scope" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" android:textColor="#23374E" android:paddingBottom="8dp" />
+    <edu.xjtlu.csi301.fogmap.ui.graph.GraphView android:id="@+id/fullscreen_graph_view" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:minHeight="0dp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.google.android.material.button.MaterialButton android:id="@+id/graph_focus" style="?attr/materialButtonOutlinedStyle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:minHeight="48dp" android:textSize="12sp" android:paddingHorizontal="6dp" android:text="@string/focus" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/graph_list" style="?attr/materialButtonOutlinedStyle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:minHeight="48dp" android:textSize="12sp" android:paddingHorizontal="6dp" android:text="@string/graph_items" />
+    </LinearLayout>
+    <com.google.android.material.button.MaterialButton android:id="@+id/graph_exit" style="?attr/materialButtonOutlinedStyle" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/exit_fullscreen" />
+</LinearLayout>

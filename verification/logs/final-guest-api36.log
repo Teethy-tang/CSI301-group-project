@@ -1,0 +1,52 @@
+INSTRUMENTATION_STATUS: class=edu.xjtlu.csi301.fogmap.LearningFlowTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+edu.xjtlu.csi301.fogmap.LearningFlowTest:
+INSTRUMENTATION_STATUS: test=secondCourseLectureSearchAndLandscapeKeepContext
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=edu.xjtlu.csi301.fogmap.LearningFlowTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=secondCourseLectureSearchAndLandscapeKeepContext
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=edu.xjtlu.csi301.fogmap.LearningFlowTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=guestCourseSearchNodePdfAndBackSurviveRecreation
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=edu.xjtlu.csi301.fogmap.LearningFlowTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=guestCourseSearchNodePdfAndBackSurviveRecreation
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=edu.xjtlu.csi301.fogmap.RecoveryUiTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+edu.xjtlu.csi301.fogmap.RecoveryUiTest:
+INSTRUMENTATION_STATUS: test=corruptPdfCacheReportsFailureThenRetryRebuildsFromBundledSource
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=edu.xjtlu.csi301.fogmap.RecoveryUiTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=corruptPdfCacheReportsFailureThenRetryRebuildsFromBundledSource
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 7.759
+
+OK (3 tests)
+
+
+INSTRUMENTATION_CODE: -1

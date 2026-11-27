@@ -1,0 +1,596 @@
+[
+  {
+    "id": "can201-2025-26-s1:edge-dns-dns-hierarchy",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:dns",
+    "toNodeId": "can201-2025-26-s1:dns-hierarchy",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: Name resolution gives the purpose of the hierarchy.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 11,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 14,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-dns-dns-cache",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:dns",
+    "toNodeId": "can201-2025-26-s1:dns-cache",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: Caching reuses a name-to-address mapping.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 11,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 20,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-transport-sockets",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:transport",
+    "toNodeId": "can201-2025-26-s1:sockets",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: Sockets expose transport services to an application.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 3,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 73,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-sockets-multiplexing",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:sockets",
+    "toNodeId": "can201-2025-26-s1:multiplexing",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: Demultiplexing delivers data to sockets.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 73,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 10,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-ports-multiplexing",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:ports",
+    "toNodeId": "can201-2025-26-s1:multiplexing",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: Port fields help identify receiving endpoints.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 19,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 10,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-transport-udp",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:transport",
+    "toNodeId": "can201-2025-26-s1:udp",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: UDP is one concrete transport service.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 3,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 25,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-udp-udp-header",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:udp",
+    "toNodeId": "can201-2025-26-s1:udp-header",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: The header carries the fields for a UDP datagram.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 25,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 29,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-udp-udp-socket",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:udp",
+    "toNodeId": "can201-2025-26-s1:udp-socket",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: The API exposes the datagram behaviour described by UDP.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 25,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 75,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-sockets-udp-socket",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:sockets",
+    "toNodeId": "can201-2025-26-s1:udp-socket",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: A datagram socket is a socket interface.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 73,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 75,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-checksum-ack",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:checksum",
+    "toNodeId": "can201-2025-26-s1:ack",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: Error detection makes feedback about corrupted data possible.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 32,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 57,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-ack-sequence",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:ack",
+    "toNodeId": "can201-2025-26-s1:sequence",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: Retries after ambiguous feedback can duplicate data.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 57,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 63,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-sequence-rdt",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:sequence",
+    "toNodeId": "can201-2025-26-s1:rdt",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: Loss recovery must distinguish retransmissions from new data.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 63,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 84,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-rdt-stop-wait",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:rdt",
+    "toNodeId": "can201-2025-26-s1:stop-wait",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: The reliable protocol explains why the sender waits.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 84,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 88,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-stop-wait-pipeline",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:stop-wait",
+    "toNodeId": "can201-2025-26-s1:pipeline",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: The idle time motivates sending multiple packets before acknowledgement.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 88,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 6,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-pipeline-gbn",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:pipeline",
+    "toNodeId": "can201-2025-26-s1:gbn",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: Go-Back-N manages several outstanding packets.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 6,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 9,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-pipeline-sr",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:pipeline",
+    "toNodeId": "can201-2025-26-s1:sr",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: Selective Repeat tracks individual outstanding packets.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 6,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 12,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-rdt-tcp",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:rdt",
+    "toNodeId": "can201-2025-26-s1:tcp",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: TCP applies reliability mechanisms to a byte stream.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 84,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 30,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-pipeline-tcp",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:pipeline",
+    "toNodeId": "can201-2025-26-s1:tcp",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: TCP keeps multiple data segments in flight.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 6,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 30,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-tcp-tcp-socket",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:tcp",
+    "toNodeId": "can201-2025-26-s1:tcp-socket",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: The socket API exposes the TCP stream service.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 30,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 79,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-sequence-tcp-sequence",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:sequence",
+    "toNodeId": "can201-2025-26-s1:tcp-sequence",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: TCP uses sequence numbers for bytes rather than whole messages.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 63,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 34,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-tcp-tcp-sequence",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:tcp",
+    "toNodeId": "can201-2025-26-s1:tcp-sequence",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: The byte-stream model explains cumulative byte acknowledgements.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 30,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 34,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-tcp-flow-control",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:tcp",
+    "toNodeId": "can201-2025-26-s1:flow-control",
+    "type": "prerequisite",
+    "reason": "Suggested learning prerequisite: A TCP receiver has a buffer shared with the receiving application.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 30,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 48,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  }
+]

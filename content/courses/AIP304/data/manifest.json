@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "datasetVersion": 2,
+  "courseId": "aip304",
+  "courseVersionId": "aip304-2026-materials",
+  "datasetKind": "reference",
+  "academicYear": null,
+  "semester": "SEM1",
+  "updatedAt": "2026-11-27T12:00:00+08:00",
+  "files": [
+    "course.json",
+    "lectures.json",
+    "nodes.json",
+    "edges.json",
+    "materials.json",
+    "events.json"
+  ],
+  "coverage": {
+    "lectureIds": [
+      "aip304-2026-materials:l01",
+      "aip304-2026-materials:l02",
+      "aip304-2026-materials:l03"
+    ],
+    "nodeCount": 24,
+    "description": "24 reviewed starter concepts across Lectures 1, 2, 3. Full course coverage and an independent human review remain pending.",
+    "isCompleteCourse": false
+  }
+}

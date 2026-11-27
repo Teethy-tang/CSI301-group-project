@@ -1,0 +1,148 @@
+{
+  "id": "can201",
+  "code": "CAN201",
+  "name": "Introduction to Networking",
+  "courseVersionId": "can201-2025-26-s1",
+  "description": "Study concepts, follow their prerequisites and check the original lecture pages.",
+  "academicYear": "2025/26",
+  "semester": "SEM1",
+  "zoneId": "Asia/Shanghai",
+  "datasetKind": "reference",
+  "scheduleEnabled": false,
+  "staff": [
+    {
+      "value": "Fei Cheng",
+      "sources": [
+        {
+          "materialId": "can201-2025-26-s1:handbook",
+          "pageNumber": 1,
+          "printedPageLabel": null,
+          "url": null,
+          "sourceText": null,
+          "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+        }
+      ],
+      "verificationStatus": "conflict",
+      "note": "2025/26 handbook. Current applicability is unconfirmed; Lecture 3 names different teaching staff.",
+      "officeHour": {
+        "value": "Tuesday 14:00–16:00",
+        "sources": [
+          {
+            "materialId": "can201-2025-26-s1:handbook",
+            "pageNumber": 1,
+            "printedPageLabel": null,
+            "url": null,
+            "sourceText": null,
+            "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+          }
+        ],
+        "verificationStatus": "reviewed",
+        "note": null
+      },
+      "office": {
+        "value": "EE216",
+        "sources": [
+          {
+            "materialId": "can201-2025-26-s1:handbook",
+            "pageNumber": 1,
+            "printedPageLabel": null,
+            "url": null,
+            "sourceText": null,
+            "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+          }
+        ],
+        "verificationStatus": "reviewed",
+        "note": null
+      }
+    },
+    {
+      "value": "Gordon Boateng",
+      "sources": [
+        {
+          "materialId": "can201-2025-26-s1:handbook",
+          "pageNumber": 1,
+          "printedPageLabel": null,
+          "url": null,
+          "sourceText": null,
+          "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+        }
+      ],
+      "verificationStatus": "conflict",
+      "note": "2025/26 handbook. Current applicability is unconfirmed; Lecture 3 names different teaching staff.",
+      "officeHour": {
+        "value": "Tuesday 14:00–15:00; Wednesday 14:00–15:00",
+        "sources": [
+          {
+            "materialId": "can201-2025-26-s1:handbook",
+            "pageNumber": 1,
+            "printedPageLabel": null,
+            "url": null,
+            "sourceText": null,
+            "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+          }
+        ],
+        "verificationStatus": "reviewed",
+        "note": null
+      },
+      "office": {
+        "value": "SC554A",
+        "sources": [
+          {
+            "materialId": "can201-2025-26-s1:handbook",
+            "pageNumber": 1,
+            "printedPageLabel": null,
+            "url": null,
+            "sourceText": null,
+            "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+          }
+        ],
+        "verificationStatus": "reviewed",
+        "note": null
+      }
+    }
+  ],
+  "teachingInfo": [
+    {
+      "value": null,
+      "sources": [
+        {
+          "materialId": "can201-2025-26-s1:handbook",
+          "pageNumber": 1,
+          "printedPageLabel": null,
+          "url": null,
+          "sourceText": null,
+          "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+        }
+      ],
+      "verificationStatus": "unreviewed",
+      "note": null,
+      "kind": "lecture"
+    },
+    {
+      "value": null,
+      "sources": [
+        {
+          "materialId": "can201-2025-26-s1:handbook",
+          "pageNumber": 1,
+          "printedPageLabel": null,
+          "url": null,
+          "sourceText": null,
+          "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+        }
+      ],
+      "verificationStatus": "unreviewed",
+      "note": null,
+      "kind": "lab_tutorial"
+    }
+  ],
+  "sources": [
+    {
+      "materialId": "can201-2025-26-s1:handbook",
+      "pageNumber": 1,
+      "printedPageLabel": null,
+      "url": null,
+      "sourceText": null,
+      "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+    }
+  ]
+}
