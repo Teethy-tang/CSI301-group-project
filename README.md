@@ -8,6 +8,8 @@ CSI301 原生 Android 学习应用。Java + XML Views，单 `app` 模块。访�
 
 Course information 使用一个完整卡片，内部包含学期、按人分组的教师信息（各自的 Office hour 与 Office）及 Lecture／Lab / Tutorial 安排；Course schedule 单独成卡。课程、Lecture 和知识点局部图均提供全屏入口，保留缩放、平移、列表跳转与返回位置；全屏期间隐藏底部导航。
 
+首次加入项目请先看 [新成员从零运行与协作指南](docs/新成员从零运行与协作指南.md)：包含克隆、Android Studio 配置、模拟器/实体手机运行、测试和任务分支/PR 流程。
+
 ## 构建
 
 使用 JDK 17、Android SDK Platform 36、Build Tools 36.0.0。根目录就是 Android Studio 工程根目录。Gradle Wrapper 8.13 和 AGP 8.13.2 已包含，应用标识 `edu.xjtlu.csi301.fogmap`，最低 API 26。
@@ -32,13 +34,13 @@ APK：`app/build/outputs/apk/debug/app-debug.apk`。接入设备或启动模拟�
 
 当前项目为 `fogmap-7f21f`，Android 应用包名如上。Email/Password 已启用，Firestore Standard 默认数据库已在 `asia-east2` 创建，Spark 免费方案。2026-11-26 已部署仓库规则及 13 个 Ready 索引，初始化 7 条原年份课程事件，并完成 API 33/36 两设备真实注册登录、共享及权限检查。当前工作区已取得客户端配置。
 
-协作者接入现有项目时，使用该项目已有的 Android 客户端 `google-services.json`，放到 `app/`；可从现有交付源码包取得，或由具有控制台访问权限的协作者下载。无需每人另建 Firebase 项目或重新注册应用。该文件不是管理员凭据，当前被 Git 忽略；使用 `--include-client-config` 打包时会显式收入源码 ZIP。Google Services 插件仅在该文件存在时应用。
+`app/google-services.json` 已随当前私有仓库提供。协作者克隆后可直接使用现有 Firebase 项目，在 App 内注册自己的测试账号，无需另外下载配置、另建项目或取得管理员权限。该文件只含客户端项目/应用标识等配置，不是服务账号私钥或用户密码；Firebase 允许将此类配置随代码保存，访问权限由认证和服务端规则控制。[官方说明](https://firebase.google.com/docs/projects/api-keys)。Google Services 插件仅在该文件存在时应用。
 
 后端部署和权限测试见 [backend/README.md](backend/README.md)。App 不使用 Analytics，不云同步私人图谱、草稿、学习状态或私人事项；关闭 Android 云备份与设备转移备份。
 
 ## 内容与依赖
 
-`content/bundles.json` 是唯一打包入口。Gradle 只复制各 manifest 列出的数据文件和 materials 实际引用的审核 PDF；`raw/` 不进入 APK，也不作为运行时文件依赖。
+`content/bundles.json` 是唯一打包入口。Gradle 只复制各 manifest 列出的数据文件和 materials 实际引用的审核 PDF；`raw/` 原始课件与 Handbook 已纳入私有仓库，便于协作整理；它们不进入 APK，也不作为运行时文件依赖。
 
 当前开发样例：CAN201 Lectures 3–5，22 个节点；AIP304 Lectures 1–3，24 个节点。总计 8 份引用 PDF。课程内展示覆盖范围和版本；未提供完整课程图谱，独立人工内容复核仍待完成。CAN201 的历史日期保留原年；AIP304 当前有效学期待确认，两个版本均不自动启用课程提醒。
 
@@ -80,7 +82,7 @@ python tools/validate_content.py
 
 ## 交付与生命周期复现
 
-`dist/FogMap-debug.apk` 可安装；`dist/FogMap-source.zip` 包含可重建源码、审核 PDF/JSON、Wrapper、规则、索引、测试与说明。当前交付源码包显式包含该项目的 Android 客户端 `google-services.json`，不包含 CLI 登录会话、管理员密钥、私人密码、raw、AVD 或缓存。此客户端配置仍被 Git 忽略。客户端 API key 不授予管理员权限，数据访问由已部署的规则约束。
+`dist/FogMap-debug.apk` 可安装；`dist/FogMap-source.zip` 包含可重建源码、审核 PDF/JSON、Wrapper、规则、索引、测试与说明。当前交付源码包显式包含该项目的 Android 客户端 `google-services.json`，不包含 CLI 登录会话、管理员密钥、私人密码、raw、AVD 或缓存。当前 Git 仓库也包含客户端配置；打包脚本仍只有在显式传入 `--include-client-config` 时才把它放入源码 ZIP，并始终排除 raw。客户端 API key 不授予管理员权限，数据访问由已部署的规则约束。
 
 ```powershell
 python tools/package_source.py --include-client-config

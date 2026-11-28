@@ -3,7 +3,6 @@
 local.properties
 .idea/
 *.iml
-app/google-services.json
 .env*
 *.jks
 *.keystore
@@ -15,4 +14,3 @@ tmp/
 dist/
 __pycache__/
 *.pyc
-content/courses/*/raw/

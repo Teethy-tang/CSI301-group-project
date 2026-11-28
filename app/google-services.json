@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "241535217668",
+    "project_id": "fogmap-7f21f",
+    "storage_bucket": "fogmap-7f21f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:241535217668:android:865d8bf8b0aaef97e94551",
+        "android_client_info": {
+          "package_name": "edu.xjtlu.csi301.fogmap"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDXCZjsv5NAhVuZEAPbTDNaoNmFiBwgsTQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

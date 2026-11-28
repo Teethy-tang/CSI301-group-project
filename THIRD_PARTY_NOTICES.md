@@ -29,7 +29,7 @@ Firebase CLI 的复现版本为 15.37.0，操作说明见 [backend/README.md](ba
 
 ## 课程材料
 
-课程 PDF 来自用户提供的 XJTLU CAN201／AIP304 课件和 Module Handbook。原始文件保留在 `content/courses/*/raw/`；App 仅打包 manifest 与 materials 实际引用的审核文件。文件存在或已被打包不代表整门课程知识内容已整理完成，实际覆盖和来源冲突见 [课程资料管理](content/README.md)。
+课程 PDF 来自用户提供的 XJTLU CAN201／AIP304 课件和 Module Handbook。原始文件保留在 `content/courses/*/raw/`，按团队协作需要纳入当前私有仓库；App 仅打包 manifest 与 materials 实际引用的审核文件。文件存在或已被打包不代表整门课程知识内容已整理完成，实际覆盖和来源冲突见 [课程资料管理](content/README.md)。
 
 当前打包来源如下；具体原文件名、PDF 路径、页数、哈希与修订号分别记录在 [CAN201 materials](content/courses/CAN201/data/materials.json) 和 [AIP304 materials](content/courses/AIP304/data/materials.json)。
 

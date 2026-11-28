@@ -17,7 +17,12 @@ output.mkdir(exist_ok=True)
 names = subprocess.check_output(
     ['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard'], cwd=root
 ).decode('utf-8').split('\0')
-names = [n for n in names if n and (root / n).is_file()]
+excluded_parts = {'raw', 'node_modules', 'build', 'tmp', 'dist', '.git'}
+# Git may track raw course material and the public Firebase client config.
+# Distribution contents remain independent of the repository sharing policy.
+names = [n for n in names if n and (root / n).is_file()
+         and not excluded_parts.intersection(Path(n).parts)
+         and n != 'app/google-services.json']
 if args.include_client_config:
     config = root / 'app/google-services.json'
     data = json.loads(config.read_text(encoding='utf-8'))
@@ -27,8 +32,7 @@ if args.include_client_config:
 archive = output / 'FogMap-source.zip'
 with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as target:
     for name in sorted(set(names)):
-        assert not any(part in {'raw', 'node_modules', 'build', 'tmp', 'dist', '.git'}
-                       for part in Path(name).parts), name
+        assert not excluded_parts.intersection(Path(name).parts), name
         target.write(root / name, 'FogMap/' + name)
 apk = output / 'FogMap-debug.apk'
 shutil.copy2(root / 'app/build/outputs/apk/debug/app-debug.apk', apk)
