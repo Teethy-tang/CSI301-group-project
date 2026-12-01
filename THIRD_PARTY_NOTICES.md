@@ -49,3 +49,7 @@ Firebase CLI 的复现版本为 15.37.0，操作说明见 [backend/README.md](ba
 ## 界面图形
 
 现有图标与背景使用 [drawable](app/src/main/res/drawable) 下的 XML 矢量或形状资源。当前仓库未逐项记录图标的外部来源，不能仅凭文件形式确认原创或上游授权；如确认采用第三方图形，需按实际来源补充对应出处及声明。后续新增图片、字体或图标时在此补充来源信息。
+
+## Phosphor title icons
+
+Duotone title icons adapted from https://github.com/phosphor-icons/core (assets/duotone), downloaded 2026-12-01. Copyright (c) 2023 Phosphor Icons, MIT License; full license in licenses/phosphor/LICENSE. SVG paths converted to Android VectorDrawable with the FogMap blue palette and original translucent fills. Icons: network, brain, notebook, chats-circle, calendar-dots, book-open, gear-six, user-circle, chat-circle-text, arrow-counter-clockwise.

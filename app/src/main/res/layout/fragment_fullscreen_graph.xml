@@ -1,4 +1,4 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/discovery_background" android:padding="16dp">
     <TextView android:id="@+id/graph_scope" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" android:textColor="#23374E" android:paddingBottom="8dp" />
     <edu.xjtlu.csi301.fogmap.ui.graph.GraphView android:id="@+id/fullscreen_graph_view" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:minHeight="0dp" />
     <LinearLayout android:id="@+id/graph_zoom_controls" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone">

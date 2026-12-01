@@ -44,6 +44,8 @@ public final class GraphView extends View {
     private static final float LECTURE_LABEL_MARGIN=8,LECTURE_LABEL_TOP=72;
     public GraphView(Context c){this(c,null);}
     public GraphView(Context c,AttributeSet a){super(c,a);density=getResources().getDisplayMetrics().density;setMinimumHeight((int)(260*density));setContentDescription(c.getString(R.string.graph_accessibility));
+        setOutlineProvider(new android.view.ViewOutlineProvider(){@Override public void getOutline(View view,Outline outline){outline.setRoundRect(0,0,view.getWidth(),view.getHeight(),18*density);}});setClipToOutline(true);
+
         detector=new ScaleGestureDetector(c,new ScaleGestureDetector.SimpleOnScaleGestureListener(){
             @Override public boolean onScale(ScaleGestureDetector d){
                 zoomAt(zoom*d.getScaleFactor(),d.getFocusX()/density,d.getFocusY()/density,false);
@@ -235,7 +237,7 @@ public final class GraphView extends View {
         }
         invalidate();
     }
-    @Override protected void onDraw(Canvas canvas){super.onDraw(canvas);canvas.drawColor(0xffeef3fa);canvas.save();canvas.scale(density,density);canvas.translate(panX,panY);canvas.scale(zoom,zoom);
+    @Override protected void onDraw(Canvas canvas){super.onDraw(canvas);canvas.drawColor(0xfff5f1e9);canvas.save();canvas.scale(density,density);canvas.translate(panX,panY);canvas.scale(zoom,zoom);
         if(lectureGraph){drawLectureGraph(canvas);canvas.restore();return;}
         drawKnowledgeGroups(canvas);
         paint.setStrokeWidth(1.6f);
@@ -252,8 +254,8 @@ public final class GraphView extends View {
         RectF bounds=new RectF();
         for(Item i:items){boolean active=i.id.equals(selected);bounds.set(i.x,i.y,i.x+nodeWidth,i.y+nodeHeight);
             if(bounds.right<clip.left||bounds.left>clip.right||bounds.bottom<clip.top||bounds.top>clip.bottom)continue;
-            paint.setStyle(Paint.Style.FILL);paint.setColor(active?0xff275ba8:0xffffffff);canvas.drawRoundRect(bounds,12,12,paint);paint.setStyle(Paint.Style.STROKE);paint.setColor(active?0xff173d72:0xffacbdd4);canvas.drawRoundRect(bounds,12,12,paint);
-            textPaint.setColor(active?Color.WHITE:0xff173456);textPaint.setTextSize((conceptOverview?13:14)*getResources().getConfiguration().fontScale);textPaint.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));
+            paint.setStyle(Paint.Style.FILL);paint.setColor(active?0xff4568ab:0xffffffff);canvas.drawRoundRect(bounds,16,16,paint);paint.setStyle(Paint.Style.STROKE);paint.setColor(active?0xff173d72:0xffbec9da);canvas.drawRoundRect(bounds,16,16,paint);
+            textPaint.setColor(active?Color.WHITE:0xff263449);textPaint.setTextSize((conceptOverview?13:14)*getResources().getConfiguration().fontScale);textPaint.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));
             String title=conceptOverview?i.topic:i.title;
             int padding=conceptOverview?5:10;
             int textWidth=(int)nodeWidth-2*padding;
@@ -270,9 +272,9 @@ public final class GraphView extends View {
     private void drawKnowledgeGroups(Canvas canvas){
         paint.setPathEffect(null);
         paint.setStyle(Paint.Style.FILL);
-        paint.setColor(0xffe0eafa);
+        paint.setColor(0xffe3eaf9);
         textPaint.setTextSize(24*getResources().getConfiguration().fontScale);
-        textPaint.setColor(0xff173456);
+        textPaint.setColor(0xff263449);
         textPaint.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));
         for(Map.Entry<String,RectF> group:knowledgeGroups.entrySet()){
             RectF bounds=group.getValue();
@@ -297,17 +299,17 @@ public final class GraphView extends View {
             float x=item.x+LECTURE_WIDTH/2,y=item.y+LECTURE_CENTER_Y;
             boolean active=item.id.equals(selected);
             paint.setStyle(Paint.Style.FILL);
-            paint.setColor(active?0xff275ba8:Color.WHITE);
+            paint.setColor(active?0xff4568ab:Color.WHITE);
             canvas.drawCircle(x,y,radius,paint);
             paint.setStyle(Paint.Style.STROKE);
             paint.setColor(active?0xff173d72:0xff7891b3);
             canvas.drawCircle(x,y,radius,paint);
             textPaint.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));
             textPaint.setTextSize(Math.max(16,11/zoom)*fontScale);
-            textPaint.setColor(active?Color.WHITE:0xff173456);
+            textPaint.setColor(active?Color.WHITE:0xff263449);
             canvas.drawText(item.badge,x-textPaint.measureText(item.badge)/2,
                     y-(textPaint.ascent()+textPaint.descent())/2,textPaint);
-            textPaint.setColor(0xff173456);
+            textPaint.setColor(0xff263449);
             textPaint.setTextSize(Math.max(16,10/zoom)*fontScale);
             StaticLayout topic=StaticLayout.Builder.obtain(item.topic,0,item.topic.length(),textPaint,(int)(LECTURE_WIDTH+2*LECTURE_LABEL_MARGIN))
                     .setAlignment(Layout.Alignment.ALIGN_CENTER).setIncludePad(false)

@@ -15,7 +15,7 @@ public final class FeedbackFragment extends AuthenticatedFragment {
     @Override public void onCreate(Bundle state){super.onCreate(state);if(state!=null){requestId=state.getString("requestId",requestId);buffer=state.getString("reason","");bufferUid=state.getString("owner");}}
     @Override protected void renderAccount(){
         if(!Objects.equals(bufferUid,token.uid())){buffer="";bufferUid=token.uid();requestId=UUID.randomUUID().toString();}
-        heading(getString(R.string.feedback));
+        featureHeader(getString(R.string.feedback),R.string.style_feedback_intro,true);
         if(arg("targetKind")==null){button(R.string.refresh,()->{clear();cursor=null;renderAccount();});loadTickets();return;}
         text(arg("targetId"),16);reason=input(R.string.feedback_reason,buffer,true);watch(reason,value->buffer=value);label(R.string.feedback_notice);
         button(R.string.submit,this::submit);button(R.string.my_feedback,()->go(R.id.feedback,null));

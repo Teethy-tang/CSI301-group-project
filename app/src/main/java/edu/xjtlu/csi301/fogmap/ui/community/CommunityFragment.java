@@ -22,10 +22,10 @@ public final class CommunityFragment extends AuthenticatedFragment {
     private static final String[] CATEGORIES={"path","explanation","pitfall","resource"};
     @Override protected void renderAccount(){
         data=app().courses().get(arg("courseId"));boolean mine=getArguments()!=null&&getArguments().getBoolean("mine");
-        if(data==null&&!mine){heading(getString(R.string.choose_course));var s=app().courses().state().getValue();if(s!=null)rows(s.courses().stream().map(c->new Row(c.course.code,c.course.name,()->go(R.id.community,scope(c.course.id,null,null)))).collect(Collectors.toList()));return;}
+        if(data==null&&!mine){featureHeader(getString(R.string.community),R.string.style_community_intro,true);section(R.string.choose_course);courseChoices(R.id.community);return;}
         if(arg("postId")!=null){app().community().get(token,arg("postId"),p->{if(alive()){clear();if(p==null)label(R.string.missing_content);else detail(p);}},this::showError);return;}
         if(arg("documentId")!=null){choosePublication();return;}
-        heading(data==null?getString(R.string.my_posts):data.course.code+" · "+getString(R.string.community));if(arg("nodeId")!=null&&data.node(arg("nodeId"))!=null)text(data.node(arg("nodeId")).title,16);
+        featureHeader(data==null?getString(R.string.my_posts):data.course.code+" · "+getString(R.string.community),R.string.style_community_intro,true);if(arg("nodeId")!=null&&data.node(arg("nodeId"))!=null)text(data.node(arg("nodeId")).title,16);
         Spinner filter=new Spinner(requireContext());filter.setAdapter(new ArrayAdapter<>(requireContext(),android.R.layout.simple_spinner_dropdown_item,new String[]{getString(R.string.all_categories),getString(R.string.category_path),getString(R.string.category_explanation),getString(R.string.category_pitfall),getString(R.string.category_resource)}));filter.setSelection(category==null?0:Arrays.asList(CATEGORIES).indexOf(category)+1);content.addView(filter);filter.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){public void onNothingSelected(android.widget.AdapterView<?> p){}public void onItemSelected(android.widget.AdapterView<?> p,android.view.View v,int pos,long id){String next=pos==0?null:CATEGORIES[pos-1];if(!Objects.equals(category,next)){category=next;cursor=null;loading=false;listGeneration++;clear();renderAccount();}}});
         button(R.string.refresh,()->{clear();cursor=null;loading=false;listGeneration++;renderAccount();});load(mine);
         pendingRequests();

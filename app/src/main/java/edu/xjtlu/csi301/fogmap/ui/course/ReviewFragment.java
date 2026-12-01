@@ -8,7 +8,7 @@ import edu.xjtlu.csi301.fogmap.ui.account.AuthenticatedFragment;
 import java.util.*;
 
 public final class ReviewFragment extends AuthenticatedFragment {
-    @Override protected void renderAccount(){heading(getString(R.string.review_learning));
+    @Override protected void renderAccount(){featureHeader(getString(R.string.review_learning),R.string.style_review_intro,false);
         app().local().run(token,db->{List<LocalRecord> list=new ArrayList<>(db.dao().records("recent"));list.addAll(db.dao().records("learningState"));list.addAll(db.dao().records("bookmark"));list.addAll(db.dao().records("reading"));return list;},records->{if(!alive())return;List<Row> rows=new ArrayList<>();for(LocalRecord record:records){
             if(record.kind.equals("recent")||record.kind.equals("reading")){LearningPosition p=app().local().gson.fromJson(record.payload,LearningPosition.class);CourseData c=app().courses().get(p.courseId);if(c==null||!c.course.courseVersionId.equals(p.courseVersionId))continue;
                 if(record.kind.equals("recent")){CourseData.Node n=c.node(p.nodeId);rows.add(new Row(getString(R.string.resume_learning,c.course.code),n==null?c.course.name:n.title,()->go(R.id.study,p.arguments())));}
