@@ -11,7 +11,7 @@
     <string name="graph_items">Browse graph items</string>
     <string name="app_name">FogMap</string>
     <string name="default_display_name">Learner</string>
-    <string name="courses">Courses</string><string name="personal">My Understanding</string><string name="community">Community</string><string name="schedule">Schedule</string>
+    <string name="courses">Courses</string><string name="personal">My Notes</string><string name="community">Community</string><string name="schedule">Schedule</string>
     <string name="settings">Account and settings</string><string name="back">Back</string><string name="loading">Loading…</string><string name="retry">Retry</string><string name="cancel">Cancel</string><string name="close">Close</string>
     <string name="load_error">Content could not be loaded. %1$s</string>
     <string name="course_intro">Find your next step in understanding.</string>
@@ -60,7 +60,7 @@
     <string name="cloud_missing">Cloud services are not configured in this build. Add the Firebase client configuration and rebuild. Guest courses and PDFs remain available.</string>
     <string name="not_implemented">This feature is still in development. No data has been saved or published.</string>
     <string name="choose_course">Choose a course</string><string name="local_only">Private content stays on this device. Signing in does not provide a cloud backup or restore after uninstalling.</string>
-    <string name="empty_personal">No personal documents yet. Create one or copy a course concept.</string><string name="new_document">New understanding</string><string name="copy_preset">Copy to My Understanding</string>
+    <string name="empty_personal">No personal documents yet. Create one or copy a course concept.</string><string name="new_document">New note</string><string name="copy_preset">Copy to My Notes</string>
     <string name="save">Save</string><string name="discard">Discard</string><string name="keep_editing">Keep editing</string><string name="delete">Delete</string><string name="edit">Edit</string>
     <string name="title">Title</string><string name="overall">Overall explanation</string><string name="saved">Saved on this device.</string><string name="draft_saved">Draft saved on this device. Explicitly save to update the document.</string>
     <string name="unsaved_title">Save your changes?</string><string name="unsaved_body">Save the document, discard this draft, or continue editing.</string>

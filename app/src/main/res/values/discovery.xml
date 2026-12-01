@@ -1,0 +1,31 @@
+<resources>
+    <color name="discovery_background">#FCFAF6</color>
+    <color name="discovery_blue">#E3EAF9</color>
+    <color name="discovery_peach">#F9E4D4</color>
+    <string name="discovery_eyebrow">YOUR LEARNING SPACE</string>
+    <string name="discovery_title">Make sense of what you learn.</string>
+    <string name="discovery_subtitle">Connect concepts, explore the slides, and build your own understanding.</string>
+    <string name="discovery_courses">Your courses</string>
+    <string name="discovery_explore">Explore course &#8594;</string>
+    <string name="discovery_guest">Browse courses and read slides without an account.</string>
+    <string name="discovery_course_intro">Find the connections between concepts and return to the original slides.</string>
+    <string name="discovery_sample">Sample content &#183; Lectures %1$s</string>
+    <string name="discovery_complete">Course content &#183; Lectures %1$s</string>
+    <string name="style_personal_intro">A space for your explanations, connections and ideas. Choose a course to begin.</string>
+    <string name="style_community_intro">Explore other perspectives. Keep a useful explanation or share your own.</string>
+    <string name="style_schedule_intro">Keep course dates and personal plans in view. Set reminders when you need them.</string>
+    <string name="style_auth_intro">Keep your understanding and connect with other learners.</string>
+    <string name="style_settings_intro">Your account, learning preferences and data controls.</string>
+    <string name="style_preferences">Learning preferences</string>
+    <string name="style_data_controls">Local data controls</string>
+    <string name="style_review_intro">Return to your reading positions, bookmarks and learning marks.</string>
+    <string name="style_feedback_intro">Help keep course content and shared explanations useful.</string>
+    <string name="style_reader_intro">Read the original material, then return to your learning.</string>
+    <string name="style_concept_intro">Explore the explanation, follow its connections and check the original source.</string>
+    <string name="layout_personal_title">Build your understanding</string>
+    <string name="layout_community_title">Learn from each other</string>
+    <string name="layout_schedule_title">Your study plans</string>
+    <string name="layout_view_shares">View shared ideas &#8594;</string>
+    <string name="layout_open_notes">Open my notes &#8594;</string>
+    <string name="layout_scoped_search">Search concepts &#183; %1$s</string>
+</resources>

@@ -32,10 +32,10 @@ public final class PersonalFragment extends AuthenticatedFragment {
     }
     @Override protected void renderAccount(){
         if(!Objects.equals(model.uid,token.uid())){model.document=null;model.loaded=false;model.dirty=false;model.uid=token.uid();}
-        if(arg("courseId")==null){heading(getString(R.string.choose_course));var s=app().courses().state().getValue();if(s!=null)rows(s.courses().stream().map(c->new Row(c.course.code,c.course.name,()->go(R.id.personal,scope(c.course.id,null,null)))).collect(Collectors.toList()));return;}
+        if(arg("courseId")==null){featureHeader(getString(R.string.personal),R.string.style_personal_intro,false);section(R.string.choose_course);courseChoices(R.id.personal);return;}
         data=app().courses().get(arg("courseId"));if(data==null){label(R.string.loading);return;}
         if(arg("documentId")!=null){if(model.loaded){editor();return;}loadDocument();return;}
-        clear();heading(data.course.code+" · "+getString(R.string.personal));label(R.string.local_only);
+        clear();featureHeader(data.course.code+" · "+getString(R.string.personal),R.string.style_personal_intro,false);label(R.string.local_only);
         if(arg("nodeId")!=null){CourseData.Node n=data.node(arg("nodeId"));if(n!=null){text(n.title,18);button(R.string.copy_preset,()->{PersonalDocument d=DocumentRules.fromPreset(data,n.id,token.uid());openNew(d);});}}
         button(R.string.new_document,()->{PersonalDocument d=new PersonalDocument();d.ownerUid=token.uid();d.courseId=data.course.id;d.courseVersionId=data.course.courseVersionId;if(arg("nodeId")!=null)d.linkedNodeIds.add(arg("nodeId"));openNew(d);});
         app().local().run(token,db->{List<PersonalDocument> docs=new ArrayList<>();Set<String> ids=new HashSet<>();for(DocumentEntity e:db.dao().documents(data.course.id)){docs.add(app().local().gson.fromJson(e.payload,PersonalDocument.class));ids.add(e.id);}for(DraftEntity draft:db.dao().drafts(data.course.id))if(!ids.contains(draft.documentId))docs.add(app().local().gson.fromJson(draft.payload,PersonalDocument.class));return docs;},docs->{if(!alive())return;List<Row> rows=new ArrayList<>();for(PersonalDocument d:docs)if(arg("nodeId")==null||d.linkedNodeIds.contains(arg("nodeId")))rows.add(new Row(d.title.isBlank()?getString(R.string.new_document):d.title,d.overallExplanation,()->openId(d.id)));if(rows.isEmpty())label(R.string.empty_personal);else rows(rows);},this::error);

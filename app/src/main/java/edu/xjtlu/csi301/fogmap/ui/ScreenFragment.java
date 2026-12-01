@@ -22,29 +22,69 @@ public abstract class ScreenFragment extends Fragment {
     private FogMapApp application;
     public ScreenFragment(){super(R.layout.fragment_screen);}
     @Override public void onAttach(@NonNull android.content.Context context){super.onAttach(context);application=(FogMapApp)context.getApplicationContext();}
-    @Override public void onViewCreated(@NonNull View view,Bundle state){binding=FragmentScreenBinding.bind(view);content=binding.content;}
+    @Override public void onViewCreated(@NonNull View view,Bundle state){binding=FragmentScreenBinding.bind(view);content=binding.content;binding.scroll.setBackgroundColor(requireContext().getColor(R.color.discovery_background));}
     protected FogMapApp app(){return application;}
     protected String arg(String key){return getArguments()==null?null:getArguments().getString(key);}
     protected void clear(){content.removeAllViews();}
-    protected TextView text(CharSequence value,int sp){TextView t=new TextView(requireContext());t.setText(value);t.setTextSize(sp);t.setLineSpacing(dp(3),1.08f);t.setTextColor(0xff23374e);t.setPadding(0,dp(4),0,dp(8));t.setTextIsSelectable(true);content.addView(t);return t;}
-    protected TextView heading(CharSequence value){TextView t=text(value,22);t.setTypeface(null,android.graphics.Typeface.BOLD);return t;}
+    protected TextView text(CharSequence value,int sp){TextView t=new TextView(requireContext());t.setText(value);t.setTextSize(sp);t.setLineSpacing(dp(3),1.12f);t.setTextColor(0xff263449);t.setPadding(0,dp(4),0,dp(8));t.setTextIsSelectable(true);content.addView(t);return t;}
+    protected TextView heading(CharSequence value){TextView t=text(value,26);t.setTypeface(null,android.graphics.Typeface.BOLD);t.setPadding(0,dp(4),0,dp(10));androidx.core.view.ViewCompat.setAccessibilityHeading(t,true);return t;}
     protected TextView label(int res){return text(getString(res),15);}
-    protected TextView section(int res){TextView title=text(getString(res),17);title.setTypeface(null,android.graphics.Typeface.BOLD);title.setPadding(0,dp(12),0,dp(10));return title;}
-    protected TextView caption(CharSequence value){TextView t=text(value,13);t.setTextColor(0xff617187);return t;}
-    protected void divider(){View line=new View(requireContext());line.setBackgroundColor(0xffe4eaf2);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,dp(1));lp.setMargins(0,dp(8),0,dp(8));content.addView(line,lp);}
-    protected void card(Runnable render){LinearLayout parent=content;com.google.android.material.card.MaterialCardView card=new com.google.android.material.card.MaterialCardView(requireContext());card.setRadius(dp(16));card.setCardElevation(0);card.setStrokeWidth(dp(1));card.setStrokeColor(0xffdce4ef);card.setCardBackgroundColor(0xffffffff);LinearLayout body=new LinearLayout(requireContext());body.setOrientation(LinearLayout.VERTICAL);body.setPadding(dp(16),dp(12),dp(16),dp(12));card.addView(body);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.setMargins(0,dp(4),0,dp(12));parent.addView(card,lp);content=body;try{render.run();}finally{content=parent;}}
+    protected TextView section(int res){TextView title=text(getString(res),17);title.setTypeface(null,android.graphics.Typeface.BOLD);title.setPadding(0,dp(12),0,dp(8));androidx.core.view.ViewCompat.setAccessibilityHeading(title,true);return title;}
+    protected TextView caption(CharSequence value){TextView t=text(value,13);t.setTextColor(0xff657084);return t;}
+    protected void divider(){View line=new View(requireContext());line.setBackgroundColor(0xffe8e3dc);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,dp(1));lp.setMargins(0,dp(8),0,dp(8));content.addView(line,lp);}
+    protected void card(Runnable render){LinearLayout parent=content;com.google.android.material.card.MaterialCardView card=new com.google.android.material.card.MaterialCardView(requireContext());card.setRadius(dp(22));card.setCardElevation(0);card.setStrokeWidth(dp(1));card.setStrokeColor(0xffe8e3dc);card.setCardBackgroundColor(0xffffffff);LinearLayout body=new LinearLayout(requireContext());body.setOrientation(LinearLayout.VERTICAL);body.setPadding(dp(18),dp(12),dp(18),dp(12));card.addView(body);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.setMargins(0,dp(4),0,dp(10));parent.addView(card,lp);content=body;try{render.run();}finally{content=parent;}}
+    protected void titleIcon(TextView title,int resource){
+        android.graphics.drawable.Drawable icon=androidx.appcompat.content.res.AppCompatResources.getDrawable(requireContext(),resource);
+        if(icon==null||!(title.getParent() instanceof LinearLayout))return;
+        LinearLayout parent=(LinearLayout)title.getParent();int index=parent.indexOfChild(title);
+        parent.removeView(title);
+        LinearLayout row=new LinearLayout(requireContext());row.setGravity(Gravity.TOP);parent.addView(row,index,new LinearLayout.LayoutParams(-1,-2));
+        ImageView image=new ImageView(requireContext());image.setImageDrawable(icon);image.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        LinearLayout.LayoutParams imageParams=new LinearLayout.LayoutParams(dp(24),dp(24));imageParams.setMarginEnd(dp(10));imageParams.topMargin=dp(7);row.addView(image,imageParams);
+        row.addView(title,new LinearLayout.LayoutParams(0,-2,1));
+    }
+    protected int courseIcon(String name){
+        String key=name.toLowerCase(java.util.Locale.ROOT);
+        if(key.contains("network"))return R.drawable.ic_duo_network;
+        if(key.contains("machine learning"))return R.drawable.ic_duo_brain;
+        return R.drawable.ic_duo_book_open;
+    }
+    private int featureIcon(int description){
+        if(description==R.string.style_personal_intro)return R.drawable.ic_duo_notebook;
+        if(description==R.string.style_auth_intro)return R.drawable.ic_duo_user_circle;
+        if(description==R.string.style_settings_intro)return R.drawable.ic_duo_gear_six;
+        if(description==R.string.style_community_intro)return R.drawable.ic_duo_chats_circle;
+        if(description==R.string.style_feedback_intro)return R.drawable.ic_duo_chat_circle_text;
+        if(description==R.string.style_schedule_intro)return R.drawable.ic_duo_calendar_dots;
+        if(description==R.string.style_review_intro)return R.drawable.ic_duo_arrow_counter_clockwise;
+        if(description==R.string.style_concept_intro)return R.drawable.ic_duo_brain;
+        return R.drawable.ic_duo_book_open;
+    }
+    protected void featureHeader(CharSequence title,int description,boolean peach){
+        LinearLayout parent=content;
+        card(()->{CharSequence display=title;if(title.toString().equals(getString(R.string.personal)))display=getString(R.string.layout_personal_title);else if(title.toString().equals(getString(R.string.community)))display=getString(R.string.layout_community_title);else if(title.toString().equals(getString(R.string.schedule)))display=getString(R.string.layout_schedule_title);TextView name=heading(display);titleIcon(name,featureIcon(description));name.setTextSize(23);name.setPadding(0,dp(2),0,dp(8));TextView subtitle=text(getString(description),14);subtitle.setPadding(0,0,0,dp(2));});
+        ((com.google.android.material.card.MaterialCardView)parent.getChildAt(parent.getChildCount()-1)).setCardBackgroundColor(requireContext().getColor(peach?R.color.discovery_peach:R.color.discovery_blue));
+    }
+    protected void courseChoices(int destination){
+        var state=app().courses().state().getValue();if(state==null)return;int index=0;
+        for(var course:state.courses()){
+            LinearLayout parent=content;
+            card(()->{TextView code=caption(course.course.code);code.setTextIsSelectable(false);code.setLetterSpacing(.08f);TextView name=heading(course.course.name);name.setTextSize(21);titleIcon(name,courseIcon(course.course.name));name.setTextIsSelectable(false);TextView open=text(getString(destination==R.id.community?R.string.layout_view_shares:R.string.layout_open_notes),14);open.setTextIsSelectable(false);open.setTextColor(0xff365898);open.setTypeface(null,android.graphics.Typeface.BOLD);});
+            var tile=(com.google.android.material.card.MaterialCardView)parent.getChildAt(parent.getChildCount()-1);tile.setCardBackgroundColor(requireContext().getColor(index++%2==0?R.color.discovery_blue:R.color.discovery_peach));tile.setClickable(true);tile.setFocusable(true);tile.setOnClickListener(v->go(destination,scope(course.course.id,null,null)));
+        }
+    }
     protected void field(int name,CharSequence value){caption(getString(name));text(value,15);}
     protected void disclosure(int title,Runnable render){LinearLayout parent=content;LinearLayout body=new LinearLayout(requireContext());body.setOrientation(LinearLayout.VERTICAL);MaterialButton toggle=button(getString(title)+"  +",()->{});toggle.setOnClickListener(v->{boolean expand=body.getVisibility()!=View.VISIBLE;body.setVisibility(expand?View.VISIBLE:View.GONE);toggle.setText(getString(title)+(expand?"  −":"  +"));});parent.addView(body);content=body;try{render.run();}finally{content=parent;}body.setVisibility(View.GONE);}
 
-    protected MaterialButton button(int res,Runnable action){MaterialButton b=button(getString(res),action);if(res==R.string.save||res==R.string.publish||res==R.string.enter_learning||res==R.string.register||res==R.string.new_event){b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(0xff275ba8));b.setTextColor(0xffffffff);}return b;}
-    protected MaterialButton button(CharSequence title,Runnable action){MaterialButton b=new MaterialButton(requireContext(),null,com.google.android.material.R.attr.materialButtonOutlinedStyle);b.setText(title);b.setMinHeight(dp(48));b.setMaxLines(5);b.setTextSize(14);b.setCornerRadius(dp(12));b.setOnClickListener(v->action.run());LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.setMargins(0,dp(3),0,dp(5));content.addView(b,lp);return b;}
-    protected void actions(int[] labels,Runnable... actions){LinearLayout row=new LinearLayout(requireContext());row.setOrientation(LinearLayout.HORIZONTAL);content.addView(row);for(int i=0;i<labels.length;i++){MaterialButton b=new MaterialButton(requireContext(),null,com.google.android.material.R.attr.materialButtonOutlinedStyle);b.setText(labels[i]);b.setMinHeight(dp(48));b.setTextSize(12);b.setPadding(dp(6),0,dp(6),0);b.setMaxLines(2);final Runnable action=actions[i];b.setOnClickListener(v->action.run());LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);lp.setMargins(dp(2),0,dp(2),0);row.addView(b,lp);}}
+    protected MaterialButton button(int res,Runnable action){MaterialButton b=button(getString(res),action);if(res==R.string.save||res==R.string.publish||res==R.string.enter_learning||res==R.string.new_document||res==R.string.sign_in||res==R.string.new_event){b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(0xff4568ab));b.setTextColor(0xffffffff);}return b;}
+    protected MaterialButton button(CharSequence title,Runnable action){MaterialButton b=new MaterialButton(requireContext(),null,com.google.android.material.R.attr.materialButtonOutlinedStyle);b.setText(title);b.setMinHeight(dp(48));b.setMaxLines(5);b.setTextSize(14);b.setCornerRadius(dp(16));b.setAllCaps(false);b.setStrokeColor(android.content.res.ColorStateList.valueOf(0xffd9dfeb));b.setTextColor(0xff365898);b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(0xfff3f5fa));b.setOnClickListener(v->action.run());LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.setMargins(0,dp(3),0,dp(5));content.addView(b,lp);return b;}
+    protected void actions(int[] labels,Runnable... actions){LinearLayout row=new LinearLayout(requireContext());row.setOrientation(LinearLayout.HORIZONTAL);content.addView(row);for(int i=0;i<labels.length;i++){MaterialButton b=new MaterialButton(requireContext(),null,com.google.android.material.R.attr.materialButtonOutlinedStyle);b.setText(labels[i]);b.setMinHeight(dp(48));b.setTextSize(12);b.setCornerRadius(dp(14));b.setAllCaps(false);b.setPadding(dp(6),0,dp(6),0);b.setMaxLines(2);final Runnable action=actions[i];b.setOnClickListener(v->action.run());LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);lp.setMargins(dp(2),0,dp(2),0);row.addView(b,lp);}}
     protected TextInputEditText input(int hint,String value,boolean multiline){
-        TextInputLayout box=new TextInputLayout(requireContext());box.setHint(getString(hint));box.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);
+        TextInputLayout box=new TextInputLayout(requireContext());box.setHint(getString(hint));box.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);box.setBoxCornerRadii(dp(14),dp(14),dp(14),dp(14));box.setBoxBackgroundColor(0xffffffff);box.setBoxStrokeColor(0xff4568ab);
         TextInputEditText e=new TextInputEditText(box.getContext());e.setText(value);e.setTextSize(16);e.setMinHeight(dp(56));
         e.setInputType(multiline?android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE:android.text.InputType.TYPE_CLASS_TEXT);
         if(multiline){e.setMinLines(3);e.setGravity(Gravity.TOP);}else e.setSingleLine(true);
-        box.addView(e,new LinearLayout.LayoutParams(-1,-2));LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.setMargins(0,dp(4),0,dp(12));content.addView(box,lp);return e;
+        box.addView(e,new LinearLayout.LayoutParams(-1,-2));LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.setMargins(0,dp(4),0,dp(10));content.addView(box,lp);return e;
     }
     protected void watch(EditText e,Consumer<String> consumer){e.addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence s,int a,int c,int f){}public void onTextChanged(CharSequence s,int a,int b,int c){consumer.accept(s.toString());}public void afterTextChanged(Editable e){}});}
     protected void go(int destination,Bundle args){((MainActivity)requireActivity()).navigate(destination,args);}

@@ -1,6 +1,6 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:id="@+id/courses" android:title="@string/courses" android:icon="@drawable/ic_courses" />
-    <item android:id="@+id/personal" android:title="@string/personal" android:icon="@drawable/ic_personal" />
-    <item android:id="@+id/community" android:title="@string/community" android:icon="@drawable/ic_community" />
-    <item android:id="@+id/schedule" android:title="@string/schedule" android:icon="@drawable/ic_schedule" />
+    <item android:id="@+id/courses" android:title="@string/courses" android:icon="@drawable/ic_duo_book_open" />
+    <item android:id="@+id/personal" android:title="@string/personal" android:icon="@drawable/ic_duo_notebook" />
+    <item android:id="@+id/community" android:title="@string/community" android:icon="@drawable/ic_duo_chats_circle" />
+    <item android:id="@+id/schedule" android:title="@string/schedule" android:icon="@drawable/ic_duo_calendar_dots" />
 </menu>

@@ -9,7 +9,7 @@ import edu.xjtlu.csi301.fogmap.ui.ScreenFragment;
 
 public final class AuthFragment extends ScreenFragment {
     private boolean busy;
-    @Override public void onViewCreated(@NonNull View view,Bundle state){super.onViewCreated(view,state);heading(getString(R.string.sign_in));label(R.string.local_only);
+    @Override public void onViewCreated(@NonNull View view,Bundle state){super.onViewCreated(view,state);featureHeader(getString(R.string.sign_in),R.string.style_auth_intro,false);caption(getString(R.string.local_only));
         if(!app().session().configured()){label(R.string.cloud_missing);return;}
         TextInputEditText name=input(R.string.display_name,"",false),email=input(R.string.email,"",false),password=input(R.string.password,"",false);
         email.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);

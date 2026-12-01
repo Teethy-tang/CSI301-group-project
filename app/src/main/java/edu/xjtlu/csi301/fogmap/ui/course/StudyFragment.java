@@ -56,9 +56,16 @@ public final class StudyFragment extends ScreenFragment {
     private void render(){
         clear();graph=null;conceptGraph=null;
         CourseData.Node node=data.node(arg("nodeId"));CourseData.Lecture lecture=data.lecture(arg("lectureId"));
-        heading(node!=null?node.title:lecture!=null?getString(R.string.lecture_format,lecture.lectureNumber,lecture.title):data.course.code+" · "+data.course.name);
+        featureHeader(node!=null?node.title:lecture!=null?getString(R.string.lecture_format,lecture.lectureNumber,lecture.title):data.course.code+" · "+data.course.name,node!=null?R.string.style_concept_intro:R.string.discovery_course_intro,false);
         caption(data.course.code+" · "+getString("demo".equals(data.course.datasetKind)?R.string.demo:R.string.reference));
         if(node!=null){renderNode(node);Integer scroll=model.state.get("scroll");if(scroll!=null)binding.scroll.post(()->{if(binding!=null)binding.scroll.scrollTo(0,scroll);});return;}
+        if(lecture==null&&arg("mode")==null){
+            binding.scroll.setBackgroundColor(requireContext().getColor(R.color.discovery_background));
+            com.google.android.material.button.MaterialButton start=button(R.string.enter_learning,()->{Bundle b=scope(data.course.id,null,null);b.putString("mode","overview");go(R.id.study,b);});
+            start.setCornerRadius(dp(16));
+            searchBox(null);
+            courseInformation();restoreScroll();return;
+        }
         searchBox(lecture);
         if(lecture==null){
             if(arg("mode")==null){courseInformation();restoreScroll();return;}
@@ -126,7 +133,7 @@ public final class StudyFragment extends ScreenFragment {
     }
     private void searchBox(CourseData.Lecture lecture){
         TextInputEditText input=input(R.string.search_short,model.query(),false);input.setId(R.id.search_input);
-        caption(getString(R.string.search_scope,lecture==null?data.course.code:lecture.title));
+        ((com.google.android.material.textfield.TextInputLayout)input.getParent().getParent()).setHint(getString(R.string.layout_scoped_search,lecture==null?data.course.code:getString(R.string.lecture_format,lecture.lectureNumber,lecture.title)));
         results=new LinearLayout(requireContext());results.setOrientation(LinearLayout.VERTICAL);content.addView(results);
         watch(input,q->{model.state.set("query",q);if(search!=null)handler.removeCallbacks(search);search=()->renderResults(q,lecture);handler.postDelayed(search,200);});renderResults(model.query(),lecture);
     }
@@ -152,11 +159,6 @@ public final class StudyFragment extends ScreenFragment {
                 ()->caption(getString(R.string.reference_schedule_notice)),()->{
             for(CourseData.Event event:data.events.stream().limit(3).collect(Collectors.toList())){text(event.title,15);caption(event.startAt!=null?java.time.OffsetDateTime.parse(event.startAt).format(java.time.format.DateTimeFormatter.ofPattern("dd MMM yyyy · HH:mm",Locale.ENGLISH)):event.dateOnly!=null?event.dateOnly:getString(R.string.time_unknown));divider();}
             button(R.string.view_course_schedule,()->go(R.id.schedule,scope(data.course.id,null,null)));
-        });
-        button(R.string.enter_learning,()->{
-            Bundle args=scope(data.course.id,null,null);
-            args.putString("mode","overview");
-            go(R.id.study,args);
         });
         button(R.string.review_learning,()->go(R.id.review,null));
         disclosure(R.string.content_sources,()->card(()->{field(R.string.coverage,data.manifest.coverage.description);divider();field(R.string.course_version,data.course.courseVersionId);caption(data.course.description);button(R.string.sources,()->chooseSources(data.materials.stream().filter(m->"handbook".equals(m.kind)).map(m->source(m.id,1)).collect(Collectors.toList())));}));
