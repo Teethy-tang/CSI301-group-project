@@ -88,3 +88,9 @@ python tools/validate_content.py
 ## AIP304 材料核查（2026-11-25）
 
 10 份课件的正文封面分别标记 Lecture 1、2、3、4、5、6、8（Decision Trees）、8（Bagging & Boosting）、10、11。两份 Lecture 8 不自动合并或重编号，Lecture 7／9 的缺失情况待确认。Handbook 未凭文件名认定适用 2026 学期；当前有效日期、完整日程和全量知识点均未审核。原件保持只读。
+
+## AIP304 新增材料（2026-12-01）
+
+新增原件 `courses/AIP304/raw/AIP304_2627_Lecture_12 RNN and LSTM.pdf`，共 93 个物理页，封面标记 AIP304 Lecture 12、Erick Purwanto。现有 AIP304 原始材料为 11 份课件和 1 份 Handbook，共 655 页；两课程原始 PDF 合计 25 份。
+
+用户反馈补充后课程材料应已齐全。本次确认新增文件可读取及封面编号，未据此认定 Lecture 7／9 与重复 Lecture 8 的编号疑问已解决，也未完成全课程内容复核。新增文件仅纳入 raw 归档；App 内已审核内容覆盖与打包清单不变。
