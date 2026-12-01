@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "datasetVersion": 2,
+  "datasetVersion": 4,
   "courseId": "can201",
   "courseVersionId": "can201-2025-26-s1",
   "datasetKind": "reference",
   "academicYear": "2025/26",
   "semester": "SEM1",
-  "updatedAt": "2026-11-27T12:00:00+08:00",
+  "updatedAt": "2026-12-01T18:40:53+08:00",
   "files": [
     "course.json",
     "lectures.json",
@@ -17,12 +17,21 @@
   ],
   "coverage": {
     "lectureIds": [
+      "can201-2025-26-s1:l01",
+      "can201-2025-26-s1:l02",
       "can201-2025-26-s1:l03",
       "can201-2025-26-s1:l04",
-      "can201-2025-26-s1:l05"
+      "can201-2025-26-s1:l05",
+      "can201-2025-26-s1:l06",
+      "can201-2025-26-s1:l07",
+      "can201-2025-26-s1:l08",
+      "can201-2025-26-s1:l09",
+      "can201-2025-26-s1:l10",
+      "can201-2025-26-s1:l11",
+      "can201-2025-26-s1:l12"
     ],
-    "nodeCount": 22,
-    "description": "22 reviewed starter concepts across Lectures 3, 4, 5. Full course coverage and an independent human review remain pending.",
+    "nodeCount": 105,
+    "description": "105 core concepts across all 12 source lectures. Slides cover additional examples and details. Independent content review is pending.",
     "isCompleteCourse": false
   }
 }

@@ -65,7 +65,7 @@ courses/CAN201/
 
 | 对象 | 必要字段与可空字段 |
 | --- | --- |
-| Course | `id`、`code`、`name`、`courseVersionId`、`description`、`academicYear?`、`semester?`、`zoneId`、`datasetKind`、`scheduleEnabled`、`staff[]`、`teachingInfo[]`、`sources[]` |
+| Course | `id`、`code`、`name`、`courseVersionId`、`description`、`academicYear?`、`semester?`、`zoneId`、`datasetKind`、`scheduleEnabled`、`staff[]`、`teachingInfo[]`、`sources[]`、`overviewNodeIds[]?` |
 | Lecture | `id`、`courseId`、`courseVersionId`、`lectureNumber`、`teachingWeek?`、`title`、`summary`、`displayOrder`、`materialIds[]`、`verificationStatus`、`sources[]` |
 | KnowledgeNode | `id`、`courseId`、`courseVersionId`、`lectureId`、`title`、`aliases[]`、`keywords[]`、`summary`、`explanation`、`examples[]`、`sources[]`、`displayOrder`、`verificationStatus` |
 | KnowledgeEdge | `id`、`courseVersionId`、`fromNodeId`、`toNodeId`、`type`、`reason`、`sources[]`、`verificationStatus` |
@@ -76,6 +76,8 @@ courses/CAN201/
 `Lecture.lectureNumber` 与 `teachingWeek` 分开。例如 Lecture 8 可以对应 Week 9。`displayOrder` 用于排序，不参与身份识别；文件自然排序不能覆盖课件正文和核实过的元数据。
 
 知识边 `type` 首版为 `prerequisite` 或 `related`。`prerequisite` 有方向，起点是前置，终点是目标，必须有理由；预设前置子图禁止自环和有向环。`related` 无方向，以端点规范顺序去重，不要求无环。Course／Lecture 从属关系通过结构字段表示，不写为 prerequisite 边。
+
+`overviewNodeIds` 可选，按展示顺序引用同课程版本最多 6 个已核实的知识点，ID 不得重复。课程概念总览只显示这些节点及它们已有的已核实关系。字段缺省时，按知识点的展示顺序为每个 Lecture 选取一个代表节点，最多 6 个。
 
 节点归属于一个主要 Lecture，其他课件位置通过多个 SourceRef 关联，避免因为一个概念在多处出现就强制复制成不关联的节点。解释内容允许中文或英文，别名可以同时包含两种语言；全文不要求重复保存两份翻译。
 

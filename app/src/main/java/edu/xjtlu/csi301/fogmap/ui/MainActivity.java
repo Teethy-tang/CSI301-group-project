@@ -1,5 +1,6 @@
 package edu.xjtlu.csi301.fogmap.ui;
 
+import android.animation.ValueAnimator;
 import android.os.Bundle;
 import android.content.Intent;
 import android.view.View;
@@ -26,7 +27,12 @@ public final class MainActivity extends AppCompatActivity {
         NavHostFragment host=(NavHostFragment)getSupportFragmentManager().findFragmentById(R.id.nav_host);
         nav=host.getNavController();
         b.bottomNav.setLabelMaxLines(2);
-        b.toolbar.getMenu().add(R.string.settings).setOnMenuItemClickListener(i->{navigate(R.id.settings,null);return true;});
+        b.toolbar.setOnMenuItemClickListener(item->{
+            if(item.getItemId()!=R.id.account_avatar)return false;
+            NavDestination current=nav.getCurrentDestination();
+            if(current!=null&&current.getId()!=R.id.settings)navigate(R.id.settings,null);
+            return true;
+        });
         b.toolbar.setNavigationOnClickListener(v->getOnBackPressedDispatcher().onBackPressed());
         b.bottomNav.setOnItemSelectedListener(item->{
             if(nav.getCurrentDestination()!=null&&nav.getCurrentDestination().getId()==item.getItemId())return true;
@@ -49,7 +55,14 @@ public final class MainActivity extends AppCompatActivity {
     public void navigate(int destination,Bundle args){
         NavHostFragment host=(NavHostFragment)getSupportFragmentManager().findFragmentById(R.id.nav_host);
         androidx.fragment.app.Fragment current=host.getChildFragmentManager().getPrimaryNavigationFragment();
-        Runnable action=()->nav.navigate(destination,args,new NavOptions.Builder().setLaunchSingleTop(false).build());
+        Runnable action=()->{
+            NavOptions.Builder options=new NavOptions.Builder();
+            if(ValueAnimator.areAnimatorsEnabled()){
+                options.setEnterAnim(R.anim.page_enter).setExitAnim(R.anim.page_exit)
+                        .setPopEnterAnim(R.anim.page_enter).setPopExitAnim(R.anim.page_exit);
+            }
+            nav.navigate(destination,args,options.build());
+        };
         if(current instanceof edu.xjtlu.csi301.fogmap.ui.personal.PersonalFragment editor)editor.leave(action);else action.run();
     }
 }

@@ -1,6 +1,48 @@
-# Verification status — 2026-11-28
+# Verification status — 2026-12-01
 
 首版主要流程已实现；以下按各轮实际结果记录，内容覆盖和未实测边界在末尾单列。
+
+## 页面与图谱动效
+
+- 页面切换使用短淡入淡出，课程信息和日程卡片开合时平滑调整高度，图谱按钮缩放及适配整图平滑过渡。拖动和双指缩放直接响应触控，关闭系统动画时立即完成对应操作。
+- 离线构建、13 项单元测试与 Lint 通过。API 37 模拟器的 LayoutFlowTest 和 LearningFlowTest 共 7 项通过；临时关闭模拟器动画后，课程卡片和双图谱的 2 项核心用例复测通过，已恢复模拟器设置。
+
+## 完整 Knowledge Map 阅读比例
+
+- 手机全屏打开完整图谱时，首次显示从第一节课开始的阅读比例。新增 Zoom in、Zoom out 和 Fit full map，已保存的全屏视口继续用于恢复。
+- 构建、13 项单元测试与 Lint 通过。API 37 模拟器核心双图谱用例通过，验证初始比例、按钮缩放、全图适配、打开知识点与 PDF，已检查实际截图。
+
+## 工具栏账号头像
+
+- 右上角改用圆形账号头像，点击直达 Account and settings。在设置页再次点击时，返回栈不会增加重复页面。
+- 构建、13 项单元测试和 Lint 通过。API 37 模拟器通过账号入口与返回用例，并检查了设置页实际截图。
+
+## Lecture Map 放大（2026-12-01）
+
+- 课程内的 Lecture Map 随屏幕高度增大到最多 440dp，普通图谱和全屏图谱都增大圆点与标题并提供放大、缩小按钮。默认适配整张图，保留双指缩放、平移和适配图谱操作。
+- 构建、13 项单元测试和 Lint 通过。API 37 的 5 项 LayoutFlowTest 通过，验证普通页和全屏的缩放，以及点击连线、切课及返回。已查看 CAN201 全屏图谱截图。
+
+## CAN201 全 Lecture 范围图谱（2026-12-01）
+
+- CAN201 数据包修订 4，覆盖 Lecture 1–12、105 个核心概念、139 条知识点关系及聚合后的 30 条 Lecture 连线。完整 Knowledge Map 在全屏按 Lecture 分组，概念详情关联课件物理页。课件完整例题与细节可查原文，独立人工内容复核待完成。
+- 内容、引用、哈希和前置无环校验通过。核对了原课件代表页、全屏图谱截图和 APK 清单。APK 内含 CAN201 的 12 份课件及 Handbook，两门课程合计 17 份 PDF。
+- 离线构建、13 项单元测试和 Lint 通过，Lint 0 错误。API 37 的 LayoutFlowTest 和 LearningFlowTest 共 7 项通过。最终标签调整后复测核心双图谱用例通过，实际打开 Lecture 12 的 IPsec 知识点及物理第 7 页，检查 Lecture 连线详情、切课和返回。
+
+## 课程总览的双图谱（2026-12-01）
+
+- Explore course graph 页面上方显示 Knowledge Map，下方显示 Lecture Map 和可展开的 Lecture 列表。两门课各选 6 个已有知识点，保留已有关系及跳转，两个画布分别保存视口并提供全屏入口。
+- 内容校验通过。离线构建、13 项单元测试和 Lint 通过，Lint 0 错误。API 37 的 LayoutFlowTest 和 LearningFlowTest 共 7 项通过，覆盖知识点和 Lecture 点击、两张图的全屏入口、关联详情、切课及搜索／PDF 往返。已核对 CAN201 默认字体下的知识点布局。
+
+## 课程框架图与 Lecture 跳转（2026-12-01）
+
+- 课程主页先显示折叠的 Course information、Course schedule 和 Explore course graph 按钮，点击后进入单独的圆点式 Lecture 总览。已核实的跨 Lecture 知识点关系按 Lecture 对合并为无向线，点击显示原知识点关系及理由。Lecture 页可通过 Switch lecture 打开同一张图并高亮当前 Lecture，切换后可返回上一节；课程资料覆盖范围未扩充。
+- `assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug --offline` 通过，13 项单元测试通过，Lint 0 错误。API 37 模拟器的 LayoutFlowTest 与 LearningFlowTest 共 7 项通过，包括 CAN201 点线、点圆点、切课返回，以及两门课原有学习流程回归。核对了课程框架图与切课截图。
+
+## 课程信息与日程折叠（2026-12-01）
+
+- 课程主页两张卡片默认折叠，学期与参考日程说明保持可见。标题行可独立展开或收起，页面重建保留状态。
+- 使用本机 Android Studio JBR 21 与既有 Gradle 缓存，`assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug --offline` 通过。13 项单元测试通过，Lint 0 错误。
+- API 37 模拟器运行 4 项 `LayoutFlowTest` 全部通过，覆盖折叠摘要、独立展开、页面重建、教师信息归属、进入图谱和日程筛选。已查看 CAN201 折叠首屏截图。
 
 ## 当前摘要（2026-11-28）
 

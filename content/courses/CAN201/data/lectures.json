@@ -1,5 +1,51 @@
 [
   {
+    "id": "can201-2025-26-s1:l01",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureNumber": 1,
+    "teachingWeek": null,
+    "title": "Networking: Protocols, Switching and Layers",
+    "summary": "Topics: Protocols, Switching and Layers. Open the slides for the full lecture.",
+    "displayOrder": 1,
+    "materialIds": [
+      "can201-2025-26-s1:slides-l01"
+    ],
+    "verificationStatus": "reviewed",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ]
+  },
+  {
+    "id": "can201-2025-26-s1:l02",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureNumber": 2,
+    "teachingWeek": null,
+    "title": "Application Layer: Network Applications and HTTP",
+    "summary": "Topics: Network Applications and HTTP. Open the slides for the full lecture.",
+    "displayOrder": 2,
+    "materialIds": [
+      "can201-2025-26-s1:slides-l02"
+    ],
+    "verificationStatus": "reviewed",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 2,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ]
+  },
+  {
     "id": "can201-2025-26-s1:l03",
     "courseId": "can201",
     "courseVersionId": "can201-2025-26-s1",
@@ -68,6 +114,167 @@
         "url": null,
         "sourceText": null,
         "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      }
+    ]
+  },
+  {
+    "id": "can201-2025-26-s1:l06",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureNumber": 6,
+    "teachingWeek": 6,
+    "title": "Transport and Network Layers: Congestion and Forwarding",
+    "summary": "Topics: Congestion and Forwarding. Open the slides for the full lecture.",
+    "displayOrder": 6,
+    "materialIds": [
+      "can201-2025-26-s1:slides-l06"
+    ],
+    "verificationStatus": "reviewed",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 2,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ]
+  },
+  {
+    "id": "can201-2025-26-s1:l07",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureNumber": 7,
+    "teachingWeek": 7,
+    "title": "Network Layer: IP Addressing and Routing Algorithms",
+    "summary": "Topics: IP Addressing and Routing Algorithms. Open the slides for the full lecture.",
+    "displayOrder": 7,
+    "materialIds": [
+      "can201-2025-26-s1:slides-l07"
+    ],
+    "verificationStatus": "reviewed",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 4,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ]
+  },
+  {
+    "id": "can201-2025-26-s1:l08",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureNumber": 8,
+    "teachingWeek": 9,
+    "title": "Network Layer: Control Plane",
+    "summary": "Topics: Control Plane. Open the slides for the full lecture.",
+    "displayOrder": 8,
+    "materialIds": [
+      "can201-2025-26-s1:slides-l08"
+    ],
+    "verificationStatus": "reviewed",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 5,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ]
+  },
+  {
+    "id": "can201-2025-26-s1:l09",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureNumber": 9,
+    "teachingWeek": 10,
+    "title": "Link Layer: Framing, Access and Ethernet",
+    "summary": "Topics: Framing, Access and Ethernet. Open the slides for the full lecture.",
+    "displayOrder": 9,
+    "materialIds": [
+      "can201-2025-26-s1:slides-l09"
+    ],
+    "verificationStatus": "reviewed",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 4,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ]
+  },
+  {
+    "id": "can201-2025-26-s1:l10",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureNumber": 10,
+    "teachingWeek": 11,
+    "title": "Link Layer and Security: Switching and Cryptography",
+    "summary": "Topics: Switching and Cryptography. Open the slides for the full lecture.",
+    "displayOrder": 10,
+    "materialIds": [
+      "can201-2025-26-s1:slides-l10"
+    ],
+    "verificationStatus": "reviewed",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 4,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ]
+  },
+  {
+    "id": "can201-2025-26-s1:l11",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureNumber": 11,
+    "teachingWeek": 12,
+    "title": "Network Security: Authentication and Secure Channels",
+    "summary": "Topics: Authentication and Secure Channels. Open the slides for the full lecture.",
+    "displayOrder": 11,
+    "materialIds": [
+      "can201-2025-26-s1:slides-l11"
+    ],
+    "verificationStatus": "reviewed",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 4,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ]
+  },
+  {
+    "id": "can201-2025-26-s1:l12",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureNumber": 12,
+    "teachingWeek": 13,
+    "title": "Network Security: IPsec, Firewalls and IDS",
+    "summary": "Topics: IPsec, Firewalls and IDS. Open the slides for the full lecture.",
+    "displayOrder": 12,
+    "materialIds": [
+      "can201-2025-26-s1:slides-l12"
+    ],
+    "verificationStatus": "reviewed",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 3,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
       }
     ]
   }

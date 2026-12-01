@@ -1,5 +1,591 @@
 [
   {
+    "id": "can201-2025-26-s1:protocol",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l01",
+    "title": "Network protocols",
+    "aliases": [
+      "协议",
+      "Protocol"
+    ],
+    "keywords": [
+      "Network protocols",
+      "协议",
+      "Protocol"
+    ],
+    "summary": "A protocol specifies message formats, the order messages are exchanged in, and the actions taken when messages are sent or received.",
+    "explanation": "A protocol specifies message formats, the order messages are exchanged in, and the actions taken when messages are sent or received.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 29,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 0,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:network-edge",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l01",
+    "title": "Network edge and access networks",
+    "aliases": [
+      "网络边缘",
+      "Access network"
+    ],
+    "keywords": [
+      "Network edge and access networks",
+      "网络边缘",
+      "Access network"
+    ],
+    "summary": "End systems run applications at the network edge. Access networks connect those systems to the first router on the path.",
+    "explanation": "End systems run applications at the network edge. Access networks connect those systems to the first router on the path.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 31,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 33
+      }
+    ],
+    "displayOrder": 1,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:packet-switch",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l01",
+    "title": "Packet switching",
+    "aliases": [
+      "分组交换",
+      "Store and forward"
+    ],
+    "keywords": [
+      "Packet switching",
+      "分组交换",
+      "Store and forward"
+    ],
+    "summary": "A forwarding device receives a packet and stores it before transmitting it on the outgoing link. Packets from several users can share the same link.",
+    "explanation": "A forwarding device receives a packet and stores it before transmitting it on the outgoing link. Packets from several users can share the same link.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 52,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 2,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:circuit-switch",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l01",
+    "title": "Circuit switching",
+    "aliases": [
+      "电路交换",
+      "FDM",
+      "TDM"
+    ],
+    "keywords": [
+      "Circuit switching",
+      "电路交换",
+      "FDM",
+      "TDM"
+    ],
+    "summary": "A circuit reserves resources along a path for a session. Frequency-division and time-division multiplexing illustrate two ways to divide the reserved capacity.",
+    "explanation": "A circuit reserves resources along a path for a session. Frequency-division and time-division multiplexing illustrate two ways to divide the reserved capacity.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 55,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 3,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:queue-loss",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l01",
+    "title": "Queueing and packet loss",
+    "aliases": [
+      "排队",
+      "丢包",
+      "Buffer"
+    ],
+    "keywords": [
+      "Queueing and packet loss",
+      "排队",
+      "丢包",
+      "Buffer"
+    ],
+    "summary": "Packets wait when an outgoing link is busy. A packet arriving at a full buffer can be dropped.",
+    "explanation": "Packets wait when an outgoing link is busy. A packet arriving at a full buffer can be dropped.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 82,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 4,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:delay",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l01",
+    "title": "Four sources of packet delay",
+    "aliases": [
+      "时延",
+      "Delay",
+      "Latency"
+    ],
+    "keywords": [
+      "Four sources of packet delay",
+      "时延",
+      "Delay",
+      "Latency"
+    ],
+    "summary": "Nodal delay combines processing, queueing, transmission and propagation. Transmission puts all packet bits onto the link, while propagation carries a signal across it.",
+    "explanation": "Nodal delay combines processing, queueing, transmission and propagation. Transmission puts all packet bits onto the link, while propagation carries a signal across it.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 71,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 5,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:throughput",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l01",
+    "title": "Throughput and bottlenecks",
+    "aliases": [
+      "吞吐量",
+      "Throughput",
+      "Bottleneck"
+    ],
+    "keywords": [
+      "Throughput and bottlenecks",
+      "吞吐量",
+      "Throughput",
+      "Bottleneck"
+    ],
+    "summary": "Throughput measures delivered bits per unit time. On a simple two-link path the slower link limits the achievable rate.",
+    "explanation": "Throughput measures delivered bits per unit time. On a simple two-link path the slower link limits the achievable rate.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 83,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 6,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:stack",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l01",
+    "title": "Internet protocol stack",
+    "aliases": [
+      "协议栈",
+      "TCP/IP",
+      "Layering"
+    ],
+    "keywords": [
+      "Internet protocol stack",
+      "协议栈",
+      "TCP/IP",
+      "Layering"
+    ],
+    "summary": "The Internet stack separates application, transport, network, link and physical functions so that each layer can offer a service to the layer above it.",
+    "explanation": "The Internet stack separates application, transport, network, link and physical functions so that each layer can offer a service to the layer above it.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 87,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 7,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:encapsulation",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l01",
+    "title": "Encapsulation",
+    "aliases": [
+      "封装",
+      "Encapsulation"
+    ],
+    "keywords": [
+      "Encapsulation",
+      "封装",
+      "Encapsulation"
+    ],
+    "summary": "A layer wraps the data received from above with its own control information. The same application message can appear inside a transport segment, an IP datagram and a link frame.",
+    "explanation": "A layer wraps the data received from above with its own control information. The same application message can appear inside a transport segment, an IP datagram and a link frame.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 89,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 8,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:app-protocol",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l02",
+    "title": "Application protocols",
+    "aliases": [
+      "应用层协议",
+      "Application layer"
+    ],
+    "keywords": [
+      "Application protocols",
+      "应用层协议",
+      "Application layer"
+    ],
+    "summary": "An application protocol defines message types, field syntax, field meaning and rules for exchange between processes.",
+    "explanation": "An application protocol defines message types, field syntax, field meaning and rules for exchange between processes.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 21,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 9,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:process-address",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l02",
+    "title": "Addressing application processes",
+    "aliases": [
+      "进程寻址",
+      "IP and port"
+    ],
+    "keywords": [
+      "Addressing application processes",
+      "进程寻址",
+      "IP and port"
+    ],
+    "summary": "A receiving process is identified using the host address and a port number. The host address alone does not identify which application should receive the message.",
+    "explanation": "A receiving process is identified using the host address and a port number. The host address alone does not identify which application should receive the message.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 15,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 10,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:client-server",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l02",
+    "title": "Client-server applications",
+    "aliases": [
+      "客户端服务器",
+      "Client-server"
+    ],
+    "keywords": [
+      "Client-server applications",
+      "客户端服务器",
+      "Client-server"
+    ],
+    "summary": "An always-on server provides a service, and clients initiate communication with it. Clients can connect intermittently and can have changing addresses.",
+    "explanation": "An always-on server provides a service, and clients initiate communication with it. Clients can connect intermittently and can have changing addresses.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 17,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 11,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:p2p-paradigm",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l02",
+    "title": "Peer-to-peer applications",
+    "aliases": [
+      "点对点",
+      "P2P"
+    ],
+    "keywords": [
+      "Peer-to-peer applications",
+      "点对点",
+      "P2P"
+    ],
+    "summary": "Peers exchange data directly and can both request and supply resources. The architecture does not require an always-on server for peer-to-peer data exchange.",
+    "explanation": "Peers exchange data directly and can both request and supply resources. The architecture does not require an always-on server for peer-to-peer data exchange.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 19,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 12,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:app-transport-needs",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l02",
+    "title": "Application transport requirements",
+    "aliases": [
+      "传输需求",
+      "Data integrity"
+    ],
+    "keywords": [
+      "Application transport requirements",
+      "传输需求",
+      "Data integrity"
+    ],
+    "summary": "Applications differ in how much data loss, throughput, delay and security they can tolerate. These requirements inform the choice of transport service.",
+    "explanation": "Applications differ in how much data loss, throughput, delay and security they can tolerate. These requirements inform the choice of transport service.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 23,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 13,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:http",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l02",
+    "title": "HTTP request-response",
+    "aliases": [
+      "超文本传输协议",
+      "HTTP"
+    ],
+    "keywords": [
+      "HTTP request-response",
+      "超文本传输协议",
+      "HTTP"
+    ],
+    "summary": "HTTP uses requests and responses to exchange web resources. The HTTP protocol does not itself keep a conversational history across requests.",
+    "explanation": "HTTP uses requests and responses to exchange web resources. The HTTP protocol does not itself keep a conversational history across requests.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 37,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 14,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:http-connections",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l02",
+    "title": "Persistent HTTP connections",
+    "aliases": [
+      "长连接",
+      "Keep-alive"
+    ],
+    "keywords": [
+      "Persistent HTTP connections",
+      "长连接",
+      "Keep-alive"
+    ],
+    "summary": "A persistent connection can carry several HTTP requests and responses. A non-persistent connection in the lecture example transfers at most one object before closing.",
+    "explanation": "A persistent connection can carry several HTTP requests and responses. A non-persistent connection in the lecture example transfers at most one object before closing.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 53,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 15,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:cookies",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l02",
+    "title": "HTTP cookies and application state",
+    "aliases": [
+      "Cookie",
+      "会话状态"
+    ],
+    "keywords": [
+      "HTTP cookies and application state",
+      "Cookie",
+      "会话状态"
+    ],
+    "summary": "Cookies let a site and a browser associate separate HTTP requests with application state, such as a shopping cart.",
+    "explanation": "Cookies let a site and a browser associate separate HTTP requests with application state, such as a shopping cart.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 61,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 16,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:web-cache",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l02",
+    "title": "Web caching",
+    "aliases": [
+      "代理缓存",
+      "Web cache"
+    ],
+    "keywords": [
+      "Web caching",
+      "代理缓存",
+      "Web cache"
+    ],
+    "summary": "A web proxy can respond from a stored copy of a resource or contact the origin. Served copies reduce traffic to the origin and can shorten response time.",
+    "explanation": "A web proxy can respond from a stored copy of a resource or contact the origin. Served copies reduce traffic to the origin and can shorten response time.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 65,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 17,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:http-multiplex",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l02",
+    "title": "HTTP/2 and HTTP/3",
+    "aliases": [
+      "HTTP/2",
+      "HTTP/3",
+      "队头阻塞"
+    ],
+    "keywords": [
+      "HTTP/2 and HTTP/3",
+      "HTTP/2",
+      "HTTP/3",
+      "队头阻塞"
+    ],
+    "summary": "HTTP/2 interleaves stream frames, but transport loss on its single TCP connection can still stall delivery. HTTP/3 uses QUIC streams to reduce that coupling.",
+    "explanation": "HTTP/2 interleaves stream frames, but transport loss on its single TCP connection can still stall delivery. HTTP/3 uses QUIC streams to reduce that coupling.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 72,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 18,
+    "verificationStatus": "reviewed"
+  },
+  {
     "id": "can201-2025-26-s1:dns",
     "courseId": "can201",
     "courseVersionId": "can201-2025-26-s1",
@@ -28,7 +614,7 @@
         "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
       }
     ],
-    "displayOrder": 0,
+    "displayOrder": 19,
     "verificationStatus": "reviewed"
   },
   {
@@ -62,7 +648,7 @@
         "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
       }
     ],
-    "displayOrder": 1,
+    "displayOrder": 20,
     "verificationStatus": "reviewed"
   },
   {
@@ -94,7 +680,7 @@
         "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
       }
     ],
-    "displayOrder": 2,
+    "displayOrder": 21,
     "verificationStatus": "reviewed"
   },
   {
@@ -126,7 +712,7 @@
         "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
       }
     ],
-    "displayOrder": 3,
+    "displayOrder": 22,
     "verificationStatus": "reviewed"
   },
   {
@@ -158,7 +744,7 @@
         "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
       }
     ],
-    "displayOrder": 4,
+    "displayOrder": 23,
     "verificationStatus": "reviewed"
   },
   {
@@ -190,7 +776,141 @@
         "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
       }
     ],
-    "displayOrder": 5,
+    "displayOrder": 24,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:dns-resolution",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l03",
+    "title": "DNS query paths",
+    "aliases": [
+      "迭代查询",
+      "递归查询",
+      "DNS resolution"
+    ],
+    "keywords": [
+      "DNS query paths",
+      "迭代查询",
+      "递归查询",
+      "DNS resolution"
+    ],
+    "summary": "A resolver follows referrals from the DNS hierarchy to an authoritative source. In a recursive query the contacted server takes responsibility for obtaining the answer.",
+    "explanation": "A resolver follows referrals from the DNS hierarchy to an authoritative source. In a recursive query the contacted server takes responsibility for obtaining the answer.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 19
+      }
+    ],
+    "displayOrder": 25,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:dns-records",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l03",
+    "title": "DNS resource records",
+    "aliases": [
+      "DNS记录",
+      "A record",
+      "NS",
+      "CNAME",
+      "MX"
+    ],
+    "keywords": [
+      "DNS resource records",
+      "DNS记录",
+      "A record",
+      "NS",
+      "CNAME",
+      "MX"
+    ],
+    "summary": "A DNS resource record associates a name with typed data and a lifetime. Record types distinguish host addresses, delegation, aliases and mail routing.",
+    "explanation": "A DNS resource record associates a name with typed data and a lifetime. Record types distinguish host addresses, delegation, aliases and mail routing.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 21,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 26,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:p2p-distribution",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l03",
+    "title": "Peer-assisted file distribution",
+    "aliases": [
+      "P2P分发",
+      "File distribution"
+    ],
+    "keywords": [
+      "Peer-assisted file distribution",
+      "P2P分发",
+      "File distribution"
+    ],
+    "summary": "In peer-assisted distribution, recipients can upload to other peers. Completion time depends on the original publisher and on the upload and download capacities of the participants.",
+    "explanation": "In peer-assisted distribution, recipients can upload to other peers. Completion time depends on the original publisher and on the upload and download capacities of the participants.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 44,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 27,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:bittorrent",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l03",
+    "title": "BitTorrent swarms",
+    "aliases": [
+      "BitTorrent",
+      "Tracker",
+      "分块"
+    ],
+    "keywords": [
+      "BitTorrent swarms",
+      "BitTorrent",
+      "Tracker",
+      "分块"
+    ],
+    "summary": "Peers in a torrent exchange file chunks with one another. A tracker helps peers find participants, while the chunks are exchanged by the peers.",
+    "explanation": "Peers in a torrent exchange file chunks with one another. A tracker helps peers find participants, while the chunks are exchanged by the peers.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 49,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 28,
     "verificationStatus": "reviewed"
   },
   {
@@ -222,7 +942,7 @@
         "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
       }
     ],
-    "displayOrder": 6,
+    "displayOrder": 29,
     "verificationStatus": "reviewed"
   },
   {
@@ -258,7 +978,7 @@
         "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
       }
     ],
-    "displayOrder": 7,
+    "displayOrder": 30,
     "verificationStatus": "reviewed"
   },
   {
@@ -290,7 +1010,7 @@
         "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
       }
     ],
-    "displayOrder": 8,
+    "displayOrder": 31,
     "verificationStatus": "reviewed"
   },
   {
@@ -322,7 +1042,7 @@
         "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
       }
     ],
-    "displayOrder": 9,
+    "displayOrder": 32,
     "verificationStatus": "reviewed"
   },
   {
@@ -354,7 +1074,7 @@
         "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
       }
     ],
-    "displayOrder": 10,
+    "displayOrder": 33,
     "verificationStatus": "reviewed"
   },
   {
@@ -386,7 +1106,7 @@
         "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
       }
     ],
-    "displayOrder": 11,
+    "displayOrder": 34,
     "verificationStatus": "reviewed"
   },
   {
@@ -422,7 +1142,7 @@
         "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
       }
     ],
-    "displayOrder": 12,
+    "displayOrder": 35,
     "verificationStatus": "reviewed"
   },
   {
@@ -454,7 +1174,7 @@
         "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
       }
     ],
-    "displayOrder": 13,
+    "displayOrder": 36,
     "verificationStatus": "reviewed"
   },
   {
@@ -488,7 +1208,7 @@
         "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
       }
     ],
-    "displayOrder": 14,
+    "displayOrder": 37,
     "verificationStatus": "reviewed"
   },
   {
@@ -520,7 +1240,7 @@
         "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
       }
     ],
-    "displayOrder": 15,
+    "displayOrder": 38,
     "verificationStatus": "reviewed"
   },
   {
@@ -552,7 +1272,7 @@
         "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
       }
     ],
-    "displayOrder": 16,
+    "displayOrder": 39,
     "verificationStatus": "reviewed"
   },
   {
@@ -584,7 +1304,7 @@
         "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
       }
     ],
-    "displayOrder": 17,
+    "displayOrder": 40,
     "verificationStatus": "reviewed"
   },
   {
@@ -616,7 +1336,7 @@
         "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
       }
     ],
-    "displayOrder": 18,
+    "displayOrder": 41,
     "verificationStatus": "reviewed"
   },
   {
@@ -648,7 +1368,7 @@
         "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
       }
     ],
-    "displayOrder": 19,
+    "displayOrder": 42,
     "verificationStatus": "reviewed"
   },
   {
@@ -680,7 +1400,7 @@
         "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
       }
     ],
-    "displayOrder": 20,
+    "displayOrder": 43,
     "verificationStatus": "reviewed"
   },
   {
@@ -712,7 +1432,1905 @@
         "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
       }
     ],
-    "displayOrder": 21,
+    "displayOrder": 44,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:tcp-timeout",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l05",
+    "title": "TCP RTT and retransmission timeout",
+    "aliases": [
+      "RTT",
+      "RTO",
+      "重传超时"
+    ],
+    "keywords": [
+      "TCP RTT and retransmission timeout",
+      "RTT",
+      "RTO",
+      "重传超时"
+    ],
+    "summary": "TCP estimates round-trip time and incorporates a safety margin based on variation. The timeout allows recovery when feedback does not arrive.",
+    "explanation": "TCP estimates round-trip time and incorporates a safety margin based on variation. The timeout allows recovery when feedback does not arrive.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 41,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 45,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:tcp-handshake",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l05",
+    "title": "TCP three-way handshake",
+    "aliases": [
+      "三次握手",
+      "SYN ACK"
+    ],
+    "keywords": [
+      "TCP three-way handshake",
+      "三次握手",
+      "SYN ACK"
+    ],
+    "summary": "TCP exchanges SYN, SYN-ACK and ACK to establish a connection and agree on the starting sequence numbers.",
+    "explanation": "TCP exchanges SYN, SYN-ACK and ACK to establish a connection and agree on the starting sequence numbers.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 60,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 46,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:congestion",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l06",
+    "title": "Network congestion",
+    "aliases": [
+      "拥塞",
+      "Congestion"
+    ],
+    "keywords": [
+      "Network congestion",
+      "拥塞",
+      "Congestion"
+    ],
+    "summary": "Congestion occurs when offered traffic exceeds available network resources. Queues, delay and loss give senders evidence that the path is overloaded.",
+    "explanation": "Congestion occurs when offered traffic exceeds available network resources. Queues, delay and loss give senders evidence that the path is overloaded.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 3,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 47,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:ecn",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l06",
+    "title": "Explicit congestion notification",
+    "aliases": [
+      "ECN",
+      "显式拥塞通知"
+    ],
+    "keywords": [
+      "Explicit congestion notification",
+      "ECN",
+      "显式拥塞通知"
+    ],
+    "summary": "A network device can mark a packet to signal congestion. The receiver reports the mark so the sender can react without waiting solely for a loss signal.",
+    "explanation": "A network device can mark a packet to signal congestion. The receiver reports the mark so the sender can react without waiting solely for a loss signal.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 7,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 48,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:aimd",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l06",
+    "title": "TCP AIMD",
+    "aliases": [
+      "AIMD",
+      "加性增乘性减"
+    ],
+    "keywords": [
+      "TCP AIMD",
+      "AIMD",
+      "加性增乘性减"
+    ],
+    "summary": "The congestion window grows gradually during congestion avoidance and is reduced by a multiplicative factor after a congestion signal.",
+    "explanation": "The congestion window grows gradually during congestion avoidance and is reduced by a multiplicative factor after a congestion signal.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 8,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 49,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:cwnd",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l06",
+    "title": "TCP congestion window",
+    "aliases": [
+      "cwnd",
+      "拥塞窗口"
+    ],
+    "keywords": [
+      "TCP congestion window",
+      "cwnd",
+      "拥塞窗口"
+    ],
+    "summary": "The congestion window limits how much data a TCP sender may keep in flight in response to network conditions. It is separate from the receiver's flow-control window.",
+    "explanation": "The congestion window limits how much data a TCP sender may keep in flight in response to network conditions. It is separate from the receiver's flow-control window.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 10,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 50,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:slow-start",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l06",
+    "title": "TCP slow start",
+    "aliases": [
+      "慢启动",
+      "Slow start"
+    ],
+    "keywords": [
+      "TCP slow start",
+      "慢启动",
+      "Slow start"
+    ],
+    "summary": "From a small initial congestion window, arriving acknowledgements drive rapid growth. A threshold or a congestion signal can move the sender to another phase.",
+    "explanation": "From a small initial congestion window, arriving acknowledgements drive rapid growth. A threshold or a congestion signal can move the sender to another phase.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 11,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 51,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:network-functions",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l06",
+    "title": "Data plane and control plane",
+    "aliases": [
+      "数据平面",
+      "控制平面",
+      "Forwarding",
+      "Routing"
+    ],
+    "keywords": [
+      "Data plane and control plane",
+      "数据平面",
+      "控制平面",
+      "Forwarding",
+      "Routing"
+    ],
+    "summary": "The data plane forwards packets locally. The control plane determines paths and installs the information needed for forwarding.",
+    "explanation": "The data plane forwards packets locally. The control plane determines paths and installs the information needed for forwarding.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 25,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 52,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:longest-prefix",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l06",
+    "title": "Longest prefix match",
+    "aliases": [
+      "最长前缀匹配",
+      "LPM"
+    ],
+    "keywords": [
+      "Longest prefix match",
+      "最长前缀匹配",
+      "LPM"
+    ],
+    "summary": "When an IP destination matches multiple prefixes, destination-based forwarding chooses the entry with the longest matching prefix.",
+    "explanation": "When an IP destination matches multiple prefixes, destination-based forwarding chooses the entry with the longest matching prefix.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 38,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 53,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:router-queues",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l06",
+    "title": "Router queues and scheduling",
+    "aliases": [
+      "路由器排队",
+      "Buffer management",
+      "Scheduling"
+    ],
+    "keywords": [
+      "Router queues and scheduling",
+      "路由器排队",
+      "Buffer management",
+      "Scheduling"
+    ],
+    "summary": "Packets can queue when their arrival rate exceeds an outgoing link's capacity. Buffer management and scheduling decide which packets wait, leave or are dropped.",
+    "explanation": "Packets can queue when their arrival rate exceeds an outgoing link's capacity. Buffer management and scheduling decide which packets wait, leave or are dropped.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 50,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 53
+      }
+    ],
+    "displayOrder": 54,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:ip-fragment",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l06",
+    "title": "IPv4 fragmentation",
+    "aliases": [
+      "分片",
+      "MTU",
+      "Fragmentation"
+    ],
+    "keywords": [
+      "IPv4 fragmentation",
+      "分片",
+      "MTU",
+      "Fragmentation"
+    ],
+    "summary": "An outgoing link may have a maximum transfer size smaller than an IPv4 datagram. Fragmentation splits the datagram when allowed, and reassembly takes place at the destination.",
+    "explanation": "An outgoing link may have a maximum transfer size smaller than an IPv4 datagram. Fragmentation splits the datagram when allowed, and reassembly takes place at the destination.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 63,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 55,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:ipv4-subnet",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l07",
+    "title": "IPv4 subnets and interfaces",
+    "aliases": [
+      "IPv4",
+      "子网",
+      "Subnet"
+    ],
+    "keywords": [
+      "IPv4 subnets and interfaces",
+      "IPv4",
+      "子网",
+      "Subnet"
+    ],
+    "summary": "IP addresses are assigned to interfaces. A subnet shares an address prefix and groups interfaces that can reach each other without traversing a router.",
+    "explanation": "IP addresses are assigned to interfaces. A subnet shares an address prefix and groups interfaces that can reach each other without traversing a router.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 12,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 56,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:cidr",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l07",
+    "title": "CIDR prefixes",
+    "aliases": [
+      "CIDR",
+      "无类别域间路由",
+      "Prefix"
+    ],
+    "keywords": [
+      "CIDR prefixes",
+      "CIDR",
+      "无类别域间路由",
+      "Prefix"
+    ],
+    "summary": "A slash length describes how many leading bits identify the network. Flexible prefix lengths support address allocation and route aggregation.",
+    "explanation": "A slash length describes how many leading bits identify the network. Flexible prefix lengths support address allocation and route aggregation.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 16,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 57,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:dhcp",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l07",
+    "title": "DHCP host configuration",
+    "aliases": [
+      "DHCP",
+      "动态主机配置协议"
+    ],
+    "keywords": [
+      "DHCP host configuration",
+      "DHCP",
+      "动态主机配置协议"
+    ],
+    "summary": "DHCP lets a host obtain configuration such as a leased IP address when it joins a network. The exchange can also provide a router and DNS information.",
+    "explanation": "DHCP lets a host obtain configuration such as a leased IP address when it joins a network. The exchange can also provide a router and DNS information.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 20
+      }
+    ],
+    "displayOrder": 58,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:nat",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l07",
+    "title": "Network address translation",
+    "aliases": [
+      "NAT",
+      "网络地址转换"
+    ],
+    "keywords": [
+      "Network address translation",
+      "NAT",
+      "网络地址转换"
+    ],
+    "summary": "A NAT device lets hosts with private IPv4 addresses share an external address. Mappings allow corresponding replies to be sent to the right internal host and port.",
+    "explanation": "A NAT device lets hosts with private IPv4 addresses share an external address. Mappings allow corresponding replies to be sent to the right internal host and port.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 29,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 31
+      }
+    ],
+    "displayOrder": 59,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:ipv6",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l07",
+    "title": "IPv6 packets and transition",
+    "aliases": [
+      "IPv6",
+      "Tunneling",
+      "隧道"
+    ],
+    "keywords": [
+      "IPv6 packets and transition",
+      "IPv6",
+      "Tunneling",
+      "隧道"
+    ],
+    "summary": "IPv6 uses a larger address space and a different base packet header. Tunneling can carry an IPv6 packet across infrastructure that forwards IPv4.",
+    "explanation": "IPv6 uses a larger address space and a different base packet header. Tunneling can carry an IPv6 packet across infrastructure that forwards IPv4.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 35,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 39
+      }
+    ],
+    "displayOrder": 60,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:match-action",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l07",
+    "title": "Match-action forwarding",
+    "aliases": [
+      "OpenFlow",
+      "匹配动作",
+      "Flow table"
+    ],
+    "keywords": [
+      "Match-action forwarding",
+      "OpenFlow",
+      "匹配动作",
+      "Flow table"
+    ],
+    "summary": "A flow table matches selected packet-header fields and applies an action. Counters can track traffic that matched an entry.",
+    "explanation": "A flow table matches selected packet-header fields and applies an action. Counters can track traffic that matched an entry.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 43,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 61,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:routing-graph",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l07",
+    "title": "Routing graphs and link costs",
+    "aliases": [
+      "路由图",
+      "Link cost",
+      "Topology"
+    ],
+    "keywords": [
+      "Routing graphs and link costs",
+      "路由图",
+      "Link cost",
+      "Topology"
+    ],
+    "summary": "Routers can be modeled as vertices and links as weighted edges. Path selection compares the total cost of candidate links.",
+    "explanation": "Routers can be modeled as vertices and links as weighted edges. Path selection compares the total cost of candidate links.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 49,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 62,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:link-state",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l07",
+    "title": "Link-state routing",
+    "aliases": [
+      "Dijkstra",
+      "链路状态"
+    ],
+    "keywords": [
+      "Link-state routing",
+      "Dijkstra",
+      "链路状态"
+    ],
+    "summary": "With topology and link costs known, a router can compute least-cost paths from itself and use them to select next hops.",
+    "explanation": "With topology and link costs known, a router can compute least-cost paths from itself and use them to select next hops.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 52,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 63,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:distance-vector",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l07",
+    "title": "Distance-vector routing",
+    "aliases": [
+      "Bellman-Ford",
+      "距离向量",
+      "DV"
+    ],
+    "keywords": [
+      "Distance-vector routing",
+      "Bellman-Ford",
+      "距离向量",
+      "DV"
+    ],
+    "summary": "A router combines advertised costs from neighboring routers with its own cost to reach each neighbor. Exchanging updates gradually refines the estimates.",
+    "explanation": "A router combines advertised costs from neighboring routers with its own cost to reach each neighbor. Exchanging updates gradually refines the estimates.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 56,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 64,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:autonomous-system",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l08",
+    "title": "Autonomous systems",
+    "aliases": [
+      "AS",
+      "自治系统"
+    ],
+    "keywords": [
+      "Autonomous systems",
+      "AS",
+      "自治系统"
+    ],
+    "summary": "An autonomous system groups routers under one administrative domain. Routing can be organized separately within and between these domains.",
+    "explanation": "An autonomous system groups routers under one administrative domain. Routing can be organized separately within and between these domains.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 7,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 65,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:ospf",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l08",
+    "title": "OSPF",
+    "aliases": [
+      "OSPF",
+      "开放最短路径优先"
+    ],
+    "keywords": [
+      "OSPF",
+      "OSPF",
+      "开放最短路径优先"
+    ],
+    "summary": "OSPF is a link-state routing protocol used within an autonomous system. Routers exchange link-state information and compute shortest paths.",
+    "explanation": "OSPF is a link-state routing protocol used within an autonomous system. Routers exchange link-state information and compute shortest paths.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 11,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 66,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:bgp",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l08",
+    "title": "Border Gateway Protocol",
+    "aliases": [
+      "BGP",
+      "边界网关协议"
+    ],
+    "keywords": [
+      "Border Gateway Protocol",
+      "BGP",
+      "边界网关协议"
+    ],
+    "summary": "BGP exchanges reachability information between autonomous systems, with routes selected and advertised according to policy as well as reachability.",
+    "explanation": "BGP exchanges reachability information between autonomous systems, with routes selected and advertised according to policy as well as reachability.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 14,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 21
+      }
+    ],
+    "displayOrder": 67,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:bgp-path",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l08",
+    "title": "BGP path and next-hop attributes",
+    "aliases": [
+      "AS-PATH",
+      "NEXT-HOP",
+      "路径属性"
+    ],
+    "keywords": [
+      "BGP path and next-hop attributes",
+      "AS-PATH",
+      "NEXT-HOP",
+      "路径属性"
+    ],
+    "summary": "A BGP route advertises a destination prefix plus attributes. The AS path records traversed systems and the next hop helps determine where to forward traffic.",
+    "explanation": "A BGP route advertises a destination prefix plus attributes. The AS path records traversed systems and the next hop helps determine where to forward traffic.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 68,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:sdn",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l08",
+    "title": "Software-defined networking",
+    "aliases": [
+      "SDN",
+      "软件定义网络",
+      "SDN controller"
+    ],
+    "keywords": [
+      "Software-defined networking",
+      "SDN",
+      "软件定义网络",
+      "SDN controller"
+    ],
+    "summary": "A logically centralized controller coordinates forwarding rules installed on devices. Software control can therefore be managed separately from fast local forwarding.",
+    "explanation": "A logically centralized controller coordinates forwarding rules installed on devices. Software control can therefore be managed separately from fast local forwarding.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 30,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 69,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:openflow",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l08",
+    "title": "OpenFlow controller communication",
+    "aliases": [
+      "OpenFlow",
+      "控制器通信"
+    ],
+    "keywords": [
+      "OpenFlow controller communication",
+      "OpenFlow",
+      "控制器通信"
+    ],
+    "summary": "OpenFlow provides messages between a controller and switches, for example to configure forwarding rules and report selected events or packets.",
+    "explanation": "OpenFlow provides messages between a controller and switches, for example to configure forwarding rules and report selected events or packets.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 41,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 70,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:icmp",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l08",
+    "title": "ICMP and traceroute",
+    "aliases": [
+      "ICMP",
+      "Traceroute",
+      "网络诊断"
+    ],
+    "keywords": [
+      "ICMP and traceroute",
+      "ICMP",
+      "Traceroute",
+      "网络诊断"
+    ],
+    "summary": "ICMP carries network-layer diagnostic and error feedback. Traceroute uses responses from successive hops to learn about a route.",
+    "explanation": "ICMP carries network-layer diagnostic and error feedback. Traceroute uses responses from successive hops to learn about a route.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 46,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 47
+      }
+    ],
+    "displayOrder": 71,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:snmp",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l08",
+    "title": "SNMP network management",
+    "aliases": [
+      "SNMP",
+      "MIB",
+      "网络管理"
+    ],
+    "keywords": [
+      "SNMP network management",
+      "SNMP",
+      "MIB",
+      "网络管理"
+    ],
+    "summary": "SNMP exchanges management information between a manager and agents. A management information base describes the variables the manager can query or monitor.",
+    "explanation": "SNMP exchanges management information between a manager and agents. A management information base describes the variables the manager can query or monitor.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 51,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 72,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:framing",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l09",
+    "title": "Link-layer framing",
+    "aliases": [
+      "帧",
+      "Data link",
+      "Framing"
+    ],
+    "keywords": [
+      "Link-layer framing",
+      "帧",
+      "Data link",
+      "Framing"
+    ],
+    "summary": "A link protocol encapsulates a network-layer datagram in a frame for transfer over one link. A source-to-destination path can involve several different link protocols.",
+    "explanation": "A link protocol encapsulates a network-layer datagram in a frame for transfer over one link. A source-to-destination path can involve several different link protocols.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 8,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 73,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:parity",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l09",
+    "title": "Parity checks",
+    "aliases": [
+      "奇偶校验",
+      "Two-dimensional parity"
+    ],
+    "keywords": [
+      "Parity checks",
+      "奇偶校验",
+      "Two-dimensional parity"
+    ],
+    "summary": "Parity adds redundancy that can reveal errors. Two-dimensional parity can locate a single error at the intersection of the affected row and column.",
+    "explanation": "Parity adds redundancy that can reveal errors. Two-dimensional parity can locate a single error at the intersection of the affected row and column.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 15,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 74,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:crc",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l09",
+    "title": "Cyclic redundancy check",
+    "aliases": [
+      "CRC",
+      "循环冗余校验"
+    ],
+    "keywords": [
+      "Cyclic redundancy check",
+      "CRC",
+      "循环冗余校验"
+    ],
+    "summary": "A sender includes check bits computed with a common generator. A receiver can use the remainder of a binary polynomial division to detect many corruption patterns.",
+    "explanation": "A sender includes check bits computed with a common generator. A receiver can use the remainder of a binary polynomial division to detect many corruption patterns.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 75,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:mac-access",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l09",
+    "title": "Sharing a broadcast channel",
+    "aliases": [
+      "介质访问",
+      "MAC protocol",
+      "TDMA",
+      "FDMA"
+    ],
+    "keywords": [
+      "Sharing a broadcast channel",
+      "介质访问",
+      "MAC protocol",
+      "TDMA",
+      "FDMA"
+    ],
+    "summary": "Multiple-access protocols coordinate devices sharing a broadcast link. Approaches include dividing the channel, random access and taking turns.",
+    "explanation": "Multiple-access protocols coordinate devices sharing a broadcast link. Approaches include dividing the channel, random access and taking turns.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 25,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 76,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:csma",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l09",
+    "title": "Carrier-sense multiple access",
+    "aliases": [
+      "CSMA",
+      "CSMA/CD",
+      "载波侦听"
+    ],
+    "keywords": [
+      "Carrier-sense multiple access",
+      "CSMA",
+      "CSMA/CD",
+      "载波侦听"
+    ],
+    "summary": "A station checks whether the medium is busy before sending. Propagation time still allows collisions when separate stations observe an idle link at nearly the same time.",
+    "explanation": "A station checks whether the medium is busy before sending. Propagation time still allows collisions when separate stations observe an idle link at nearly the same time.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 29,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 77,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:mac-address",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l09",
+    "title": "MAC interface addresses",
+    "aliases": [
+      "MAC address",
+      "MAC地址",
+      "网卡地址"
+    ],
+    "keywords": [
+      "MAC interface addresses",
+      "MAC address",
+      "MAC地址",
+      "网卡地址"
+    ],
+    "summary": "A LAN interface uses a link-layer address to send and receive frames locally. It has a different role from an IP address.",
+    "explanation": "A LAN interface uses a link-layer address to send and receive frames locally. It has a different role from an IP address.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 37,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 78,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:arp",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l09",
+    "title": "Address Resolution Protocol",
+    "aliases": [
+      "ARP",
+      "地址解析协议"
+    ],
+    "keywords": [
+      "Address Resolution Protocol",
+      "ARP",
+      "地址解析协议"
+    ],
+    "summary": "ARP maps a local next hop's IPv4 address to a link-layer address so the sender can build a frame for the destination on that link.",
+    "explanation": "ARP maps a local next hop's IPv4 address to a link-layer address so the sender can build a frame for the destination on that link.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 39,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 79,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:ethernet",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l09",
+    "title": "Ethernet frames",
+    "aliases": [
+      "Ethernet",
+      "以太网"
+    ],
+    "keywords": [
+      "Ethernet frames",
+      "Ethernet",
+      "以太网"
+    ],
+    "summary": "An Ethernet frame encapsulates its payload and carries source and destination MAC addresses, a type field, and an error-detection check.",
+    "explanation": "An Ethernet frame encapsulates its payload and carries source and destination MAC addresses, a type field, and an error-detection check.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 47,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 80,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:ethernet-switch",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l10",
+    "title": "Ethernet switching",
+    "aliases": [
+      "Switch",
+      "交换机"
+    ],
+    "keywords": [
+      "Ethernet switching",
+      "Switch",
+      "交换机"
+    ],
+    "summary": "A link-layer switch receives Ethernet frames and forwards the ones that need to reach another port. Forwarding is based on a local MAC table.",
+    "explanation": "A link-layer switch receives Ethernet frames and forwards the ones that need to reach another port. Forwarding is based on a local MAC table.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 5,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 81,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:self-learning",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l10",
+    "title": "Switch self-learning",
+    "aliases": [
+      "自学习",
+      "Forwarding table"
+    ],
+    "keywords": [
+      "Switch self-learning",
+      "自学习",
+      "Forwarding table"
+    ],
+    "summary": "A switch learns a source MAC address from the incoming port of a frame. The learned port association helps it forward later frames more selectively.",
+    "explanation": "A switch learns a source MAC address from the incoming port of a frame. The learned port association helps it forward later frames more selectively.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 9,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 82,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:vlan",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l10",
+    "title": "Virtual LANs",
+    "aliases": [
+      "VLAN",
+      "虚拟局域网"
+    ],
+    "keywords": [
+      "Virtual LANs",
+      "VLAN",
+      "虚拟局域网"
+    ],
+    "summary": "A switch can group ports into virtual broadcast domains so hosts on shared hardware can be logically separated.",
+    "explanation": "A switch can group ports into virtual broadcast domains so hosts on shared hardware can be logically separated.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 83,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:datacenter",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l10",
+    "title": "Data center networks",
+    "aliases": [
+      "数据中心",
+      "Data center"
+    ],
+    "keywords": [
+      "Data center networks",
+      "数据中心",
+      "Data center"
+    ],
+    "summary": "Data center designs connect racks with redundant paths and use load balancing to distribute requests. Rich interconnection improves aggregate throughput and resilience.",
+    "explanation": "Data center designs connect racks with redundant paths and use load balancing to distribute requests. Rich interconnection improves aggregate throughput and resilience.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 24,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 84,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:security-goals",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l10",
+    "title": "Network security goals",
+    "aliases": [
+      "机密性",
+      "完整性",
+      "身份认证",
+      "Confidentiality",
+      "Integrity"
+    ],
+    "keywords": [
+      "Network security goals",
+      "机密性",
+      "完整性",
+      "身份认证",
+      "Confidentiality",
+      "Integrity"
+    ],
+    "summary": "A secure design can keep contents confidential, detect tampering, authenticate communicating parties and preserve service availability.",
+    "explanation": "A secure design can keep contents confidential, detect tampering, authenticate communicating parties and preserve service availability.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 27,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 85,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:symmetric-crypto",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l10",
+    "title": "Symmetric encryption",
+    "aliases": [
+      "对称加密",
+      "Shared key",
+      "AES"
+    ],
+    "keywords": [
+      "Symmetric encryption",
+      "对称加密",
+      "Shared key",
+      "AES"
+    ],
+    "summary": "The sender and receiver rely on a shared secret for encryption and decryption. Securely distributing that secret is a separate design challenge.",
+    "explanation": "The sender and receiver rely on a shared secret for encryption and decryption. Securely distributing that secret is a separate design challenge.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 34,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 86,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:public-key",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l10",
+    "title": "Public-key cryptography",
+    "aliases": [
+      "公钥",
+      "非对称加密",
+      "RSA"
+    ],
+    "keywords": [
+      "Public-key cryptography",
+      "公钥",
+      "非对称加密",
+      "RSA"
+    ],
+    "summary": "A public/private key pair separates what can be shared from what must stay private. The public key can support encryption or signature verification depending on the scheme.",
+    "explanation": "A public/private key pair separates what can be shared from what must stay private. The public key can support encryption or signature verification depending on the scheme.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 40,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 87,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:hybrid-crypto",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l10",
+    "title": "Hybrid encryption and session keys",
+    "aliases": [
+      "会话密钥",
+      "Hybrid encryption"
+    ],
+    "keywords": [
+      "Hybrid encryption and session keys",
+      "会话密钥",
+      "Hybrid encryption"
+    ],
+    "summary": "Public-key operations can help set up a session key, while symmetric encryption protects the bulk of a conversation more efficiently.",
+    "explanation": "Public-key operations can help set up a session key, while symmetric encryption protects the bulk of a conversation more efficiently.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 51,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 88,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:authentication",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l11",
+    "title": "Entity authentication",
+    "aliases": [
+      "身份认证",
+      "Authentication"
+    ],
+    "keywords": [
+      "Entity authentication",
+      "身份认证",
+      "Authentication"
+    ],
+    "summary": "Authentication asks for evidence that a party is the identity it claims. A stated name by itself provides no proof.",
+    "explanation": "Authentication asks for evidence that a party is the identity it claims. A stated name by itself provides no proof.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 5,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 89,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:nonce",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l11",
+    "title": "Nonces and freshness",
+    "aliases": [
+      "Nonce",
+      "随机数",
+      "防重放"
+    ],
+    "keywords": [
+      "Nonces and freshness",
+      "Nonce",
+      "随机数",
+      "防重放"
+    ],
+    "summary": "A fresh one-time challenge ties a response to the current exchange and helps a verifier reject evidence copied from an earlier exchange.",
+    "explanation": "A fresh one-time challenge ties a response to the current exchange and helps a verifier reject evidence copied from an earlier exchange.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 13,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 90,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:signature",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l11",
+    "title": "Digital signatures",
+    "aliases": [
+      "数字签名",
+      "Signature"
+    ],
+    "keywords": [
+      "Digital signatures",
+      "数字签名",
+      "Signature"
+    ],
+    "summary": "A signer uses a private signing key and other parties verify with the public key. Verification can establish origin and reveal whether signed data changed.",
+    "explanation": "A signer uses a private signing key and other parties verify with the public key. Verification can establish origin and reveal whether signed data changed.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 91,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:digest",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l11",
+    "title": "Cryptographic message digest",
+    "aliases": [
+      "散列",
+      "摘要",
+      "Hash",
+      "Message digest"
+    ],
+    "keywords": [
+      "Cryptographic message digest",
+      "散列",
+      "摘要",
+      "Hash",
+      "Message digest"
+    ],
+    "summary": "A cryptographic hash maps an arbitrary-length message to a fixed-length digest. A small change to the input should produce a different digest.",
+    "explanation": "A cryptographic hash maps an arbitrary-length message to a fixed-length digest. A small change to the input should produce a different digest.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 21,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 92,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:certificate",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l11",
+    "title": "Public-key certificates",
+    "aliases": [
+      "CA",
+      "证书",
+      "Certificate authority"
+    ],
+    "keywords": [
+      "Public-key certificates",
+      "CA",
+      "证书",
+      "Certificate authority"
+    ],
+    "summary": "A trusted certificate authority signs a binding between an identity and a public key. Verifiers check that binding before relying on the key.",
+    "explanation": "A trusted certificate authority signs a binding between an identity and a public key. Verifiers check that binding before relying on the key.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 27,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 93,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:secure-email",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l11",
+    "title": "Secure email",
+    "aliases": [
+      "安全邮件",
+      "Secure email"
+    ],
+    "keywords": [
+      "Secure email",
+      "安全邮件",
+      "Secure email"
+    ],
+    "summary": "Encryption can provide confidentiality, while a signature can authenticate the sender and protect message integrity. These properties can be combined in the same message.",
+    "explanation": "Encryption can provide confidentiality, while a signature can authenticate the sender and protect message integrity. These properties can be combined in the same message.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 33,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 94,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:tls",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l11",
+    "title": "SSL and TLS secure channels",
+    "aliases": [
+      "TLS",
+      "SSL",
+      "安全通道"
+    ],
+    "keywords": [
+      "SSL and TLS secure channels",
+      "TLS",
+      "SSL",
+      "安全通道"
+    ],
+    "summary": "The lecture uses SSL to explain the secure-channel layer between applications and TCP. The TLS family provides comparable modern channel goals, including authentication and record protection.",
+    "explanation": "The lecture uses SSL to explain the secure-channel layer between applications and TCP. The TLS family provides comparable modern channel goals, including authentication and record protection.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 36,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 95,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:tls-handshake",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l11",
+    "title": "Secure-channel handshake goals",
+    "aliases": [
+      "TLS handshake",
+      "握手认证"
+    ],
+    "keywords": [
+      "Secure-channel handshake goals",
+      "TLS handshake",
+      "握手认证"
+    ],
+    "summary": "The handshake authenticates the peer as required, agrees on cryptographic parameters and establishes traffic keys before protected application data is exchanged.",
+    "explanation": "The handshake authenticates the peer as required, agrees on cryptographic parameters and establishes traffic keys before protected application data is exchanged.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 46,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 47
+      }
+    ],
+    "displayOrder": 96,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:ipsec",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l12",
+    "title": "IPsec packet protection",
+    "aliases": [
+      "IPsec",
+      "网络层安全",
+      "ESP"
+    ],
+    "keywords": [
+      "IPsec packet protection",
+      "IPsec",
+      "网络层安全",
+      "ESP"
+    ],
+    "summary": "IPsec can provide integrity, origin authentication and confidentiality for IP traffic according to policy.",
+    "explanation": "IPsec can provide integrity, origin authentication and confidentiality for IP traffic according to policy.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 7,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 97,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:vpn-tunnel",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l12",
+    "title": "VPNs and tunnel mode",
+    "aliases": [
+      "VPN",
+      "虚拟专用网络",
+      "IPsec tunnel"
+    ],
+    "keywords": [
+      "VPNs and tunnel mode",
+      "VPN",
+      "虚拟专用网络",
+      "IPsec tunnel"
+    ],
+    "summary": "A VPN uses protection over a shared network. In tunnel mode the original packet is carried inside a new packet between tunnel endpoints.",
+    "explanation": "A VPN uses protection over a shared network. In tunnel mode the original packet is carried inside a new packet between tunnel endpoints.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 8,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 98,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:security-association",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l12",
+    "title": "IPsec security associations",
+    "aliases": [
+      "SA",
+      "SAD",
+      "安全关联"
+    ],
+    "keywords": [
+      "IPsec security associations",
+      "SA",
+      "SAD",
+      "安全关联"
+    ],
+    "summary": "A security association is one-way state for protecting traffic from one endpoint to another. It records the algorithms, keys and other parameters used for that direction.",
+    "explanation": "A security association is one-way state for protecting traffic from one endpoint to another. It records the algorithms, keys and other parameters used for that direction.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 9,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 99,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:ipsec-policy",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l12",
+    "title": "IPsec security policy",
+    "aliases": [
+      "SPD",
+      "安全策略数据库"
+    ],
+    "keywords": [
+      "IPsec security policy",
+      "SPD",
+      "安全策略数据库"
+    ],
+    "summary": "A security policy database determines whether matching outbound traffic should be protected, permitted without IPsec, or discarded.",
+    "explanation": "A security policy database determines whether matching outbound traffic should be protected, permitted without IPsec, or discarded.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 16,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 100,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:ike",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l12",
+    "title": "Internet Key Exchange",
+    "aliases": [
+      "IKE",
+      "互联网密钥交换"
+    ],
+    "keywords": [
+      "Internet Key Exchange",
+      "IKE",
+      "互联网密钥交换"
+    ],
+    "summary": "IKE automates authentication, key agreement and negotiation of security associations between IPsec endpoints.",
+    "explanation": "IKE automates authentication, key agreement and negotiation of security associations between IPsec endpoints.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 101,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:firewall",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l12",
+    "title": "Firewalls and traffic policy",
+    "aliases": [
+      "防火墙",
+      "Firewall"
+    ],
+    "keywords": [
+      "Firewalls and traffic policy",
+      "防火墙",
+      "Firewall"
+    ],
+    "summary": "A firewall mediates traffic between network zones by allowing or blocking communication according to a security policy.",
+    "explanation": "A firewall mediates traffic between network zones by allowing or blocking communication according to a security policy.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 20,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 102,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:firewall-filters",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l12",
+    "title": "Stateless and stateful filtering",
+    "aliases": [
+      "状态检测",
+      "Packet filtering"
+    ],
+    "keywords": [
+      "Stateless and stateful filtering",
+      "状态检测",
+      "Packet filtering"
+    ],
+    "summary": "Stateless filters evaluate each packet against rules. Stateful filters also track connection context when evaluating packets.",
+    "explanation": "Stateless filters evaluate each packet against rules. Stateful filters also track connection context when evaluating packets.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 24,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 22
+      }
+    ],
+    "displayOrder": 103,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:ids",
+    "courseId": "can201",
+    "courseVersionId": "can201-2025-26-s1",
+    "lectureId": "can201-2025-26-s1:l12",
+    "title": "Intrusion detection systems",
+    "aliases": [
+      "IDS",
+      "入侵检测"
+    ],
+    "keywords": [
+      "Intrusion detection systems",
+      "IDS",
+      "入侵检测"
+    ],
+    "summary": "An intrusion detection system inspects traffic or activity for suspicious behavior and alerts defenders. It complements filtering by observing patterns beyond simple header rules.",
+    "explanation": "An intrusion detection system inspects traffic or activity for suspicious behavior and alerts defenders. It complements filtering by observing patterns beyond simple header rules.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 26,
+        "printedPageLabel": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase or relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 104,
     "verificationStatus": "reviewed"
   }
 ]

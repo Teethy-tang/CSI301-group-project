@@ -42,7 +42,7 @@ APK：`app/build/outputs/apk/debug/app-debug.apk`。接入设备或启动模拟�
 
 `content/bundles.json` 是唯一打包入口。Gradle 只复制各 manifest 列出的数据文件和 materials 实际引用的审核 PDF；`raw/` 原始课件与 Handbook 已纳入私有仓库，便于协作整理；它们不进入 APK，也不作为运行时文件依赖。
 
-当前开发样例：CAN201 Lectures 3–5，22 个节点；AIP304 Lectures 1–3，24 个节点。总计 8 份引用 PDF。课程内展示覆盖范围和版本；未提供完整课程图谱，独立人工内容复核仍待完成。CAN201 的历史日期保留原年；AIP304 当前有效学期待确认，两个版本均不自动启用课程提醒。
+CAN201 的 Lecture Map 覆盖全部 12 节，完整 Knowledge Map 含 105 个核心节点和 139 条关系。AIP304 仍为 Lectures 1–3 样例，含 24 个节点。两门课程共打包 17 份引用 PDF。课件包含更多例题与细节，独立人工内容复核仍待完成。CAN201 的历史日期保留原年；AIP304 当前有效学期待确认，两个版本均不自动启用课程提醒。
 
 ```powershell
 python -m pip install PyMuPDF

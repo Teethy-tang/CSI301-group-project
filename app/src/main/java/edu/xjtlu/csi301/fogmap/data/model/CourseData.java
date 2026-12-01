@@ -21,6 +21,7 @@ public final class CourseData {
         public List<Staff> staff = new ArrayList<>();
         public List<Info> teachingInfo = new ArrayList<>();
         public List<Source> sources = new ArrayList<>();
+        public List<String> overviewNodeIds = new ArrayList<>();
     }
     public static class Lecture {
         public String id, courseId, courseVersionId, title, summary, verificationStatus;

@@ -20,6 +20,9 @@ def validate(root=ROOT):
    for v in values:assert v['courseVersionId']==version
   assert set(manifest['coverage']['lectureIds'])==set(ids['lectures'])
   assert manifest['coverage']['nodeCount']==len(ids['nodes'])
+  overview=course.get('overviewNodeIds',[])
+  assert isinstance(overview,list) and len(overview)<=6 and len(set(overview))==len(overview)
+  assert all(n in ids['nodes'] and ids['nodes'][n]['verificationStatus']=='reviewed' for n in overview)
   if course['academicYear']=='2025/26':assert not course['scheduleEnabled']
   for material in ids['materials'].values():
    path=material['pdfPath'];assert re.fullmatch(r'pdf/[\w.-]+\.pdf',path)

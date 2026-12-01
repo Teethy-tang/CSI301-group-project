@@ -9,6 +9,14 @@
   "zoneId": "Asia/Shanghai",
   "datasetKind": "reference",
   "scheduleEnabled": false,
+  "overviewNodeIds": [
+    "can201-2025-26-s1:dns",
+    "can201-2025-26-s1:sockets",
+    "can201-2025-26-s1:udp",
+    "can201-2025-26-s1:rdt",
+    "can201-2025-26-s1:tcp",
+    "can201-2025-26-s1:udp-socket"
+  ],
   "staff": [
     {
       "value": "Fei Cheng",

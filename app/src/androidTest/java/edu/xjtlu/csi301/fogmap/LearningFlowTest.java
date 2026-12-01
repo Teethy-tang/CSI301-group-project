@@ -38,6 +38,7 @@ public class LearningFlowTest {
         try(ActivityScenario<MainActivity> activity=ActivityScenario.launch(MainActivity.class)){
             awaitText("AIP304");FogMapApp app=(FogMapApp)InstrumentationRegistry.getInstrumentation().getTargetContext().getApplicationContext();var course=app.courses().get("aip304");
             onView(withText(course.course.code+" · "+course.course.name)).perform(scrollTo(),click());onView(withText(R.string.enter_learning)).perform(scrollTo(),click());
+            onView(withText(app.getString(R.string.lectures)+"  +")).perform(scrollTo(),click());
             var lecture=course.lectures.get(0);onView(withText(app.getString(R.string.lecture_format,lecture.lectureNumber,lecture.title))).perform(scrollTo(),click());
             String unmatched="unmatched_894612_query";onView(withId(R.id.search_input)).perform(replaceText(unmatched),closeSoftKeyboard());awaitText(app.getString(R.string.no_results));
             activity.onActivity(a->a.setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE));awaitText(app.getString(R.string.no_results));onView(withId(R.id.search_input)).check(matches(withText(unmatched)));onView(withText(R.string.no_results)).perform(scrollTo()).check(matches(isDisplayed()));shot("aip304-landscape-no-results");

@@ -84,6 +84,11 @@ def build(code,version,rows,lecture_files,lecture_titles,year):
     for a,b,reason in links:
         edges.append(dict(id=f'{version}:edge-{a}-{b}',courseVersionId=version,fromNodeId=f'{version}:{a}',toNodeId=f'{version}:{b}',type='prerequisite',reason='Suggested learning prerequisite: '+reason,sources=lookup[f'{version}:{a}']['sources']+lookup[f'{version}:{b}']['sources'],verificationStatus='reviewed'))
     course=dict(id=cid,code=code,name='Introduction to Networking' if code=='CAN201' else 'Machine Learning',courseVersionId=version,description='Study concepts, follow their prerequisites and check the original lecture pages.',academicYear=year,semester='SEM1',zoneId='Asia/Shanghai',datasetKind='reference',scheduleEnabled=False,staff=[],teachingInfo=[],sources=[ref('handbook',1)])
+    overview = {
+        'CAN201': ['dns', 'sockets', 'udp', 'rdt', 'tcp', 'udp-socket'],
+        'AIP304': ['supervised', 'targets', 'features', 'linear', 'binary', 'logistic'],
+    }
+    course['overviewNodeIds'] = [f'{version}:{node}' for node in overview[code]]
     def info(value, status='reviewed', note=None):
         return dict(value=value,sources=[ref('handbook',1)],verificationStatus=status,note=note)
     def teacher(name,hours,office,note):
@@ -104,7 +109,7 @@ def build(code,version,rows,lecture_files,lecture_titles,year):
         events.append(dict(id=f'{version}:event-{slug}',courseId=cid,courseVersionId=version,title=title,type=kind,startAt=time,endAt=None,dateOnly=date,zoneId='Asia/Shanghai',timeStatus='confirmed' if time else 'date_only' if date else 'unknown',location=None,scopeStatus='unknown',scopeLectureIds=[],scopeNodeIds=[],sourceRefs=[ref('handbook',page)],sourceRevision=1,sourceStatus='active',datasetKind='reference',updatedAt=STAMP))
     coverage=dict(lectureIds=[l['id'] for l in lectures],nodeCount=len(nodes),description=f'{len(nodes)} reviewed starter concepts across Lectures '+', '.join(str(n) for n in lecture_files)+'. Full course coverage and an independent human review remain pending.',isCompleteCourse=False)
     files={'course.json':course,'lectures.json':lectures,'nodes.json':nodes,'edges.json':edges,'materials.json':materials,'events.json':events}
-    manifest=dict(schemaVersion=1,datasetVersion=2,courseId=cid,courseVersionId=version,datasetKind='reference',academicYear=year,semester='SEM1',updatedAt='2026-11-27T12:00:00+08:00',files=list(files),coverage=coverage)
+    manifest=dict(schemaVersion=1,datasetVersion=3,courseId=cid,courseVersionId=version,datasetKind='reference',academicYear=year,semester='SEM1',updatedAt='2026-12-01T18:14:39+08:00',files=list(files),coverage=coverage)
     for name,data in files.items(): write(base/'data'/name,data)
     write(base/'data'/'manifest.json',manifest)
 

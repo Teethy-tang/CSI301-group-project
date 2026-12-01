@@ -9,6 +9,14 @@
   "zoneId": "Asia/Shanghai",
   "datasetKind": "reference",
   "scheduleEnabled": false,
+  "overviewNodeIds": [
+    "aip304-2026-materials:supervised",
+    "aip304-2026-materials:targets",
+    "aip304-2026-materials:features",
+    "aip304-2026-materials:linear",
+    "aip304-2026-materials:binary",
+    "aip304-2026-materials:logistic"
+  ],
   "staff": [
     {
       "value": "Siyue Yu",

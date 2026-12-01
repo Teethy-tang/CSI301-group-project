@@ -1,9 +1,15 @@
 package edu.xjtlu.csi301.fogmap.ui.course;
 
+import android.animation.ValueAnimator;
 import android.os.*;
+import android.transition.AutoTransition;
+import android.transition.TransitionManager;
+import android.transition.TransitionSet;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.*;
 import androidx.annotation.NonNull;
+import androidx.core.view.ViewCompat;
 import androidx.lifecycle.ViewModelProvider;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
@@ -15,12 +21,15 @@ import edu.xjtlu.csi301.fogmap.data.remote.AccountSession;
 import edu.xjtlu.csi301.fogmap.logic.graph.GraphRules;
 import edu.xjtlu.csi301.fogmap.logic.search.SearchEngine;
 import edu.xjtlu.csi301.fogmap.ui.ScreenFragment;
+import edu.xjtlu.csi301.fogmap.ui.graph.ConceptOverview;
 import edu.xjtlu.csi301.fogmap.ui.graph.GraphView;
+import edu.xjtlu.csi301.fogmap.ui.graph.LectureGraph;
 import java.util.*;
 import java.util.stream.Collectors;
 
 public final class StudyFragment extends ScreenFragment {
     private StudyViewModel model;private GraphView graph;private CourseData data;private LinearLayout results;
+    private GraphView conceptGraph;
     private final Handler handler=new Handler(Looper.getMainLooper());private Runnable search;
     private AccountSession.Token account;private boolean restored;private long foreground=-1;
     private LinearLayout learningPanel;
@@ -37,24 +46,83 @@ public final class StudyFragment extends ScreenFragment {
     @Override public void onViewCreated(@NonNull View view,Bundle saved){super.onViewCreated(view,saved);model=new ViewModelProvider(this).get(StudyViewModel.class);
         if(!model.state.contains("graphResultKey"))model.state.set("graphResultKey",UUID.randomUUID().toString());
         getParentFragmentManager().setFragmentResultListener(model.state.get("graphResultKey"),getViewLifecycleOwner(),(key,result)->{Bundle viewport=result.getBundle("viewport");model.state.set("viewport",viewport);if(graph!=null)graph.viewport(viewport);});
+        getParentFragmentManager().setFragmentResultListener(conceptResultKey(),getViewLifecycleOwner(),
+                (key,result)->model.state.set("fullConceptViewport",result.getBundle("viewport")));
         account=app().session().token();
         app().courses().state().observe(getViewLifecycleOwner(),s->{data=app().courses().get(arg("courseId"));if(data!=null){render();restoreLocal();}else{clear();label(s.loading()?R.string.loading:R.string.missing_content);}});
         app().session().state().observe(getViewLifecycleOwner(),t->{pauseTiming();if(!Objects.equals(model.nudgeUid,t.uid())){model.nudge=new edu.xjtlu.csi301.fogmap.logic.nudge.NudgeClock();model.nudgeChecked=false;model.nudgeUid=t.uid();}account=t;if(data!=null){render();restoreLocal();}});
     }
     private void restoreLocal(){if(restored||account.uid()==null||getArguments()==null||!getArguments().getBoolean("restoreLocal"))return;restored=true;app().local().run(account,db->db.dao().record("recent",data.course.courseVersionId),row->{if(binding==null||row==null)return;LearningPosition p=app().local().gson.fromJson(row.payload,LearningPosition.class);model.state.set("query",p.query);model.state.set("depth",p.depth);model.state.set("scroll",p.scroll);model.state.set("viewport",p.viewport());render();},this::error);}
     private void render(){
-        clear();graph=null;
+        clear();graph=null;conceptGraph=null;
         CourseData.Node node=data.node(arg("nodeId"));CourseData.Lecture lecture=data.lecture(arg("lectureId"));
         heading(node!=null?node.title:lecture!=null?getString(R.string.lecture_format,lecture.lectureNumber,lecture.title):data.course.code+" · "+data.course.name);
         caption(data.course.code+" · "+getString("demo".equals(data.course.datasetKind)?R.string.demo:R.string.reference));
         if(node!=null){renderNode(node);Integer scroll=model.state.get("scroll");if(scroll!=null)binding.scroll.post(()->{if(binding!=null)binding.scroll.scrollTo(0,scroll);});return;}
         searchBox(lecture);
-        if(lecture==null&&arg("mode")==null){courseInformation();return;}
-        if(lecture!=null)button(R.string.open_slides,()->chooseSources(lecture.materialIds.stream().map(id->source(id,1)).collect(Collectors.toList())));
-        if(lecture==null){caption(getString(R.string.structure_hint));List<GraphView.Item> items=data.lectures.stream().map(l->new GraphView.Item(l.id,l.title,0,0)).collect(Collectors.toList());showGraph(items,List.of(),id->go(R.id.study,scope(data.course.id,id,null)));}
-        else{List<CourseData.Node> nodes=data.nodes.stream().filter(n->n.lectureId.equals(lecture.id)).collect(Collectors.toList());showNodes(nodes,null);graphGuide();button(R.string.whole_course,()->go(R.id.study,scope(data.course.id,null,null)));}
-        directory(lecture);
+        if(lecture==null){
+            if(arg("mode")==null){courseInformation();restoreScroll();return;}
+            showConceptOverview();
+            showLectureGraph();
+            disclosure(R.string.lectures,()->directory(null));
+        }else{
+            button(R.string.switch_lecture,()->{
+                Bundle args=scope(data.course.id,null,null);
+                args.putString("selectedLectureId",lecture.id);
+                go(R.id.fullscreen_graph_page,args);
+            });
+            button(R.string.open_slides,()->chooseSources(lecture.materialIds.stream().map(id->source(id,1)).collect(Collectors.toList())));
+            List<CourseData.Node> nodes=data.nodes.stream().filter(n->n.lectureId.equals(lecture.id)).collect(Collectors.toList());
+            showNodes(nodes,null);
+            graphGuide();
+            button(R.string.whole_course,()->go(R.id.study,scope(data.course.id,null,null)));
+            directory(lecture);
+        }
+        restoreScroll();
+    }
+    private void restoreScroll(){
         Integer scroll=model.state.get("scroll");if(scroll!=null)binding.scroll.post(()->{if(binding!=null)binding.scroll.scrollTo(0,scroll);});
+    }
+    private String conceptResultKey(){
+        return model.state.get("graphResultKey")+"/concept";
+    }
+    private void showConceptOverview(){
+        section(R.string.course_knowledge_map);
+        caption(getString(R.string.concept_map_hint));
+        ConceptOverview overview=new ConceptOverview(data);
+        if(overview.nodes().isEmpty()){label(R.string.missing_content);return;}
+        conceptGraph=new GraphView(requireContext());
+        conceptGraph.setMinimumHeight(0);
+        conceptGraph.setId(R.id.concept_map);
+        overview.render(conceptGraph);
+        conceptGraph.setOnSelect(this::openNode);
+        attachGraph(conceptGraph,240,"conceptViewport");
+        actions(new int[]{R.string.fullscreen_concept_map,R.string.browse_concepts},()->{
+            Bundle args=scope(data.course.id,null,null);
+            args.putBoolean("conceptOverview",true);
+            args.putBundle("viewport",model.state.get("fullConceptViewport"));
+            args.putString("resultKey",conceptResultKey());
+            go(R.id.fullscreen_graph_page,args);
+        },()->{
+            List<CourseData.Node> nodes=overview.nodes();
+            new MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.browse_concepts)
+                    .setItems(nodes.stream().map(n->n.title).toArray(String[]::new),(dialog,index)->openNode(nodes.get(index).id))
+                    .setNegativeButton(R.string.cancel,null).show();
+        });
+    }
+    private void showLectureGraph(){
+        section(R.string.lecture_map_title);
+        caption(getString(R.string.structure_hint));
+        LectureGraph lectures=new LectureGraph(requireContext(),data);
+        graph=new GraphView(requireContext());
+        graph.setId(R.id.lecture_map);
+        lectures.render(graph,lectures.items());
+        graph.setOnSelect(id->go(R.id.study,scope(data.course.id,id,null)));
+        int screenHeight=getResources().getConfiguration().screenHeightDp;
+        attachGraph(graph,Math.min(440,Math.max(260,screenHeight-180)),"viewport");
+        actions(new int[]{R.string.zoom_out,R.string.zoom_in},graph::zoomOut,graph::zoomIn);
+        graphControls();
+        if(lectures.hasConnections())button(R.string.lecture_connections,lectures::browseConnections);
     }
     private void searchBox(CourseData.Lecture lecture){
         TextInputEditText input=input(R.string.search_short,model.query(),false);input.setId(R.id.search_input);
@@ -63,9 +131,9 @@ public final class StudyFragment extends ScreenFragment {
         watch(input,q->{model.state.set("query",q);if(search!=null)handler.removeCallbacks(search);search=()->renderResults(q,lecture);handler.postDelayed(search,200);});renderResults(model.query(),lecture);
     }
     private void courseInformation(){
-        card(()->{
-            courseCardTitle(R.string.course_info);
-            infoRow(R.string.academic_period,(data.course.academicYear==null?getString(R.string.info_pending):data.course.academicYear)+(data.course.semester==null?"":" · "+data.course.semester));
+        courseDisclosure(R.string.course_info,"courseInfoExpanded",
+                ()->infoRow(R.string.academic_period,(data.course.academicYear==null?getString(R.string.info_pending):data.course.academicYear)+(data.course.semester==null?"":" · "+data.course.semester)),
+                ()->{
             divider();infoSection(R.string.teaching_staff);
             Set<String> staffNotes=new LinkedHashSet<>();
             for(int i=0;i<data.course.staff.size();i++){
@@ -80,18 +148,76 @@ public final class StudyFragment extends ScreenFragment {
                 infoRow("lecture".equals(info.kind)?R.string.lecture_arrangement:"lab_tutorial".equals(info.kind)?R.string.lab_arrangement:R.string.timetable,info.value==null?getString(R.string.timetable_pending):info.value);
             }
         });
-        card(()->{courseCardTitle(R.string.course_schedule);caption(getString(R.string.reference_schedule_notice));
+        courseDisclosure(R.string.course_schedule,"courseScheduleExpanded",
+                ()->caption(getString(R.string.reference_schedule_notice)),()->{
             for(CourseData.Event event:data.events.stream().limit(3).collect(Collectors.toList())){text(event.title,15);caption(event.startAt!=null?java.time.OffsetDateTime.parse(event.startAt).format(java.time.format.DateTimeFormatter.ofPattern("dd MMM yyyy · HH:mm",Locale.ENGLISH)):event.dateOnly!=null?event.dateOnly:getString(R.string.time_unknown));divider();}
             button(R.string.view_course_schedule,()->go(R.id.schedule,scope(data.course.id,null,null)));
         });
-        button(R.string.enter_learning,()->{Bundle b=scope(data.course.id,null,null);b.putString("mode","overview");go(R.id.study,b);});
+        button(R.string.enter_learning,()->{
+            Bundle args=scope(data.course.id,null,null);
+            args.putString("mode","overview");
+            go(R.id.study,args);
+        });
         button(R.string.review_learning,()->go(R.id.review,null));
         disclosure(R.string.content_sources,()->card(()->{field(R.string.coverage,data.manifest.coverage.description);divider();field(R.string.course_version,data.course.courseVersionId);caption(data.course.description);button(R.string.sources,()->chooseSources(data.materials.stream().filter(m->"handbook".equals(m.kind)).map(m->source(m.id,1)).collect(Collectors.toList())));}));
     }
-    private void courseCardTitle(int label){
-        TextView title=text(getString(label),21);title.setTypeface(null,android.graphics.Typeface.BOLD);
-        title.setTextColor(requireContext().getColor(R.color.course_info_title));title.setPadding(0,dp(4),0,dp(18));
-        androidx.core.view.ViewCompat.setAccessibilityHeading(title,true);
+    private void courseDisclosure(int label,String stateKey,Runnable summary,Runnable details){
+        card(()->{
+            LinearLayout header=new LinearLayout(requireContext());
+            header.setGravity(Gravity.CENTER_VERTICAL);
+            header.setMinimumHeight(dp(48));
+            header.setFocusable(true);
+            header.setContentDescription(getString(label));
+            ViewCompat.setAccessibilityHeading(header,true);
+            android.util.TypedValue ripple=new android.util.TypedValue();
+            requireContext().getTheme().resolveAttribute(android.R.attr.selectableItemBackground,ripple,true);
+            header.setBackgroundResource(ripple.resourceId);
+            content.addView(header);
+
+            TextView title=new TextView(requireContext());
+            title.setText(label);
+            title.setTextSize(21);
+            title.setTypeface(null,android.graphics.Typeface.BOLD);
+            title.setTextColor(requireContext().getColor(R.color.course_info_title));
+            title.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            header.addView(title,new LinearLayout.LayoutParams(0,-2,1));
+
+            ImageView arrow=new ImageView(requireContext());
+            arrow.setImageResource(R.drawable.ic_expand_more);
+            arrow.setColorFilter(requireContext().getColor(R.color.course_info_accent));
+            arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            LinearLayout.LayoutParams arrowParams=new LinearLayout.LayoutParams(dp(24),dp(24));
+            arrowParams.setMarginStart(dp(8));
+            header.addView(arrow,arrowParams);
+
+            summary.run();
+            LinearLayout parent=content;
+            LinearLayout body=new LinearLayout(requireContext());
+            body.setOrientation(LinearLayout.VERTICAL);
+            parent.addView(body);
+            content=body;
+            try{details.run();}finally{content=parent;}
+
+            java.util.function.Consumer<Boolean> update=animate->{
+                boolean expanded=Boolean.TRUE.equals(model.state.get(stateKey));
+                float rotation=expanded?180f:0f;
+                if(animate&&binding!=null&&ValueAnimator.areAnimatorsEnabled()){
+                    TransitionManager.endTransitions(binding.content);
+                    TransitionManager.beginDelayedTransition(binding.content,new AutoTransition()
+                            .setOrdering(TransitionSet.ORDERING_TOGETHER).setDuration(170));
+                    arrow.animate().rotation(rotation).setDuration(170).start();
+                }else{
+                    arrow.setRotation(rotation);
+                }
+                body.setVisibility(expanded?View.VISIBLE:View.GONE);
+                ViewCompat.setStateDescription(header,getString(expanded?R.string.course_section_expanded:R.string.course_section_collapsed));
+            };
+            header.setOnClickListener(v->{
+                model.state.set(stateKey,!Boolean.TRUE.equals(model.state.get(stateKey)));
+                update.accept(true);
+            });
+            update.accept(false);
+        });
     }
     private void infoSection(int label){
         TextView title=text(getString(label),13);title.setTypeface(android.graphics.Typeface.create("sans-serif-medium",android.graphics.Typeface.NORMAL));
@@ -126,7 +252,7 @@ public final class StudyFragment extends ScreenFragment {
         if(found.isEmpty())label(R.string.no_results);else rows(found.stream().map(this::nodeRow).collect(Collectors.toList()));
         content=original;
     }
-    private void directory(CourseData.Lecture lecture){section(lecture==null?R.string.lectures:R.string.directory);
+    private void directory(CourseData.Lecture lecture){if(lecture!=null)section(R.string.directory);
         if(lecture==null)rows(data.lectures.stream().map(l->new Row(getString(R.string.lecture_format,l.lectureNumber,l.title),l.summary,()->go(R.id.study,scope(data.course.id,l.id,null)))).collect(Collectors.toList()));
         else rows(data.nodes.stream().filter(n->n.lectureId.equals(lecture.id)).map(this::nodeRow).collect(Collectors.toList()));
     }
@@ -137,7 +263,7 @@ public final class StudyFragment extends ScreenFragment {
         List<GraphRules.Link> links=links();Set<String> neighbourhood=GraphRules.neighbours(n.id,links,model.depth());
         List<CourseData.Node> nodes=data.nodes.stream().filter(i->neighbourhood.contains(i.id)).collect(Collectors.toList());
         showNodes(nodes,n.id);
-        actions(new int[]{R.string.focus,R.string.expand,R.string.collapse},()->graph.focus(),()->{model.state.set("depth",model.depth()+1);model.state.remove("viewport");render();},()->{model.state.set("depth",1);model.state.remove("viewport");render();});
+        actions(new int[]{R.string.focus,R.string.expand,R.string.collapse},graph::animateFocus,()->{model.state.set("depth",model.depth()+1);model.state.remove("viewport");render();},()->{model.state.set("depth",1);model.state.remove("viewport");render();});
         graphGuide();
         card(()->{section(R.string.explanation);text(n.explanation,16);if(!n.examples.isEmpty()){divider();section(R.string.examples);for(String example:n.examples)text(example,15);}button(R.string.view_source,()->chooseSources(n.sources));});
         disclosure(R.string.explanation_source,()->caption(getString(R.string.editorial)));
@@ -164,7 +290,31 @@ public final class StudyFragment extends ScreenFragment {
     private void saveLearning(AccountSession.Token t,ScheduleData.LearningState state,CourseData.Node n){state.updatedAt=System.currentTimeMillis();app().local().record(t,"learningState",n.id,state,()->{if(binding!=null)learningControls(n);},this::error);}
     private List<GraphRules.Link> links(){return data.edges.stream().map(e->new GraphRules.Link(e.fromNodeId,e.toNodeId,e.type)).collect(Collectors.toList());}
     private void showNodes(List<CourseData.Node> nodes,String selected){Set<String> ids=nodes.stream().map(n->n.id).collect(Collectors.toSet());showGraph(nodes.stream().map(n->new GraphView.Item(n.id,n.title,0,0)).collect(Collectors.toList()),links().stream().filter(l->ids.contains(l.from())&&ids.contains(l.to())).collect(Collectors.toList()),this::openNode);graph.setSelected(selected);}
-    private void showGraph(List<GraphView.Item> items,List<GraphRules.Link> links,java.util.function.Consumer<String> action){graph=new GraphView(requireContext());graph.setGraph(items,links,false);graph.setOnSelect(action);content.addView(graph,new LinearLayout.LayoutParams(-1,dp(arg("nodeId")==null?280:220)));GraphView current=graph;current.post(()->{Bundle viewport=model.state.get("viewport");if(viewport==null)current.focus();else current.viewport(viewport);});if(arg("nodeId")==null)button(R.string.focus,current::focus);button(R.string.fullscreen_graph,()->{Bundle args=scope(data.course.id,arg("lectureId"),arg("nodeId"));args.putInt("depth",model.depth());args.putBundle("viewport",current.viewport());args.putString("resultKey",model.state.get("graphResultKey"));go(R.id.fullscreen_graph_page,args);});}
+    private void showGraph(List<GraphView.Item> items,List<GraphRules.Link> links,java.util.function.Consumer<String> action){
+        graph=new GraphView(requireContext());
+        graph.setGraph(items,links,false);
+        graph.setOnSelect(action);
+        attachGraph(graph,arg("nodeId")==null?280:220,"viewport");
+        graphControls();
+    }
+    private void attachGraph(GraphView current,int height,String viewportKey){
+        content.addView(current,new LinearLayout.LayoutParams(-1,dp(height)));
+        current.post(()->{
+            Bundle viewport=model.state.get(viewportKey);
+            if(viewport==null)current.focus();else current.viewport(viewport);
+        });
+    }
+    private void graphControls(){
+        GraphView current=graph;
+        if(arg("nodeId")==null)button(R.string.focus,current::animateFocus);
+        button(R.string.fullscreen_graph,()->{
+            Bundle args=scope(data.course.id,arg("lectureId"),arg("nodeId"));
+            args.putInt("depth",model.depth());
+            args.putBundle("viewport",current.viewport());
+            args.putString("resultKey",model.state.get("graphResultKey"));
+            go(R.id.fullscreen_graph_page,args);
+        });
+    }
     private CourseData.Source source(String material,int page){CourseData.Source s=new CourseData.Source();s.materialId=material;s.pageNumber=page;return s;}
     private void chooseSources(List<CourseData.Source> sources){
         List<CourseData.Source> valid=sources.stream().filter(s->s.materialId!=null&&s.pageNumber!=null&&data.material(s.materialId)!=null&&data.material(s.materialId).pdfPath!=null).collect(Collectors.toList());
@@ -173,11 +323,11 @@ public final class StudyFragment extends ScreenFragment {
         new MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.select_source).setItems(valid.stream().map(s->getString(R.string.source_format,data.material(s.materialId).title,s.pageNumber)).toArray(String[]::new),(d,i)->openPdf(valid.get(i))).show();
     }
     private void openPdf(CourseData.Source source){Bundle b=scope(data.course.id,arg("lectureId"),arg("nodeId"));b.putString("materialId",source.materialId);b.putInt("page",source.pageNumber);go(R.id.reader,b);}
-    private void capture(){if(model!=null&&binding!=null){model.state.set("scroll",binding.scroll.getScrollY());if(graph!=null)model.state.set("viewport",graph.viewport());if(data!=null&&account!=null&&account.uid()!=null){LearningPosition p=new LearningPosition();p.ownerUid=account.uid();p.courseId=data.course.id;p.courseVersionId=data.course.courseVersionId;p.lectureId=arg("lectureId");p.nodeId=arg("nodeId");p.mode=arg("mode");p.query=model.query();p.depth=model.depth();p.scroll=binding.scroll.getScrollY();p.viewport(model.state.get("viewport"));app().local().record(account,"recent",p.courseVersionId,p);}}}
+    private void capture(){if(model!=null&&binding!=null){model.state.set("scroll",binding.scroll.getScrollY());if(graph!=null)model.state.set("viewport",graph.viewport());if(conceptGraph!=null)model.state.set("conceptViewport",conceptGraph.viewport());if(data!=null&&account!=null&&account.uid()!=null){LearningPosition p=new LearningPosition();p.ownerUid=account.uid();p.courseId=data.course.id;p.courseVersionId=data.course.courseVersionId;p.lectureId=arg("lectureId");p.nodeId=arg("nodeId");p.mode=arg("mode");p.query=model.query();p.depth=model.depth();p.scroll=binding.scroll.getScrollY();p.viewport(model.state.get("viewport"));app().local().record(account,"recent",p.courseVersionId,p);}}}
     private void pauseTiming(){long now=SystemClock.elapsedRealtime();if(model!=null)model.nudge.pause(now);if(foreground>=0&&data!=null&&account!=null){app().local().statistics(account,data.course.courseVersionId+":"+arg("nodeId"),now-foreground,false);foreground=-1;}}
     @Override public void onResume(){super.onResume();handler.post(nudgeTick);if(data!=null)app().local().statistics(account,data.course.courseVersionId+":"+arg("nodeId"),0,true);}
     @Override public void onPause(){pauseTiming();handler.removeCallbacks(nudgeTick);capture();super.onPause();}
     @Override public void onStop(){capture();super.onStop();}
     @Override public void onSaveInstanceState(@NonNull Bundle out){capture();super.onSaveInstanceState(out);}
-    @Override public void onDestroyView(){capture();handler.removeCallbacksAndMessages(null);graph=null;results=null;super.onDestroyView();}
+    @Override public void onDestroyView(){capture();handler.removeCallbacksAndMessages(null);graph=null;conceptGraph=null;results=null;super.onDestroyView();}
 }

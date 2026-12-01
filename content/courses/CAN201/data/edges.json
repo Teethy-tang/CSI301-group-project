@@ -592,5 +592,2252 @@
       }
     ],
     "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-protocol-stack",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:protocol",
+    "toNodeId": "can201-2025-26-s1:stack",
+    "type": "prerequisite",
+    "reason": "Protocols operate at separate layers, each with its own messages and service boundary.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 29
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 87
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-network-edge-packet-switch",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:network-edge",
+    "toNodeId": "can201-2025-26-s1:packet-switch",
+    "type": "prerequisite",
+    "reason": "Traffic from end systems passes through packet-forwarding devices on its path.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 31
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 52
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-packet-switch-circuit-switch",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:circuit-switch",
+    "toNodeId": "can201-2025-26-s1:packet-switch",
+    "type": "related",
+    "reason": "The slides compare packet sharing with reserving a circuit.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 52
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 55
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-packet-switch-queue-loss",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:packet-switch",
+    "toNodeId": "can201-2025-26-s1:queue-loss",
+    "type": "prerequisite",
+    "reason": "Packets share outgoing capacity, so arrivals can create a queue.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 52
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 82
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-queue-loss-delay",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:queue-loss",
+    "toNodeId": "can201-2025-26-s1:delay",
+    "type": "prerequisite",
+    "reason": "Waiting in a router queue contributes one term to total nodal delay.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 82
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 71
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-packet-switch-throughput",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:packet-switch",
+    "toNodeId": "can201-2025-26-s1:throughput",
+    "type": "prerequisite",
+    "reason": "The links along a packet path constrain the end-to-end delivery rate.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 52
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 83
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-stack-encapsulation",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:stack",
+    "toNodeId": "can201-2025-26-s1:encapsulation",
+    "type": "prerequisite",
+    "reason": "Layers add their own headers as a message passes down the stack.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 87
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 89
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-protocol-app-protocol",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:protocol",
+    "toNodeId": "can201-2025-26-s1:app-protocol",
+    "type": "prerequisite",
+    "reason": "Application protocols use the same message formats and exchange-rule concepts introduced in Lecture 1.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 29
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 21
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-stack-app-protocol",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:stack",
+    "toNodeId": "can201-2025-26-s1:app-protocol",
+    "type": "prerequisite",
+    "reason": "Application protocols are located at the top of the Internet protocol stack.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 87
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 21
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-app-protocol-client-server",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:app-protocol",
+    "toNodeId": "can201-2025-26-s1:client-server",
+    "type": "prerequisite",
+    "reason": "Messages exchanged by client and server processes follow an application protocol.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 21
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 17
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-client-server-p2p-paradigm",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:client-server",
+    "toNodeId": "can201-2025-26-s1:p2p-paradigm",
+    "type": "related",
+    "reason": "The lecture presents client-server and peer-to-peer as different application architectures.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 17
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 19
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-process-address-sockets",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:process-address",
+    "toNodeId": "can201-2025-26-s1:sockets",
+    "type": "prerequisite",
+    "reason": "Lecture 2 introduces process addresses, while Lecture 3 shows how programs communicate through sockets.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 15
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 73
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-process-address-ports",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:process-address",
+    "toNodeId": "can201-2025-26-s1:ports",
+    "type": "prerequisite",
+    "reason": "A destination port helps identify the receiving process behind a host address.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 15
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 19
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-app-transport-needs-transport",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:app-transport-needs",
+    "toNodeId": "can201-2025-26-s1:transport",
+    "type": "prerequisite",
+    "reason": "Requirements at the application layer motivate the different transport services discussed in Lecture 4.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 23
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 3
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-client-server-http",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:client-server",
+    "toNodeId": "can201-2025-26-s1:http",
+    "type": "prerequisite",
+    "reason": "The browser and web server follow a client-server request-response exchange.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 17
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 37
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-app-protocol-http",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:app-protocol",
+    "toNodeId": "can201-2025-26-s1:http",
+    "type": "prerequisite",
+    "reason": "HTTP supplies concrete request and response rules for a web application.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 21
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 37
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-http-http-connections",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:http",
+    "toNodeId": "can201-2025-26-s1:http-connections",
+    "type": "prerequisite",
+    "reason": "Persistence describes how HTTP exchanges reuse their underlying connection.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 37
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 53
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-http-cookies",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:http",
+    "toNodeId": "can201-2025-26-s1:cookies",
+    "type": "prerequisite",
+    "reason": "The stateless request-response model motivates storing application state with cookies.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 37
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 61
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-http-web-cache",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:http",
+    "toNodeId": "can201-2025-26-s1:web-cache",
+    "type": "prerequisite",
+    "reason": "A cache can act as an HTTP server to the browser and an HTTP client to the origin.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 37
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 65
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-http-connections-http-multiplex",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:http-connections",
+    "toNodeId": "can201-2025-26-s1:http-multiplex",
+    "type": "prerequisite",
+    "reason": "Reusing connections provides context for why later HTTP versions multiplex requests differently.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 53
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 72
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-http-multiplex-tcp",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:http-multiplex",
+    "toNodeId": "can201-2025-26-s1:tcp",
+    "type": "related",
+    "reason": "HTTP/2 uses TCP and transport-level loss can stall its streams.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 72
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 30
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-http-multiplex-udp",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:http-multiplex",
+    "toNodeId": "can201-2025-26-s1:udp",
+    "type": "related",
+    "reason": "HTTP/3 uses QUIC, which is carried over UDP.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 72
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 25
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-p2p-paradigm-p2p-distribution",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:p2p-paradigm",
+    "toNodeId": "can201-2025-26-s1:p2p-distribution",
+    "type": "prerequisite",
+    "reason": "Peers sharing upload work is the basis of the distribution model.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 19
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 44
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-p2p-distribution-bittorrent",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:p2p-distribution",
+    "toNodeId": "can201-2025-26-s1:bittorrent",
+    "type": "prerequisite",
+    "reason": "BitTorrent illustrates peer-assisted distribution through chunks and swarms.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 44
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 49
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-dns-dns-resolution",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:dns",
+    "toNodeId": "can201-2025-26-s1:dns-resolution",
+    "type": "prerequisite",
+    "reason": "A resolver uses the DNS service to find an answer through the hierarchy.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 11
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 18
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-dns-hierarchy-dns-resolution",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:dns-hierarchy",
+    "toNodeId": "can201-2025-26-s1:dns-resolution",
+    "type": "prerequisite",
+    "reason": "Root, top-level domain and authoritative servers explain the referral path.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 14
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 18
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-dns-dns-records",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:dns",
+    "toNodeId": "can201-2025-26-s1:dns-records",
+    "type": "prerequisite",
+    "reason": "The answers returned by DNS are described using typed resource records.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 11
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 21
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-dns-records-dns-cache",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:dns-cache",
+    "toNodeId": "can201-2025-26-s1:dns-records",
+    "type": "related",
+    "reason": "Record lifetimes bound how long a learned answer can remain cached.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 21
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l03",
+        "pageNumber": 20
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-tcp-tcp-timeout",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:tcp",
+    "toNodeId": "can201-2025-26-s1:tcp-timeout",
+    "type": "prerequisite",
+    "reason": "Reliability over TCP needs a timeout when acknowledgements do not arrive.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 30
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 41
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-tcp-tcp-handshake",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:tcp",
+    "toNodeId": "can201-2025-26-s1:tcp-handshake",
+    "type": "prerequisite",
+    "reason": "The connection-oriented TCP service begins with connection establishment.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 30
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 60
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-tcp-sequence-tcp-handshake",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:tcp-sequence",
+    "toNodeId": "can201-2025-26-s1:tcp-handshake",
+    "type": "prerequisite",
+    "reason": "Initial sequence numbers are exchanged during connection establishment.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 34
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 60
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-delay-tcp-timeout",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:delay",
+    "toNodeId": "can201-2025-26-s1:tcp-timeout",
+    "type": "related",
+    "reason": "Round-trip timing is a practical application of delay measurement.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 71
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 41
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-queue-loss-congestion",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:queue-loss",
+    "toNodeId": "can201-2025-26-s1:congestion",
+    "type": "prerequisite",
+    "reason": "Queue growth and dropped packets are observable consequences of congestion.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 82
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 3
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-tcp-cwnd",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:tcp",
+    "toNodeId": "can201-2025-26-s1:cwnd",
+    "type": "prerequisite",
+    "reason": "The congestion window limits the amount of in-flight data in TCP.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 30
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 10
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-flow-control-cwnd",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:cwnd",
+    "toNodeId": "can201-2025-26-s1:flow-control",
+    "type": "related",
+    "reason": "Receive-window flow control and congestion-window control limit sending for different reasons.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 48
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 10
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-congestion-ecn",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:congestion",
+    "toNodeId": "can201-2025-26-s1:ecn",
+    "type": "prerequisite",
+    "reason": "ECN communicates congestion without waiting only for a packet drop.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 3
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 7
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-congestion-cwnd",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:congestion",
+    "toNodeId": "can201-2025-26-s1:cwnd",
+    "type": "prerequisite",
+    "reason": "The sender adjusts its congestion window in response to conditions along the path.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 3
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 10
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-cwnd-aimd",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:cwnd",
+    "toNodeId": "can201-2025-26-s1:aimd",
+    "type": "prerequisite",
+    "reason": "AIMD is a policy for increasing and decreasing the congestion window.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 10
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 8
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-cwnd-slow-start",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:cwnd",
+    "toNodeId": "can201-2025-26-s1:slow-start",
+    "type": "prerequisite",
+    "reason": "Slow start describes how the congestion window grows from a small starting value.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 10
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 11
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-slow-start-aimd",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:aimd",
+    "toNodeId": "can201-2025-26-s1:slow-start",
+    "type": "related",
+    "reason": "The course contrasts the growth behavior of slow start and congestion avoidance.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 11
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 8
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-queue-loss-router-queues",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:queue-loss",
+    "toNodeId": "can201-2025-26-s1:router-queues",
+    "type": "prerequisite",
+    "reason": "A router output buffer is a concrete implementation of packet queueing and possible loss.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 82
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 50
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-stack-network-functions",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:stack",
+    "toNodeId": "can201-2025-26-s1:network-functions",
+    "type": "prerequisite",
+    "reason": "The Internet stack identifies the layer where forwarding and routing take place.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 87
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 25
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-network-functions-longest-prefix",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:network-functions",
+    "toNodeId": "can201-2025-26-s1:longest-prefix",
+    "type": "prerequisite",
+    "reason": "A forwarding-table lookup is a local data-plane function.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 25
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 38
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-network-functions-router-queues",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:network-functions",
+    "toNodeId": "can201-2025-26-s1:router-queues",
+    "type": "prerequisite",
+    "reason": "Input processing, switching and output queues implement data-plane forwarding.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 25
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 50
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-encapsulation-ip-fragment",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:encapsulation",
+    "toNodeId": "can201-2025-26-s1:ip-fragment",
+    "type": "prerequisite",
+    "reason": "Knowing the packet and frame boundaries helps explain why the link MTU constrains a datagram.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 89
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 63
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-network-functions-ipv4-subnet",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:network-functions",
+    "toNodeId": "can201-2025-26-s1:ipv4-subnet",
+    "type": "prerequisite",
+    "reason": "IP forwarding works with destination addresses assigned to interfaces.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 25
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 12
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-ipv4-subnet-cidr",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:ipv4-subnet",
+    "toNodeId": "can201-2025-26-s1:cidr",
+    "type": "prerequisite",
+    "reason": "CIDR gives a precise prefix notation for a subnet or aggregated address block.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 12
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 16
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-ipv4-subnet-dhcp",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:ipv4-subnet",
+    "toNodeId": "can201-2025-26-s1:dhcp",
+    "type": "prerequisite",
+    "reason": "A host uses DHCP to obtain an address and configuration for its attached network.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 12
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 18
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-udp-dhcp",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:udp",
+    "toNodeId": "can201-2025-26-s1:dhcp",
+    "type": "prerequisite",
+    "reason": "The DHCP example in the slides shows DHCP carried in UDP.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 25
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 18
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 22
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-ipv4-subnet-nat",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:ipv4-subnet",
+    "toNodeId": "can201-2025-26-s1:nat",
+    "type": "prerequisite",
+    "reason": "Understanding private and external IPv4 addressing helps explain why NAT mappings are needed.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 12
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 29
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-ipv4-subnet-ipv6",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:ipv4-subnet",
+    "toNodeId": "can201-2025-26-s1:ipv6",
+    "type": "related",
+    "reason": "The two IP versions solve the same addressing problem with different address spaces and headers.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 12
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 35
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-encapsulation-ipv6",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:encapsulation",
+    "toNodeId": "can201-2025-26-s1:ipv6",
+    "type": "prerequisite",
+    "reason": "IPv6 transition tunneling encapsulates an IPv6 packet for transit over IPv4.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 89
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 35
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 39
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-longest-prefix-cidr",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:cidr",
+    "toNodeId": "can201-2025-26-s1:longest-prefix",
+    "type": "related",
+    "reason": "Prefix length is used both to represent CIDR blocks and to resolve overlapping forwarding matches.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 38
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 16
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-network-functions-match-action",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:network-functions",
+    "toNodeId": "can201-2025-26-s1:match-action",
+    "type": "prerequisite",
+    "reason": "Match-action rules generalize what the forwarding plane can inspect and do.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 25
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 43
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-network-functions-routing-graph",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:network-functions",
+    "toNodeId": "can201-2025-26-s1:routing-graph",
+    "type": "prerequisite",
+    "reason": "Path calculation is the control-plane problem modeled by a weighted graph.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 25
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 49
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-routing-graph-link-state",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:routing-graph",
+    "toNodeId": "can201-2025-26-s1:link-state",
+    "type": "prerequisite",
+    "reason": "The link-state algorithm finds least-cost paths on the topology graph.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 49
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 52
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-routing-graph-distance-vector",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:routing-graph",
+    "toNodeId": "can201-2025-26-s1:distance-vector",
+    "type": "prerequisite",
+    "reason": "Distance-vector routing estimates path costs using neighboring routers' advertised distances.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 49
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 56
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-link-state-distance-vector",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:distance-vector",
+    "toNodeId": "can201-2025-26-s1:link-state",
+    "type": "related",
+    "reason": "Both compute routes from link costs but use different knowledge and update methods.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 52
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 56
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-network-functions-autonomous-system",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:network-functions",
+    "toNodeId": "can201-2025-26-s1:autonomous-system",
+    "type": "prerequisite",
+    "reason": "Internet control-plane routing is organized into administrative domains.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 25
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 7
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-autonomous-system-ospf",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:autonomous-system",
+    "toNodeId": "can201-2025-26-s1:ospf",
+    "type": "prerequisite",
+    "reason": "OSPF calculates routes inside an autonomous system.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 7
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 11
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-link-state-ospf",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:link-state",
+    "toNodeId": "can201-2025-26-s1:ospf",
+    "type": "prerequisite",
+    "reason": "OSPF applies the link-state routing approach discussed in Lecture 7.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 52
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 11
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-autonomous-system-bgp",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:autonomous-system",
+    "toNodeId": "can201-2025-26-s1:bgp",
+    "type": "prerequisite",
+    "reason": "BGP deals with reachability and policy between administrative domains.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 7
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 14
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-bgp-bgp-path",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:bgp",
+    "toNodeId": "can201-2025-26-s1:bgp-path",
+    "type": "prerequisite",
+    "reason": "Path and next-hop attributes make an advertised route actionable.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 14
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 18
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-cidr-bgp-path",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:cidr",
+    "toNodeId": "can201-2025-26-s1:bgp-path",
+    "type": "prerequisite",
+    "reason": "BGP carries a destination prefix with its routing attributes.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 16
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 18
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-tcp-bgp",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:bgp",
+    "toNodeId": "can201-2025-26-s1:tcp",
+    "type": "related",
+    "reason": "The lecture describes BGP peers exchanging messages over a TCP connection.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 30
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 14
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 16
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-network-functions-sdn",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:network-functions",
+    "toNodeId": "can201-2025-26-s1:sdn",
+    "type": "prerequisite",
+    "reason": "SDN explicitly separates software control from device forwarding.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 25
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 30
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-match-action-openflow",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:match-action",
+    "toNodeId": "can201-2025-26-s1:openflow",
+    "type": "prerequisite",
+    "reason": "OpenFlow messages can install forwarding rules built on the match-action abstraction.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 43
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 41
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-sdn-openflow",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:sdn",
+    "toNodeId": "can201-2025-26-s1:openflow",
+    "type": "prerequisite",
+    "reason": "OpenFlow is one controller-to-switch protocol covered in the SDN section.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 30
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 41
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-network-functions-icmp",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:network-functions",
+    "toNodeId": "can201-2025-26-s1:icmp",
+    "type": "prerequisite",
+    "reason": "ICMP provides feedback and diagnostics about network-layer delivery.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 25
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 46
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-icmp-snmp",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:icmp",
+    "toNodeId": "can201-2025-26-s1:snmp",
+    "type": "related",
+    "reason": "Both help operate networks, with packet diagnostics and managed device variables serving different roles.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 46
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l08",
+        "pageNumber": 51
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-encapsulation-framing",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:encapsulation",
+    "toNodeId": "can201-2025-26-s1:framing",
+    "type": "prerequisite",
+    "reason": "Framing is the link-layer instance of wrapping upper-layer data with protocol fields.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 89
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 8
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-ip-fragment-framing",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:framing",
+    "toNodeId": "can201-2025-26-s1:ip-fragment",
+    "type": "related",
+    "reason": "A link-frame size limit helps determine the maximum IPv4 datagram size on a link.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l06",
+        "pageNumber": 63
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 8
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-framing-parity",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:framing",
+    "toNodeId": "can201-2025-26-s1:parity",
+    "type": "prerequisite",
+    "reason": "Extra bits can help a receiver detect corruption in link data.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 8
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 15
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-framing-crc",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:framing",
+    "toNodeId": "can201-2025-26-s1:crc",
+    "type": "prerequisite",
+    "reason": "A frame can carry a redundancy check for error detection.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 8
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 18
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-parity-crc",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:crc",
+    "toNodeId": "can201-2025-26-s1:parity",
+    "type": "related",
+    "reason": "The lecture presents parity and CRC as alternative error-detection approaches.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 15
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 18
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-checksum-crc",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:checksum",
+    "toNodeId": "can201-2025-26-s1:crc",
+    "type": "related",
+    "reason": "The transport checksum and link-layer CRC both detect accidental corruption using different constructions.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l04",
+        "pageNumber": 32
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 18
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-framing-mac-access",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:framing",
+    "toNodeId": "can201-2025-26-s1:mac-access",
+    "type": "prerequisite",
+    "reason": "A node sharing a link needs rules for when it may transmit a frame.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 8
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 25
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-mac-access-csma",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:mac-access",
+    "toNodeId": "can201-2025-26-s1:csma",
+    "type": "prerequisite",
+    "reason": "Carrier sensing is one random-access approach to transmitting over a shared link.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 25
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 29
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-framing-mac-address",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:framing",
+    "toNodeId": "can201-2025-26-s1:mac-address",
+    "type": "prerequisite",
+    "reason": "The frame uses link-local identifiers to name its source and destination.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 8
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 37
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-mac-address-arp",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:mac-address",
+    "toNodeId": "can201-2025-26-s1:arp",
+    "type": "prerequisite",
+    "reason": "ARP resolves a next hop to the MAC address needed in a local frame.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 37
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 39
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-ipv4-subnet-arp",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:ipv4-subnet",
+    "toNodeId": "can201-2025-26-s1:arp",
+    "type": "prerequisite",
+    "reason": "The host resolves a next hop on its own link, rather than the MAC address of an arbitrary remote host.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 12
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 39
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-mac-address-ethernet",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:mac-address",
+    "toNodeId": "can201-2025-26-s1:ethernet",
+    "type": "prerequisite",
+    "reason": "Ethernet frames carry sender and destination MAC addresses.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 37
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 47
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-crc-ethernet",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:crc",
+    "toNodeId": "can201-2025-26-s1:ethernet",
+    "type": "prerequisite",
+    "reason": "Ethernet uses a frame check to detect corrupted frames.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 18
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 47
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-ethernet-ethernet-switch",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:ethernet",
+    "toNodeId": "can201-2025-26-s1:ethernet-switch",
+    "type": "prerequisite",
+    "reason": "An Ethernet switch forwards frames according to their link-layer fields.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l09",
+        "pageNumber": 47
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 5
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-ethernet-switch-self-learning",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:ethernet-switch",
+    "toNodeId": "can201-2025-26-s1:self-learning",
+    "type": "prerequisite",
+    "reason": "Observing incoming frame sources populates the switch forwarding table.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 5
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 9
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-ethernet-switch-vlan",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:ethernet-switch",
+    "toNodeId": "can201-2025-26-s1:vlan",
+    "type": "prerequisite",
+    "reason": "A switch implements distinct logical broadcast domains with port grouping.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 5
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 18
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-ethernet-switch-datacenter",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:ethernet-switch",
+    "toNodeId": "can201-2025-26-s1:datacenter",
+    "type": "prerequisite",
+    "reason": "Switched interconnections join hosts and racks in the data-center examples.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 5
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 24
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-throughput-datacenter",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:datacenter",
+    "toNodeId": "can201-2025-26-s1:throughput",
+    "type": "related",
+    "reason": "Parallel paths support more aggregate traffic between racks.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 83
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 24
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-security-goals-symmetric-crypto",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:security-goals",
+    "toNodeId": "can201-2025-26-s1:symmetric-crypto",
+    "type": "prerequisite",
+    "reason": "Shared-key encryption is one tool for achieving confidentiality.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 27
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 34
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-security-goals-public-key",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:security-goals",
+    "toNodeId": "can201-2025-26-s1:public-key",
+    "type": "prerequisite",
+    "reason": "Public-key primitives help achieve confidentiality and authentication goals.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 27
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 40
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-public-key-hybrid-crypto",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:public-key",
+    "toNodeId": "can201-2025-26-s1:hybrid-crypto",
+    "type": "prerequisite",
+    "reason": "Public-key operations help establish a session key.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 40
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 51
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-symmetric-crypto-hybrid-crypto",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:symmetric-crypto",
+    "toNodeId": "can201-2025-26-s1:hybrid-crypto",
+    "type": "prerequisite",
+    "reason": "A symmetric session key protects the bulk traffic efficiently.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 34
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 51
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-security-goals-authentication",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:security-goals",
+    "toNodeId": "can201-2025-26-s1:authentication",
+    "type": "prerequisite",
+    "reason": "Authentication establishes who is participating in a communication.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 27
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 5
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-authentication-nonce",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:authentication",
+    "toNodeId": "can201-2025-26-s1:nonce",
+    "type": "prerequisite",
+    "reason": "A fresh challenge helps distinguish a response for this exchange from old evidence.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 5
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 13
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-public-key-signature",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:public-key",
+    "toNodeId": "can201-2025-26-s1:signature",
+    "type": "prerequisite",
+    "reason": "A private signing key and public verification key provide different signature roles.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 40
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 18
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-digest-signature",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:digest",
+    "toNodeId": "can201-2025-26-s1:signature",
+    "type": "prerequisite",
+    "reason": "Signing a digest is the compact message-signing construction discussed in the lecture.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 21
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 18
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-signature-certificate",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:signature",
+    "toNodeId": "can201-2025-26-s1:certificate",
+    "type": "prerequisite",
+    "reason": "A certificate uses a trusted issuer's signature to bind an identity and a public key.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 18
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 27
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-signature-secure-email",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:signature",
+    "toNodeId": "can201-2025-26-s1:secure-email",
+    "type": "prerequisite",
+    "reason": "A signature authenticates the origin of a secure message and helps protect its integrity.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 18
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 33
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-hybrid-crypto-secure-email",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:hybrid-crypto",
+    "toNodeId": "can201-2025-26-s1:secure-email",
+    "type": "prerequisite",
+    "reason": "A session key can efficiently protect the message body while public-key techniques protect that key.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 51
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 33
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-tcp-tls",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:tcp",
+    "toNodeId": "can201-2025-26-s1:tls",
+    "type": "prerequisite",
+    "reason": "The course shows SSL and TLS channel protection above TCP.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 30
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 36
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-http-tls",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:http",
+    "toNodeId": "can201-2025-26-s1:tls",
+    "type": "related",
+    "reason": "HTTPS combines web requests and responses with a protected channel.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l02",
+        "pageNumber": 37
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 36
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 35
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-tls-tls-handshake",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:tls",
+    "toNodeId": "can201-2025-26-s1:tls-handshake",
+    "type": "prerequisite",
+    "reason": "The secure channel needs initial authentication and key establishment before protected data.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 36
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 46
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-certificate-tls-handshake",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:certificate",
+    "toNodeId": "can201-2025-26-s1:tls-handshake",
+    "type": "prerequisite",
+    "reason": "Certificates supply evidence of a peer's identity in the handshake.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 27
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 46
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-nonce-tls-handshake",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:nonce",
+    "toNodeId": "can201-2025-26-s1:tls-handshake",
+    "type": "prerequisite",
+    "reason": "Fresh handshake values help tie the negotiated channel to this connection.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 13
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 46
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-tls-ipsec",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:ipsec",
+    "toNodeId": "can201-2025-26-s1:tls",
+    "type": "related",
+    "reason": "The slides contrast protection of an individual connection with protection at the IP layer.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 36
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 7
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 4
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-security-goals-ipsec",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:security-goals",
+    "toNodeId": "can201-2025-26-s1:ipsec",
+    "type": "prerequisite",
+    "reason": "IPsec applies confidentiality, authentication and integrity goals to packets.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 27
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 7
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-encapsulation-vpn-tunnel",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:encapsulation",
+    "toNodeId": "can201-2025-26-s1:vpn-tunnel",
+    "type": "prerequisite",
+    "reason": "The original packet becomes payload in a tunnel-mode packet.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l01",
+        "pageNumber": 89
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 8
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-ipsec-vpn-tunnel",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:ipsec",
+    "toNodeId": "can201-2025-26-s1:vpn-tunnel",
+    "type": "prerequisite",
+    "reason": "Tunnel mode uses IPsec to protect traffic carried between tunnel endpoints.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 7
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 8
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-ipsec-security-association",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:ipsec",
+    "toNodeId": "can201-2025-26-s1:security-association",
+    "type": "prerequisite",
+    "reason": "The endpoints need matching security parameters to process a protected packet.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 7
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 9
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-ipsec-ipsec-policy",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:ipsec",
+    "toNodeId": "can201-2025-26-s1:ipsec-policy",
+    "type": "prerequisite",
+    "reason": "The policy determines whether outbound traffic is subject to IPsec protection.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 7
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 16
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-security-association-ike",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:security-association",
+    "toNodeId": "can201-2025-26-s1:ike",
+    "type": "prerequisite",
+    "reason": "IKE negotiates the security associations and keys peers will use.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 9
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 18
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-authentication-ike",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:authentication",
+    "toNodeId": "can201-2025-26-s1:ike",
+    "type": "prerequisite",
+    "reason": "IPsec endpoints authenticate when they negotiate keys and security associations.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l11",
+        "pageNumber": 5
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 18
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-security-goals-firewall",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:security-goals",
+    "toNodeId": "can201-2025-26-s1:firewall",
+    "type": "prerequisite",
+    "reason": "Traffic policy helps limit exposure and protect service availability.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l10",
+        "pageNumber": 27
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 20
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-firewall-firewall-filters",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:firewall",
+    "toNodeId": "can201-2025-26-s1:firewall-filters",
+    "type": "prerequisite",
+    "reason": "Stateful and stateless filters are two ways to enforce a firewall policy.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 20
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 24
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-tcp-handshake-firewall-filters",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:tcp-handshake",
+    "toNodeId": "can201-2025-26-s1:firewall-filters",
+    "type": "prerequisite",
+    "reason": "Stateful rules can use TCP connection establishment as context.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l05",
+        "pageNumber": 60
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 24
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-firewall-ids",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:firewall",
+    "toNodeId": "can201-2025-26-s1:ids",
+    "type": "related",
+    "reason": "Firewalls enforce traffic policy while IDS sensors report suspicious activity.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 20
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 26
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "can201-2025-26-s1:edge-match-action-firewall-filters",
+    "courseVersionId": "can201-2025-26-s1",
+    "fromNodeId": "can201-2025-26-s1:firewall-filters",
+    "toNodeId": "can201-2025-26-s1:match-action",
+    "type": "related",
+    "reason": "The lecture compares header matching and actions across routers, switches and firewalls.",
+    "sources": [
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 43
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l12",
+        "pageNumber": 24
+      },
+      {
+        "materialId": "can201-2025-26-s1:slides-l07",
+        "pageNumber": 46
+      }
+    ],
+    "verificationStatus": "reviewed"
   }
 ]

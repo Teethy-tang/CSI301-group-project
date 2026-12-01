@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "datasetVersion": 2,
+  "datasetVersion": 3,
   "courseId": "aip304",
   "courseVersionId": "aip304-2026-materials",
   "datasetKind": "reference",
   "academicYear": null,
   "semester": "SEM1",
-  "updatedAt": "2026-11-27T12:00:00+08:00",
+  "updatedAt": "2026-12-01T18:14:39+08:00",
   "files": [
     "course.json",
     "lectures.json",
