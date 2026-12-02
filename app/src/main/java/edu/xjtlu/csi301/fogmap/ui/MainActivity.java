@@ -4,6 +4,10 @@ import android.animation.ValueAnimator;
 import android.os.Bundle;
 import android.content.Intent;
 import android.view.View;
+import android.view.Menu;
+import android.view.MenuItem;
+import androidx.fragment.app.Fragment;
+import java.util.List;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.*;
@@ -14,12 +18,16 @@ import edu.xjtlu.csi301.fogmap.databinding.ActivityMainBinding;
 
 public final class MainActivity extends AppCompatActivity {
     private NavController nav;
-    private int campusBackdropImage;
+    private ActivityMainBinding binding;
+    private static final int PAGE_ACTIONS = 1;
+    public record ToolbarAction(int id, CharSequence title, int icon, boolean visible, Runnable onClick) {}
     @Override public void onCreate(Bundle saved){
         super.onCreate(saved);
         WindowCompat.setDecorFitsSystemWindows(getWindow(),false);
-        ActivityMainBinding b=ActivityMainBinding.inflate(getLayoutInflater());setContentView(b.getRoot());
-        WindowCompat.getInsetsController(getWindow(),b.root).setAppearanceLightNavigationBars(true);
+        ActivityMainBinding b=ActivityMainBinding.inflate(getLayoutInflater());binding=b;setContentView(b.getRoot());
+        var systemBars = WindowCompat.getInsetsController(getWindow(), b.root);
+        systemBars.setAppearanceLightStatusBars(true);
+        systemBars.setAppearanceLightNavigationBars(true);
         ViewCompat.setOnApplyWindowInsetsListener(b.root,(view,insets)->{
             Insets bars=insets.getInsets(WindowInsetsCompat.Type.systemBars()|WindowInsetsCompat.Type.displayCutout());
             Insets ime=insets.getInsets(WindowInsetsCompat.Type.ime());
@@ -36,38 +44,64 @@ public final class MainActivity extends AppCompatActivity {
         });
         b.toolbar.setNavigationOnClickListener(v->getOnBackPressedDispatcher().onBackPressed());
         b.bottomNav.setOnItemSelectedListener(item->{
-            if(nav.getCurrentDestination()!=null&&nav.getCurrentDestination().getId()==item.getItemId())return true;
+            if (atRoot(item.getItemId())) return true;
             navigate(item.getItemId(),null);return false;
         });
+        b.bottomNav.setOnItemReselectedListener(item -> {
+            if (!atRoot(item.getItemId())) navigate(item.getItemId(), null);
+        });
         nav.addOnDestinationChangedListener((controller,destination,args)->{
-            boolean home=destination.getId()==R.id.courses;
+            boolean home=isRoot(destination.getId(), args);
             boolean fullscreenGraph = destination.getId() == R.id.fullscreen_graph_page;
-            applyCampusBackdrop(b, destination.getId());
+            b.toolbar.getMenu().removeGroup(PAGE_ACTIONS);
+            b.toolbar.getMenu().findItem(R.id.account_avatar).setVisible(home);
             b.toolbar.setTitle(destination.getLabel());
             if(home)b.toolbar.setNavigationIcon((android.graphics.drawable.Drawable)null);else b.toolbar.setNavigationIcon(R.drawable.ic_back);
             b.toolbar.setNavigationContentDescription(home ? 0 : R.string.back);
             b.bottomNav.setVisibility(destination.getId()==R.id.reader||fullscreenGraph?View.GONE:View.VISIBLE);
-            int selected=destination.getId();if(selected==R.id.study||selected==R.id.reader||selected==R.id.review)selected=R.id.courses;
+            int selected=destination.getId();if(selected==R.id.study||selected==R.id.reader)selected=R.id.courses;else if(selected==R.id.review)selected=R.id.personal;
             if(b.bottomNav.getMenu().findItem(selected)!=null)b.bottomNav.getMenu().findItem(selected).setChecked(true);
         });
         var app=(edu.xjtlu.csi301.fogmap.FogMapApp)getApplication();app.courses().state().observe(this,s->{if(!s.loading())app.alarms().reconcile();});app.session().state().observe(this,t->{app.alarms().reconcile();refreshProfileAvatar();});
         if(saved==null)openReminder(getIntent());
     }
-    private void applyCampusBackdrop(ActivityMainBinding binding, int destination) {
-        if (destination == R.id.courses) {
-            binding.campusBackground.setVisibility(View.GONE);
-            return;
-        }
+    private boolean atRoot(int id) {
+        NavBackStackEntry entry = nav.getCurrentBackStackEntry();
+        return entry != null && entry.getDestination().getId() == id && isRoot(id, entry.getArguments());
+    }
 
-        boolean graph = destination == R.id.fullscreen_graph_page;
-        int image = graph ? R.drawable.xjtlu_central_building : R.drawable.xjtlu_campus_panorama;
-        if (image != campusBackdropImage) {
-            binding.campusBackground.setImageResource(image);
-            campusBackdropImage = image;
+    private boolean isRoot(int id, Bundle args) {
+        if (id == R.id.courses) return true;
+        if (id != R.id.personal && id != R.id.community && id != R.id.schedule) return false;
+        return args == null || !(args.containsKey("courseId") || args.containsKey("eventId")
+                || args.containsKey("documentId") || args.containsKey("postId") || args.getBoolean("mine"));
+    }
+
+    public void setPageToolbar(Fragment owner, CharSequence title, List<ToolbarAction> actions) {
+        if (!ownsToolbar(owner)) return;
+        if (title != null) binding.toolbar.setTitle(title);
+        Menu menu = binding.toolbar.getMenu();
+        menu.removeGroup(PAGE_ACTIONS);
+        for (ToolbarAction action : actions) {
+            MenuItem item = menu.add(PAGE_ACTIONS, action.id(), Menu.NONE, action.title());
+            if (action.icon() != 0) item.setIcon(action.icon());
+            item.setShowAsAction(action.visible() ? MenuItem.SHOW_AS_ACTION_IF_ROOM : MenuItem.SHOW_AS_ACTION_NEVER);
+            item.setOnMenuItemClickListener(clicked -> { action.onClick().run(); return true; });
         }
-        float opacity = graph || destination == R.id.reader || destination == R.id.schedule ? 0.10f : 0.16f;
-        binding.campusBackground.setAlpha(opacity);
-        binding.campusBackground.setVisibility(View.VISIBLE);
+    }
+
+    public boolean updatePageAction(Fragment owner, int id, CharSequence title, CharSequence description) {
+        if (!ownsToolbar(owner)) return false;
+        MenuItem item = binding.toolbar.getMenu().findItem(id);
+        if (item == null) return false;
+        item.setTitle(title);
+        item.setContentDescription(description);
+        return true;
+    }
+
+    private boolean ownsToolbar(Fragment owner) {
+        NavHostFragment host = (NavHostFragment)getSupportFragmentManager().findFragmentById(R.id.nav_host);
+        return host.getChildFragmentManager().getPrimaryNavigationFragment() == owner;
     }
 
     public void showProfileAvatar(String avatar){

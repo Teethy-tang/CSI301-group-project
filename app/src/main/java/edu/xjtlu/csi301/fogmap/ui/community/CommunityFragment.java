@@ -1,6 +1,10 @@
 package edu.xjtlu.csi301.fogmap.ui.community;
 
 import android.os.*;
+import android.view.View;
+import androidx.annotation.NonNull;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+import edu.xjtlu.csi301.fogmap.ui.MainActivity;
 import android.widget.*;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.firestore.*;
@@ -15,27 +19,154 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 public final class CommunityFragment extends AuthenticatedFragment {
+    private SwipeRefreshLayout pull;
+    private LinearLayout posts;
+    private View failure;
+    private boolean listing;
     private CourseData data;private DocumentSnapshot cursor;private String category;private final Handler handler=new Handler(Looper.getMainLooper());private boolean sending,loading;private int listGeneration;private android.view.View more;
-    private final Runnable clearSession=()->{sending=false;loading=false;cursor=null;listGeneration++;handler.removeCallbacksAndMessages(null);};
+    private final Runnable clearSession=()->{
+        sending=false;loading=false;cursor=null;listGeneration++;more=null;failure=null;listing=false;
+        if(pull!=null){pull.setRefreshing(false);pull.setEnabled(false);}
+        updateToolbar();
+        handler.removeCallbacksAndMessages(null);
+    };
+    public CommunityFragment() { super(R.layout.fragment_community); }
+
+    @Override public void onViewCreated(@NonNull View view, Bundle saved) {
+        pull = (SwipeRefreshLayout)view;
+        pull.setEnabled(false);
+        pull.setColorSchemeResources(R.color.fogmap_primary);
+        pull.setOnRefreshListener(this::refreshPosts);
+        super.onViewCreated(view, saved);
+    }
+
+    @Override public void onResume() { super.onResume(); updateToolbar(); }
+
+    private void updateToolbar() {
+        if (!isResumed()) return;
+        var actions = listing ? List.of(new MainActivity.ToolbarAction(R.string.refresh,
+                getString(R.string.refresh), R.drawable.ic_learning_refresh, true, this::refreshPosts))
+                : List.<MainActivity.ToolbarAction>of();
+        ((MainActivity)requireActivity()).setPageToolbar(this, null, actions);
+    }
+
     @Override public void onCreate(Bundle state){super.onCreate(state);app().session().onCleanup(clearSession);}
     @Override public void onDestroy(){app().session().removeCleanup(clearSession);super.onDestroy();}
     private static final String[] CATEGORIES={"path","explanation","pitfall","resource"};
     @Override protected void renderAccount(){
+        listing = false;
+        pull.setEnabled(false);
+        updateToolbar();
         data=app().courses().get(arg("courseId"));boolean mine=getArguments()!=null&&getArguments().getBoolean("mine");
         if(data==null&&!mine){featureHeader(getString(R.string.community),R.string.style_community_intro,true);section(R.string.choose_course);courseChoices(R.id.community);return;}
         if(arg("postId")!=null){app().community().get(token,arg("postId"),p->{if(alive()){clear();if(p==null)label(R.string.missing_content);else detail(p);}},this::showError);return;}
         if(arg("documentId")!=null){choosePublication();return;}
-        featureHeader(data==null?getString(R.string.my_posts):data.course.code+" · "+getString(R.string.community),R.string.style_community_intro,true);if(arg("nodeId")!=null&&data.node(arg("nodeId"))!=null)text(data.node(arg("nodeId")).title,16);
-        Spinner filter=new Spinner(requireContext());filter.setAdapter(new ArrayAdapter<>(requireContext(),android.R.layout.simple_spinner_dropdown_item,new String[]{getString(R.string.all_categories),getString(R.string.category_path),getString(R.string.category_explanation),getString(R.string.category_pitfall),getString(R.string.category_resource)}));filter.setSelection(category==null?0:Arrays.asList(CATEGORIES).indexOf(category)+1);content.addView(filter);filter.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){public void onNothingSelected(android.widget.AdapterView<?> p){}public void onItemSelected(android.widget.AdapterView<?> p,android.view.View v,int pos,long id){String next=pos==0?null:CATEGORIES[pos-1];if(!Objects.equals(category,next)){category=next;cursor=null;loading=false;listGeneration++;clear();renderAccount();}}});
-        button(R.string.refresh,()->{clear();cursor=null;loading=false;listGeneration++;renderAccount();});load(mine);
+        listing = true;
+        pull.setEnabled(true);
+        updateToolbar();
+        featureHeader(data == null ? getString(R.string.my_posts) : data.course.code + " · " + getString(R.string.community),
+                0, true);
+        if (arg("nodeId") != null && data.node(arg("nodeId")) != null) text(data.node(arg("nodeId")).title, 16);
+        Spinner filter = new Spinner(requireContext());
+        filter.setMinimumHeight(dp(48));
+        filter.setContentDescription(getString(R.string.all_categories));
+        filter.setAdapter(new ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_dropdown_item,
+                new String[]{getString(R.string.all_categories), getString(R.string.category_path),
+                        getString(R.string.category_explanation), getString(R.string.category_pitfall), getString(R.string.category_resource)}));
+        filter.setSelection(category == null ? 0 : Arrays.asList(CATEGORIES).indexOf(category) + 1);
+        content.addView(filter);
+        posts = new LinearLayout(requireContext());
+        posts.setOrientation(LinearLayout.VERTICAL);
+        content.addView(posts);
+        filter.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
+            public void onNothingSelected(android.widget.AdapterView<?> parent) {}
+            public void onItemSelected(android.widget.AdapterView<?> parent, View view, int position, long id) {
+                String next = position == 0 ? null : CATEGORIES[position - 1];
+                if (!Objects.equals(category, next)) {
+                    category = next;
+                    resetPosts();
+                }
+            }
+        });
+        resetPosts();
         pendingRequests();
+    }
+
+    private boolean mine() { return getArguments() != null && getArguments().getBoolean("mine"); }
+
+    private void refreshPosts() {
+        if (!listing || !alive()) {
+            if (pull != null) pull.setRefreshing(false);
+            return;
+        }
+        if (loading && cursor == null) return;
+        resetPosts();
+    }
+
+    private void resetPosts() {
+        cursor = null;
+        loading = false;
+        listGeneration++;
+        more = failure = null;
+        posts.removeAllViews();
+        pull.setRefreshing(true);
+        load();
     }
     @Override protected void bindAuthor(Row row,TextView target){if(row.authorUid()==null)return;showAuthor(target,row.authorUid(),row.metadata());}
     private void showAuthor(TextView target,String uid,String fallback){
         target.setVisibility(android.view.View.VISIBLE);target.setText(fallback);target.setTag(uid);var request=token;
         edu.xjtlu.csi301.fogmap.data.remote.PublicProfiles.load(app().community(),app().session(),request,uid,value->{if(alive()&&uid.equals(target.getTag())&&value!=null)target.setText(edu.xjtlu.csi301.fogmap.logic.ProfileRules.symbol(value.avatar())+"  "+value.name());},e->{});
     }
-    private void load(boolean mine){if(loading)return;loading=true;int generation=listGeneration;if(more!=null)more.setEnabled(false);app().community().list(token,data==null?null:data.course.courseVersionId,arg("nodeId"),category,mine,cursor,page->{if(!alive()||generation!=listGeneration)return;loading=false;if(more!=null){content.removeView(more);more=null;}boolean first=cursor==null;cursor=page.cursor();if(first&&page.posts().isEmpty())label(R.string.empty_community);rows(page.posts().stream().map(p->new Row(p.title,getString(R.string.post_metadata,"",p.revision,p.publicationStatus+" / "+p.moderationStatus),p.authorDisplayName,()->{Bundle b=scope(p.courseId,null,null);b.putString("postId",p.id);go(R.id.community,b);},p.authorUid)).collect(Collectors.toList()));if(page.skipped()>0)label(R.string.invalid_post);if(page.hasMore())more=button(R.string.load_more,()->load(mine));},e->{if(generation==listGeneration){loading=false;if(more!=null)more.setEnabled(true);showError(e);}});}
+    private void load() {
+        if (loading) return;
+        loading = true;
+        int generation = listGeneration;
+        boolean first = cursor == null;
+        if (more != null) more.setEnabled(false);
+        if (failure != null) { posts.removeView(failure); failure = null; }
+        app().community().list(token, data == null ? null : data.course.courseVersionId, arg("nodeId"),
+                category, mine(), cursor, result -> {
+            if (!alive() || generation != listGeneration) return;
+            loading = false;
+            pull.setRefreshing(false);
+            if (more != null) { posts.removeView(more); more = null; }
+            cursor = result.cursor();
+            LinearLayout previous = content;
+            content = posts;
+            try {
+                if (first && result.posts().isEmpty()) label(R.string.empty_community);
+                else rows(result.posts().stream().map(post -> new Row(post.title,
+                        getString(R.string.post_metadata, "", post.revision, post.publicationStatus + " / " + post.moderationStatus),
+                        post.authorDisplayName, () -> {
+                            Bundle args = scope(post.courseId, null, null);
+                            args.putString("postId", post.id);
+                            go(R.id.community, args);
+                        }, post.authorUid)).collect(Collectors.toList()));
+                if (result.skipped() > 0) label(R.string.invalid_post);
+                if (result.hasMore()) more = button(R.string.load_more, this::load);
+            } finally { content = previous; }
+        }, error -> {
+            if (!alive() || generation != listGeneration) return;
+            loading = false;
+            pull.setRefreshing(false);
+            if (more != null) { posts.removeView(more); more = null; }
+            LinearLayout previous = content;
+            content = posts;
+            try {
+                card(() -> {
+                    if (error instanceof FirebaseFirestoreException service
+                            && service.getCode() == FirebaseFirestoreException.Code.PERMISSION_DENIED) label(R.string.permission_denied);
+                    else if (!app().community().online()) label(R.string.offline);
+                    else label(R.string.community_list_unavailable);
+                    button(R.string.retry, () -> {
+                        if (cursor == null) refreshPosts();
+                        else load();
+                    });
+                });
+                failure = posts.getChildAt(posts.getChildCount() - 1);
+            } finally { content = previous; }
+        });
+    }
     private void detail(Publication.Post p){heading(p.title);showAuthor(caption(p.authorDisplayName),p.authorUid,p.authorDisplayName);caption(getString(R.string.post_metadata,"",p.revision,p.courseVersionId));if(!p.payload.overallExplanation.isBlank())card(()->{section(R.string.overall);text(p.payload.overallExplanation,16);});
         if(!p.payload.nodes.isEmpty()){GraphView graph=new GraphView(requireContext());graph.setGraph(p.payload.nodes.stream().map(n->new GraphView.Item(n.id,n.title,n.position.x,n.position.y)).collect(Collectors.toList()),p.payload.edges.stream().map(e->new GraphRules.Link(e.fromNodeId,e.toNodeId,e.type)).collect(Collectors.toList()),true);content.addView(graph,new LinearLayout.LayoutParams(-1,dp(270)));graph.post(graph::focus);button(R.string.fit_full_map,graph::focus);}
         rows(p.payload.nodes.stream().map(n->new Row(n.title,n.explanation+"\n"+String.join("\n",n.examples),()->new MaterialAlertDialogBuilder(requireContext()).setTitle(n.title).setMessage(n.explanation+"\n"+String.join("\n",n.links)).setPositiveButton(R.string.close,null).show())).collect(Collectors.toList()));
@@ -68,5 +199,5 @@ public final class CommunityFragment extends AuthenticatedFragment {
     private void recheck(Publication.Request r){app().community().get(token,r.postId,post->{if(!alive())return;if(post!=null&&post.revision==r.expectedRevision+1){Publication.Post expected=Publication.GSON.fromJson(r.snapshot,Publication.Post.class);if(Publication.sameAuthorSnapshot(post,expected)){sending=false;r.status="confirmed";saveRequest(r);label(R.string.publication_confirmed);return;}}persistAndSend(r);},this::showError);}
     private void pendingRequests(){app().local().run(token,db->db.dao().records("publication"),records->{if(!alive())return;for(LocalRecord record:records){Publication.Request r=Publication.GSON.fromJson(record.payload,Publication.Request.class);if(!"confirmed".equals(r.status))button(getString(R.string.publication_pending)+"\n"+r.postId,()->recheck(r));}},this::showError);}
     private void showError(Throwable e){if(!alive())return;if(e instanceof FirebaseFirestoreException f&&f.getCode()==FirebaseFirestoreException.Code.PERMISSION_DENIED)label(R.string.permission_denied);else if(e instanceof FirebaseFirestoreException f&&f.getCode()==FirebaseFirestoreException.Code.ABORTED)label(R.string.revision_conflict);else if(!app().community().online())label(R.string.offline);else error(e);}
-    @Override public void onDestroyView(){handler.removeCallbacksAndMessages(null);loading=false;cursor=null;more=null;listGeneration++;super.onDestroyView();}
+    @Override public void onDestroyView(){handler.removeCallbacksAndMessages(null);loading=false;cursor=null;more=null;failure=null;listing=false;posts=null;pull=null;listGeneration++;super.onDestroyView();}
 }

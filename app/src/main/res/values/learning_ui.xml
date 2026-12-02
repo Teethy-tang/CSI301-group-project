@@ -1,0 +1,36 @@
+<resources>
+    <color name="fogmap_secondary_action">#ECF1FA</color>
+    <color name="fogmap_reader_background">#ECE9E2</color>
+    <string name="materials_and_version">Materials &amp; version</string>
+    <string name="review_short">Review</string>
+    <string name="continue_course">Continue · %1$s</string>
+    <string name="slides_short">Slides</string>
+    <string name="graph_legend">Map legend</string>
+    <string name="search_scope_lecture">This lecture</string>
+    <string name="search_scope_course">Entire course</string>
+    <string name="search_scope_choose">Search in</string>
+    <string name="learning_status_short">Learning status</string>
+    <string name="learning_status_named">Status · %1$s</string>
+    <string name="notes_for_concept">Notes for this concept</string>
+    <string name="posts_for_concept">Related community posts</string>
+    <string name="bookmark_review_saved">Bookmarked in Review</string>
+    <string name="review_later_saved">Added to Review</string>
+    <string name="map_actions">Map options</string>
+    <string name="relation_actions">Connection options</string>
+    <string name="concept_notes_short">Notes</string>
+    <string name="concept_graph_heading">Concept map</string>
+    <string name="reader_page_indicator">%1$d / %2$d</string>
+    <string name="reader_current_page_action">Go to page · %1$d of %2$d</string>
+    <string name="reader_loading_page">Loading page %1$d</string>
+    <string name="reader_load_failed">Could not open this PDF.</string>
+    <string name="reader_sheet_title">Knowledge points · page %1$d</string>
+    <plurals name="reader_page_concepts">
+        <item quantity="one">%d linked concept</item>
+        <item quantity="other">%d linked concepts</item>
+    </plurals>
+    <string name="community_list_unavailable">Could not load community posts.</string>
+    <item name="study_bookmark" type="id" />
+    <string name="lecture_picker_label">%1$s. Switch lecture</string>
+    <string name="switch_lecture_in_map">Switch lecture in map</string>
+    <string name="connection_details">Connection details</string>
+</resources>

@@ -20,9 +20,10 @@ public abstract class ScreenFragment extends Fragment {
     protected FragmentScreenBinding binding;
     protected LinearLayout content;
     private FogMapApp application;
-    public ScreenFragment(){super(R.layout.fragment_screen);}
+    public ScreenFragment(){this(R.layout.fragment_screen);}
+    protected ScreenFragment(@LayoutRes int layout) { super(layout); }
     @Override public void onAttach(@NonNull android.content.Context context){super.onAttach(context);application=(FogMapApp)context.getApplicationContext();}
-    @Override public void onViewCreated(@NonNull View view,Bundle state){binding=FragmentScreenBinding.bind(view);content=binding.content;}
+    @Override public void onViewCreated(@NonNull View view,Bundle state){binding=FragmentScreenBinding.bind(view.findViewById(R.id.scroll));content=binding.content;}
     protected FogMapApp app(){return application;}
     protected String arg(String key){return getArguments()==null?null:getArguments().getString(key);}
     protected void clear(){content.removeAllViews();}
@@ -60,11 +61,13 @@ public abstract class ScreenFragment extends Fragment {
         if(description==R.string.style_concept_intro)return R.drawable.ic_duo_brain;
         return R.drawable.ic_duo_book_open;
     }
-    protected void featureHeader(CharSequence title,int description,boolean peach){
+    protected com.google.android.material.card.MaterialCardView featureHeader(CharSequence title,int description,boolean peach){
         LinearLayout parent=content;
         card(()->{CharSequence display=title;if(title.toString().equals(getString(R.string.personal)))display=getString(R.string.layout_personal_title);else if(title.toString().equals(getString(R.string.community)))display=getString(R.string.layout_community_title);else if(title.toString().equals(getString(R.string.schedule)))display=getString(R.string.layout_schedule_title);TextView name=heading(display);titleIcon(name,featureIcon(description));name.setTextSize(23);name.setPadding(0,dp(2),0,dp(description==0?2:8));
             if(description!=0){TextView subtitle=text(getString(description),14);subtitle.setPadding(0,0,0,dp(2));}});
-        ((com.google.android.material.card.MaterialCardView)parent.getChildAt(parent.getChildCount()-1)).setCardBackgroundColor(requireContext().getColor(peach?R.color.discovery_peach:R.color.discovery_blue));
+        var header = (com.google.android.material.card.MaterialCardView)parent.getChildAt(parent.getChildCount()-1);
+        header.setCardBackgroundColor(requireContext().getColor(peach ? R.color.discovery_peach : R.color.discovery_blue));
+        return header;
     }
     protected boolean warmCourseAccent(edu.xjtlu.csi301.fogmap.data.model.CourseData course) {
         var state = app().courses().state().getValue();
@@ -79,11 +82,109 @@ public abstract class ScreenFragment extends Fragment {
         }
     }
     protected void field(int name,CharSequence value){caption(getString(name));text(value,15);}
-    protected void disclosure(int title,Runnable render){LinearLayout parent=content;LinearLayout body=new LinearLayout(requireContext());body.setOrientation(LinearLayout.VERTICAL);MaterialButton toggle=button(getString(title)+"  +",()->{});toggle.setOnClickListener(v->{boolean expand=body.getVisibility()!=View.VISIBLE;body.setVisibility(expand?View.VISIBLE:View.GONE);toggle.setText(getString(title)+(expand?"  −":"  +"));});parent.addView(body);content=body;try{render.run();}finally{content=parent;}body.setVisibility(View.GONE);}
+    protected void disclosure(int title, Runnable render) {
+        LinearLayout parent = content;
+        LinearLayout body = new LinearLayout(requireContext());
+        body.setOrientation(LinearLayout.VERTICAL);
+        MaterialButton toggle = disclosureHeader(getString(title));
+        toggle.setOnClickListener(view -> {
+            boolean open = body.getVisibility() != View.VISIBLE;
+            body.setVisibility(open ? View.VISIBLE : View.GONE);
+            setExpanded(toggle, open);
+        });
+        parent.addView(body);
+        content = body;
+        try { render.run(); } finally { content = parent; }
+        body.setVisibility(View.GONE);
+    }
 
-    protected MaterialButton button(int res,Runnable action){MaterialButton b=button(getString(res),action);if(res==R.string.save||res==R.string.publish||res==R.string.enter_learning||res==R.string.new_document||res==R.string.sign_in||res==R.string.new_event){b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(requireContext().getColor(R.color.fogmap_primary)));b.setTextColor(0xffffffff);}return b;}
-    protected MaterialButton button(CharSequence title,Runnable action){MaterialButton b=new MaterialButton(requireContext(),null,com.google.android.material.R.attr.materialButtonOutlinedStyle);b.setText(title);b.setMinHeight(dp(48));b.setMaxLines(5);b.setAllCaps(false);b.setStrokeColor(android.content.res.ColorStateList.valueOf(0xffd9dfeb));b.setTextColor(0xff365898);b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(0xfff3f5fa));b.setOnClickListener(v->action.run());LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.setMargins(0,dp(3),0,dp(5));content.addView(b,lp);return b;}
-    protected void actions(int[] labels,Runnable... actions){LinearLayout row=new LinearLayout(requireContext());row.setOrientation(LinearLayout.HORIZONTAL);content.addView(row);for(int i=0;i<labels.length;i++){MaterialButton b=new MaterialButton(requireContext(),null,com.google.android.material.R.attr.materialButtonOutlinedStyle);b.setText(labels[i]);b.setMinHeight(dp(48));b.setAllCaps(false);b.setPadding(dp(6),0,dp(6),0);b.setMaxLines(2);final Runnable action=actions[i];b.setOnClickListener(v->action.run());LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);lp.setMargins(dp(2),0,dp(2),0);row.addView(b,lp);}}
+    protected MaterialButton disclosureHeader(CharSequence title) {
+        MaterialButton view = createButton(title, false, () -> {});
+        view.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        view.setIconGravity(MaterialButton.ICON_GRAVITY_END);
+        view.setPadding(dp(12), 0, dp(10), 0);
+        content.addView(view, new LinearLayout.LayoutParams(-1, -2));
+        setExpanded(view, false);
+        return view;
+    }
+
+    protected void setExpanded(MaterialButton view, boolean expanded) {
+        android.graphics.drawable.Drawable icon = androidx.appcompat.content.res.AppCompatResources
+                .getDrawable(requireContext(), R.drawable.ic_expand_more);
+        if (expanded && icon != null) {
+            android.graphics.drawable.RotateDrawable rotated = new android.graphics.drawable.RotateDrawable();
+            rotated.setDrawable(icon);
+            rotated.setFromDegrees(180);
+            rotated.setToDegrees(180);
+            icon = rotated;
+        }
+        view.setIcon(icon);
+        androidx.core.view.ViewCompat.setStateDescription(view, getString(expanded
+                ? R.string.course_section_expanded : R.string.course_section_collapsed));
+    }
+
+    protected MaterialButton button(int res, Runnable action) {
+        boolean primary = res == R.string.save || res == R.string.publish || res == R.string.enter_learning
+                || res == R.string.new_document || res == R.string.sign_in || res == R.string.new_event;
+        return addButton(getString(res), primary, action);
+    }
+
+    protected MaterialButton button(CharSequence title, Runnable action) {
+        return addButton(title, false, action);
+    }
+
+    private MaterialButton addButton(CharSequence title, boolean primary, Runnable action) {
+        MaterialButton view = createButton(title, primary, action);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(primary ? -1 : -2, -2);
+        params.setMargins(0, dp(2), 0, dp(4));
+        content.addView(view, params);
+        return view;
+    }
+
+    protected MaterialButton createButton(CharSequence title, boolean primary, Runnable action) {
+        MaterialButton view = new MaterialButton(requireContext(), null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
+        view.setText(title);
+        view.setMinHeight(dp(48));
+        view.setMinWidth(dp(48));
+        view.setMaxLines(5);
+        view.setAllCaps(false);
+        if (primary) {
+            view.setBackgroundTintList(android.content.res.ColorStateList.valueOf(requireContext().getColor(R.color.fogmap_primary)));
+            view.setTextColor(android.graphics.Color.WHITE);
+            view.setStrokeWidth(0);
+        }
+        view.setOnClickListener(clicked -> action.run());
+        return view;
+    }
+
+    protected ImageButton toolIcon(int icon, int description, Runnable action) {
+        ImageButton view = new androidx.appcompat.widget.AppCompatImageButton(requireContext());
+        view.setImageResource(icon);
+        view.setImageTintList(android.content.res.ColorStateList.valueOf(requireContext().getColor(R.color.fogmap_primary)));
+        view.setContentDescription(getString(description));
+        view.setTooltipText(getString(description));
+        android.util.TypedValue background = new android.util.TypedValue();
+        requireContext().getTheme().resolveAttribute(android.R.attr.selectableItemBackground, background, true);
+        view.setBackgroundResource(background.resourceId);
+        view.setLayoutParams(new LinearLayout.LayoutParams(dp(48), dp(48)));
+        view.setScaleType(ImageView.ScaleType.CENTER);
+        view.setOnClickListener(clicked -> action.run());
+        return view;
+    }
+
+    protected void actions(int[] labels, Runnable... actions) {
+        LinearLayout row = new LinearLayout(requireContext());
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        content.addView(row);
+        for (int i = 0; i < labels.length; i++) {
+            MaterialButton view = createButton(getString(labels[i]), false, actions[i]);
+            view.setPadding(dp(6), 0, dp(6), 0);
+            view.setMaxLines(3);
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1);
+            params.setMargins(dp(2), 0, dp(2), 0);
+            row.addView(view, params);
+        }
+    }
     protected TextInputEditText input(int hint,String value,boolean multiline){
         TextInputLayout box=new TextInputLayout(requireContext());box.setHint(getString(hint));box.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);box.setBoxCornerRadii(dp(14),dp(14),dp(14),dp(14));box.setBoxBackgroundColor(0xffffffff);box.setBoxStrokeColor(0xff4568ab);
         TextInputEditText e=new TextInputEditText(box.getContext());e.setText(value);e.setTextSize(16);e.setMinHeight(dp(56));

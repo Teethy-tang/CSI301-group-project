@@ -7,7 +7,6 @@ import androidx.test.platform.app.InstrumentationRegistry;
 import edu.xjtlu.csi301.fogmap.data.model.PersonalDocument;
 import edu.xjtlu.csi301.fogmap.ui.MainActivity;
 import edu.xjtlu.csi301.fogmap.ui.personal.*;
-import edu.xjtlu.csi301.fogmap.ui.reader.ReaderViewModel;
 import org.junit.*;
 import java.io.*;
 import java.util.concurrent.*;
@@ -36,7 +35,24 @@ public final class RecoveryUiTest {
     }
     @Test public void corruptPdfCacheReportsFailureThenRetryRebuildsFromBundledSource()throws Exception{
         FogMapApp app=(FogMapApp)inst.getTargetContext().getApplicationContext();await(()->!app.courses().state().getValue().loading());var course=app.courses().get("can201");var material=course.materials.stream().filter(m->m.pdfPath!=null).findFirst().orElseThrow();File dir=new File(app.getCacheDir(),"pdf");dir.mkdirs();File cached=new File(dir,material.sha256+".pdf");try(var out=new FileOutputStream(cached)){out.write("invalid cached PDF".getBytes(java.nio.charset.StandardCharsets.UTF_8));}
-        ViewModelStore store=new ViewModelStore();AtomicReference<ReaderViewModel> model=new AtomicReference<>();inst.runOnMainSync(()->{ReaderViewModel vm=new ReaderViewModel(app,new SavedStateHandle());store.put("reader",vm);model.set(vm);vm.open(course,material,2);});
-        try{await(()->model.get().page.getValue()!=null&&model.get().page.getValue().error()!=null);assertFalse(cached.exists());inst.runOnMainSync(()->model.get().open(course,material,2));await(()->model.get().page.getValue()!=null&&model.get().page.getValue().bitmap()!=null);assertEquals(2,model.get().page.getValue().number());assertEquals(material.pageCount,model.get().page.getValue().count());}finally{inst.runOnMainSync(store::clear);}
+        try (var activity = ActivityScenario.launch(MainActivity.class)) {
+            activity.onActivity(screen -> {
+                Bundle args = new Bundle();
+                args.putString("courseId", course.course.id);
+                args.putString("materialId", material.id);
+                args.putInt("page", 2);
+                screen.navigate(R.id.reader, args);
+            });
+            AtomicReference<MainActivity> screen = new AtomicReference<>();
+            activity.onActivity(screen::set);
+            await(() -> screen.get().findViewById(R.id.reader_retry) != null
+                    && screen.get().findViewById(R.id.reader_retry).isShown());
+            assertFalse(cached.exists());
+            onView(withId(R.id.reader_retry)).perform(click());
+            String page = app.getString(R.string.reader_page_indicator, 2, material.pageCount);
+            await(() -> screen.get().findViewById(R.id.page_label) instanceof android.widget.TextView indicator
+                    && indicator.getText().toString().equals(page));
+            assertTrue(cached.length() > 512);
+        }
     }
 }

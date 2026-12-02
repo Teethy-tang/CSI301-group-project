@@ -182,3 +182,16 @@ AIP304 接入 11 份课件、91 个核心知识点和 111 条关系，分别绑�
 `python tools/validate_content.py` 校验两门课合计 196 个知识点及 PDF 哈希、引用物理页码。Gradle Wrapper 的 `assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug --offline` 通过。22 项单元测试通过，Lint 0 错误、37 条警告。
 
 API 36 模拟器在断网时通过 10 项界面、学习与存储测试，并以 320 dp 宽度复跑 1 项日程测试。使用本机 Firebase Auth/Firestore 模拟器另通过 2 项设备测试，确认关联参考课程的个人事项显示活动标记、发出后台通知并在完成后取消通知。目视检查了月历、320 dp 月历、知识点聚焦、全屏讲次聚焦及关系弹窗。本轮设备验证覆盖 API 36，未连接生产 Firebase。
+
+## 学习页面与连续 PDF 阅读（2026-12-02）
+
+基于合入 PR #3 的 `33dc3a2`。课程知识图和讲次图继续上下呈现，保留节点聚焦、关系与列表，常用工具收进图谱标题行。学习页采用暖米色实底，校园照片留在 Courses 总入口。按钮按图标工具、浅蓝次操作、深蓝主操作统一，展开使用箭头。头像显示在四个主页面，下级页工具随任务变化。
+
+课程资料与版本进入 Course information。My Notes 提供 Review，课程页只在该课程有进度时展示继续入口。知识点解释、课件链接和书签提前，稍后复习进 Review。关系卡可直接打开目标概念，行菜单保留关系详情与按边纠错。课程社区下拉或顶栏刷新，请求失败提供 Retry。
+
+PDF 使用现有 PdfRenderer 按需后台绘制，默认适宽连续滚动，放大后可平移。顶栏页码可点击跳转，本页关联概念使用底部抽屉。延续原课件物理页码、错误恢复和本地阅读位置。实拍后补上页内加载反馈和抽屉关闭入口。320 dp 加大字号时发现滚动中菜单重建会偶发吞掉跳页点击，改为原位更新页码后复验通过。
+
+- 参考了 [Material Design 顶栏](https://m3.material.io/components/app-bars/)、[Acrobat 移动阅读模式](https://helpx.adobe.com/acrobat/mobile/view-manage-files/viewing-modes.html)及 [RemNote 阅读与知识关联](https://help.remnote.com/en/articles/6690975-learning-from-pdfs-and-files-with-the-remnote-reader)。
+- `python tools/validate_content.py` 通过，覆盖两门课的 196 个节点、PDF 哈希与物理引用页码。Gradle Debug、测试 APK、22 项单元测试与 Lint 通过，Lint 为 0 错误。
+- API 33 与 API 36 各通过 12 项访客界面、学习、PDF 恢复及存储回归。API 33 的 320 dp、1.3 倍字号另通过 3 项复验，覆盖课程入口、日历与 PDF 往返。API 36 本地 Firebase 模拟器通过 4 项设备测试，覆盖收藏、稍后复习、下拉和顶栏刷新、个人编辑与日程通知。最终版单独复跑收藏和续学路径通过。
+- 仅使用测试模拟器及本地 Firebase Auth/Firestore，生产配置与正式数据未参与测试。实体机尚未复验。

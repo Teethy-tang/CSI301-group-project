@@ -146,7 +146,7 @@
     <string name="event_source_personal">Personal event</string>
     <string name="schedule_help">About reminders</string>
     <string name="filter_clear">Reset filters</string>
-    <string name="schedule_reference_toggle">%1$s (%2$d)  %3$s</string>
+    <string name="schedule_reference_toggle">%1$s (%2$d)</string>
     <string name="calendar_today">Today</string>
     <string name="calendar_previous">Previous month</string>
     <string name="calendar_next">Next month</string>
