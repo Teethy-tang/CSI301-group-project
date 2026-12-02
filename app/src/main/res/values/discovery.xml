@@ -1,8 +1,12 @@
 <resources>
-    <color name="discovery_background">#FCFAF6</color>
+    <color name="discovery_background">#F8F6F1</color>
+    <color name="fogmap_surface">#FFFCF7</color>
+    <color name="fogmap_primary">#365C98</color>
+    <color name="fogmap_graph_canvas">#E8F0F8</color>
+    <color name="fogmap_graph_canvas_translucent">#F0E8F0F8</color>
+    <color name="fogmap_reader_canvas">#E5EBF3</color>
     <color name="discovery_blue">#E3EAF9</color>
     <color name="discovery_peach">#F9E4D4</color>
-    <string name="discovery_eyebrow">YOUR LEARNING SPACE</string>
     <string name="discovery_title">Make sense of what you learn.</string>
     <string name="discovery_subtitle">Connect concepts, explore the slides, and build your own understanding.</string>
     <string name="discovery_courses">Your courses</string>

@@ -31,7 +31,7 @@ public final class FullscreenGraphFragment extends Fragment {
         model=new ViewModelProvider(this).get(State.class);
         graph=view.findViewById(R.id.fullscreen_graph_view);graph.setMinimumHeight(0);
         view.findViewById(R.id.graph_focus).setOnClickListener(v->graph.animateFocus());
-        graph.setBackgroundColor(0xddebf2fc);
+        graph.setBackgroundColor(requireContext().getColor(R.color.fogmap_graph_canvas_translucent));
         ViewCompat.addAccessibilityAction(graph, getString(R.string.zoom_in), (v, args) -> {
             graph.zoomIn();
             return true;

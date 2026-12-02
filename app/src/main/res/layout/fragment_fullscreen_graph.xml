@@ -57,6 +57,6 @@
             android:minWidth="144dp"
             android:minHeight="48dp"
             android:text="@string/fit_full_map"
-            app:backgroundTint="#F5FCFAF6" />
+            app:backgroundTint="@color/fogmap_surface" />
     </LinearLayout>
 </FrameLayout>

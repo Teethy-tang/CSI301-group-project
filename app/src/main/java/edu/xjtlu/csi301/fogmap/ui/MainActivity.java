@@ -14,6 +14,7 @@ import edu.xjtlu.csi301.fogmap.databinding.ActivityMainBinding;
 
 public final class MainActivity extends AppCompatActivity {
     private NavController nav;
+    private int campusBackdropImage;
     @Override public void onCreate(Bundle saved){
         super.onCreate(saved);
         WindowCompat.setDecorFitsSystemWindows(getWindow(),false);
@@ -41,8 +42,7 @@ public final class MainActivity extends AppCompatActivity {
         nav.addOnDestinationChangedListener((controller,destination,args)->{
             boolean home=destination.getId()==R.id.courses;
             boolean fullscreenGraph = destination.getId() == R.id.fullscreen_graph_page;
-            b.campusBackground.setVisibility(home || fullscreenGraph ? View.VISIBLE : View.GONE);
-            b.campusBackground.setAlpha(fullscreenGraph ? 0.62f : 0.26f);
+            applyCampusBackdrop(b, destination.getId());
             b.toolbar.setTitle(destination.getLabel());
             if(home)b.toolbar.setNavigationIcon((android.graphics.drawable.Drawable)null);else b.toolbar.setNavigationIcon(R.drawable.ic_back);
             b.toolbar.setNavigationContentDescription(home ? 0 : R.string.back);
@@ -53,6 +53,23 @@ public final class MainActivity extends AppCompatActivity {
         var app=(edu.xjtlu.csi301.fogmap.FogMapApp)getApplication();app.courses().state().observe(this,s->{if(!s.loading())app.alarms().reconcile();});app.session().state().observe(this,t->{app.alarms().reconcile();refreshProfileAvatar();});
         if(saved==null)openReminder(getIntent());
     }
+    private void applyCampusBackdrop(ActivityMainBinding binding, int destination) {
+        if (destination == R.id.courses) {
+            binding.campusBackground.setVisibility(View.GONE);
+            return;
+        }
+
+        boolean graph = destination == R.id.fullscreen_graph_page;
+        int image = graph ? R.drawable.xjtlu_central_building : R.drawable.xjtlu_campus_panorama;
+        if (image != campusBackdropImage) {
+            binding.campusBackground.setImageResource(image);
+            campusBackdropImage = image;
+        }
+        float opacity = graph ? 0.42f : destination == R.id.reader ? 0.16f : 0.29f;
+        binding.campusBackground.setAlpha(opacity);
+        binding.campusBackground.setVisibility(View.VISIBLE);
+    }
+
     public void showProfileAvatar(String avatar){
         com.google.android.material.appbar.MaterialToolbar toolbar=findViewById(R.id.toolbar);var item=toolbar.getMenu().findItem(R.id.account_avatar);if(item==null)return;
         int size=Math.round(40*getResources().getDisplayMetrics().density);android.graphics.Bitmap bitmap=android.graphics.Bitmap.createBitmap(size,size,android.graphics.Bitmap.Config.ARGB_8888);android.graphics.Canvas canvas=new android.graphics.Canvas(bitmap);android.graphics.Paint paint=new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);paint.setColor(0xffe3eaf9);canvas.drawCircle(size/2f,size/2f,size/2f,paint);paint.setTextSize(size*.64f);paint.setTextAlign(android.graphics.Paint.Align.CENTER);canvas.drawText(edu.xjtlu.csi301.fogmap.logic.ProfileRules.symbol(avatar),size/2f,size/2f-(paint.ascent()+paint.descent())/2f,paint);item.setIcon(new android.graphics.drawable.BitmapDrawable(getResources(),bitmap));

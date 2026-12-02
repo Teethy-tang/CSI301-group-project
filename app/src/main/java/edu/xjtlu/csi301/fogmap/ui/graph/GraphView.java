@@ -45,7 +45,7 @@ public final class GraphView extends View {
     public GraphView(Context c){this(c,null);}
     public GraphView(Context c,AttributeSet a){super(c,a);density=getResources().getDisplayMetrics().density;setMinimumHeight((int)(260*density));setContentDescription(c.getString(R.string.graph_accessibility));
         cornerRadius = getResources().getDimension(R.dimen.fogmap_corner_radius) / density;
-        setBackgroundColor(0xffe9eff9);
+        setBackgroundColor(c.getColor(R.color.fogmap_graph_canvas));
         setOutlineProvider(new android.view.ViewOutlineProvider(){@Override public void getOutline(View view,Outline outline){outline.setRoundRect(0,0,view.getWidth(),view.getHeight(),cornerRadius*density);}});setClipToOutline(true);
 
         detector=new ScaleGestureDetector(c,new ScaleGestureDetector.SimpleOnScaleGestureListener(){

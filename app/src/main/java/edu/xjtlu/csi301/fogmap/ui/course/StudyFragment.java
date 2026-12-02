@@ -69,7 +69,7 @@ public final class StudyFragment extends ScreenFragment {
                 : getString(R.string.graph_detail_scope, data.course.code, data.course.name);
         int subtitle = courseLanding ? 0
                 : node != null ? R.string.style_concept_intro : R.string.discovery_course_intro;
-        featureHeader(title, subtitle, false);
+        featureHeader(title, subtitle, warmCourseAccent(data));
         if (!courseLanding) {
             caption(data.course.code+" · "+getString(demo ? R.string.demo : R.string.reference));
         } else if (demo) {
@@ -77,7 +77,6 @@ public final class StudyFragment extends ScreenFragment {
         }
         if(node!=null){renderNode(node);Integer scroll=model.state.get("scroll");if(scroll!=null)binding.scroll.post(()->{if(binding!=null)binding.scroll.scrollTo(0,scroll);});return;}
         if(courseLanding){
-            binding.scroll.setBackgroundColor(requireContext().getColor(R.color.discovery_background));
             button(R.string.enter_learning, () -> {
                 Bundle args = scope(data.course.id, null, null);
                 args.putString("mode", "overview");

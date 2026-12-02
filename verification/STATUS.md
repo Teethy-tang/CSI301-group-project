@@ -151,3 +151,17 @@
 课程图谱按钮下方的引导仅在本机首次进入课程页时显示。课程标题卡去掉常驻说明，课程入口去掉重复的 Reference material 标签。日程折叠时展示最多三个课程资料日期，展开后展示原有事项详情和学期状态说明。
 
 Gradle Wrapper 构建、单元测试和 Lint 通过。API 37 模拟器上的 LayoutFlowTest 与 LearningFlowTest 共 8 项通过，覆盖首次提示关闭后再次进入、日程预览与详情切换，以及课程图谱和 PDF 流程。
+
+
+## 西浦校园背景主题（2026-12-02）
+
+课程首页使用西浦官网的中心楼校园全景，照片在标题下方淡出。CAN201 和 AIP304 的课程标题卡延续各自的浅蓝和浅杏色。应用共用暖白背景和米白正文卡片，全屏图谱用雾蓝画布叠在淡化的中心楼近景上。
+
+Gradle Wrapper 的 assembleDebug、assembleDebugAndroidTest、testDebugUnitTest 和 lintDebug 通过。API 37 模拟器覆盖安装成功，LayoutFlowTest 与 LearningFlowTest 共 8 项通过，已目视检查首页、课程详情和全屏图谱截图。
+
+
+## 功能页校园背景（2026-12-02）
+
+共享校园照片延伸到课程详情、笔记、社区、日程、设置和其他功能页。PDF 阅读器外围使用更淡的照片，全屏图谱沿用中心楼近景。
+
+构建、单元测试和 Lint 通过。新版覆盖安装至 API 37 模拟器，LayoutFlowTest 与 LearningFlowTest 共 8 项通过。已打开并截图检查课程详情、My Notes、Community、Schedule 和设置入口。

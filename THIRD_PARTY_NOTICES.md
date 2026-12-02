@@ -57,3 +57,5 @@ Duotone title icons adapted from https://github.com/phosphor-icons/core (assets/
 ## XJTLU campus background
 
 Central Building photograph from the [Xi’an Jiaotong-Liverpool University website](https://www.xjtlu.edu.cn/en/). [Original image](https://www.xjtlu.edu.cn/wp-content/uploads/2026/04/central-building.jpg). The app crops and tints the photo at display time.
+
+Courses header panorama from [Our Campus, Xi’an Jiaotong-Liverpool University](https://www.xjtlu.edu.cn/en/campus-life/our-campus). [Original photo](https://www.xjtlu.edu.cn/wp-content/uploads/2024/02/38b85313480da8ea981c4aca59ce0f3e-scaled.jpg). The App crops the photograph and adds a fade at display time.

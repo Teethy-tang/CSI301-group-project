@@ -1,14 +1,14 @@
 <resources>
     <style name="Theme.FogMap" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">#4568AB</item><item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimary">@color/fogmap_primary</item><item name="colorOnPrimary">#FFFFFF</item>
         <item name="colorPrimaryContainer">#E3EAF9</item><item name="colorOnPrimaryContainer">#263449</item>
         <item name="colorSecondary">#8B6249</item><item name="colorSecondaryContainer">#F9E4D4</item><item name="colorOnSecondaryContainer">#553D30</item>
-        <item name="colorSurface">#FCFAF6</item><item name="colorOnSurface">#263449</item>
+        <item name="colorSurface">@color/fogmap_surface</item><item name="colorOnSurface">#263449</item>
         <item name="colorOnSurfaceVariant">#657084</item><item name="colorSurfaceContainer">#F5F1E9</item>
         <item name="colorOutline">#9A9CA6</item><item name="colorOutlineVariant">#E8E3DC</item>
-        <item name="android:windowBackground">#FCFAF6</item><item name="android:fontFamily">sans</item>
-        <item name="android:windowLightStatusBar">true</item><item name="android:statusBarColor">#FCFAF6</item>
-        <item name="android:navigationBarColor">#FCFAF6</item>
+        <item name="android:windowBackground">@color/discovery_background</item><item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">true</item><item name="android:statusBarColor">@color/discovery_background</item>
+        <item name="android:navigationBarColor">@color/discovery_background</item>
         <item name="materialButtonOutlinedStyle">@style/Widget.FogMap.OutlinedButton</item>
         <item name="bottomNavigationStyle">@style/Widget.FogMap.BottomNavigation</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.FogMap.Dialog</item>
@@ -19,12 +19,12 @@
         <item name="strokeColor">#D9DFEB</item><item name="android:textColor">#365898</item>
     </style>
     <style name="Widget.FogMap.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
-        <item name="backgroundTint">#FCFAF6</item><item name="itemActiveIndicatorStyle">@style/Widget.FogMap.NavigationIndicator</item>
+        <item name="backgroundTint">@color/discovery_background</item><item name="itemActiveIndicatorStyle">@style/Widget.FogMap.NavigationIndicator</item>
     </style>
     <style name="Widget.FogMap.NavigationIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
         <item name="android:color">#E3EAF9</item>
     </style>
     <style name="ThemeOverlay.FogMap.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
-        <item name="colorSurface">#FCFAF6</item><item name="colorPrimary">#4568AB</item>
+        <item name="colorSurface">@color/fogmap_surface</item><item name="colorPrimary">@color/fogmap_primary</item>
     </style>
 </resources>

@@ -15,29 +15,36 @@ import edu.xjtlu.csi301.fogmap.ui.ScreenFragment;
 public final class CoursesFragment extends ScreenFragment {
     @Override public void onViewCreated(@NonNull View view, Bundle state) {
         super.onViewCreated(view,state);
-        binding.scroll.setBackground(null);
         app().courses().state().observe(getViewLifecycleOwner(),s->{
             clear();
             if(s.loading()){label(R.string.loading);return;}
-            TextView eyebrow=caption(getString(R.string.discovery_eyebrow));
-            eyebrow.setLetterSpacing(.13f);
-            eyebrow.setTypeface(null,Typeface.BOLD);
-            TextView title=heading(getString(R.string.discovery_title));
-            title.setTextSize(28);
-            title.setLineSpacing(0,1.05f);
-            title.setPadding(0,dp(6),0,dp(14));
-            text(getString(R.string.discovery_subtitle),15);
+            campusHeader();
             section(R.string.discovery_courses);
             if(s.error()!=null){text(getString(R.string.load_error,s.error()),16);button(R.string.retry,()->app().courses().reload());}
-            for(int i=0;i<s.courses().size();i++)courseCard(s.courses().get(i),i);
+            for (CourseData course : s.courses()) courseCard(course);
             caption(getString(R.string.discovery_guest));
         });
     }
-    private void courseCard(CourseData data,int index){
+    private void campusHeader() {
+        LinearLayout parent = content;
+        View header = getLayoutInflater().inflate(R.layout.courses_campus_header, parent, false);
+        parent.addView(header);
+        content = header.findViewById(R.id.campus_header_copy);
+        try {
+            TextView title = heading(getString(R.string.discovery_title));
+            title.setTextSize(27);
+            title.setLineSpacing(0, 1.05f);
+            title.setPadding(0, 0, 0, dp(8));
+            text(getString(R.string.discovery_subtitle), 15);
+        } finally {
+            content = parent;
+        }
+    }
+    private void courseCard(CourseData data){
         MaterialCardView card=new MaterialCardView(requireContext());
         card.setRadius(getResources().getDimension(R.dimen.fogmap_corner_radius));card.setCardElevation(0);card.setStrokeWidth(0);
-        int cardColor = requireContext().getColor(index%2==0?R.color.discovery_blue:R.color.discovery_peach);
-        card.setCardBackgroundColor(androidx.core.graphics.ColorUtils.setAlphaComponent(cardColor, 236));
+        card.setCardBackgroundColor(requireContext().getColor(
+                warmCourseAccent(data) ? R.color.discovery_peach : R.color.discovery_blue));
         LinearLayout.LayoutParams outer=new LinearLayout.LayoutParams(-1,-2);
         outer.setMargins(0,dp(2),0,dp(12));content.addView(card,outer);
         LinearLayout body=new LinearLayout(requireContext());body.setOrientation(LinearLayout.VERTICAL);

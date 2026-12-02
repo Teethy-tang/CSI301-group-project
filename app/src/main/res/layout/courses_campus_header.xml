@@ -1,0 +1,26 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_campus_header"
+    android:clipToOutline="true">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="184dp"
+        android:src="@drawable/xjtlu_campus_panorama"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="116dp"
+        android:layout_marginTop="68dp"
+        android:background="@drawable/bg_campus_header_fade" />
+
+    <LinearLayout
+        android:id="@+id/campus_header_copy"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="124dp" />
+</FrameLayout>
