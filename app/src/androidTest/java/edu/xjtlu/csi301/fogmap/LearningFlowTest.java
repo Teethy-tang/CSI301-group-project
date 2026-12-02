@@ -28,7 +28,7 @@ public class LearningFlowTest {
         try(ActivityScenario<MainActivity> activity=ActivityScenario.launch(MainActivity.class)){
             FogMapApp app=(FogMapApp)InstrumentationRegistry.getInstrumentation().getTargetContext().getApplicationContext();
             CountDownLatch loaded=new CountDownLatch(1);InstrumentationRegistry.getInstrumentation().runOnMainSync(()->{if(!app.courses().state().getValue().loading())loaded.countDown();else app.courses().state().observeForever(new androidx.lifecycle.Observer<edu.xjtlu.csi301.fogmap.data.preset.CourseRepository.State>(){public void onChanged(edu.xjtlu.csi301.fogmap.data.preset.CourseRepository.State s){if(!s.loading()){app.courses().state().removeObserver(this);loaded.countDown();}}});});
-            org.junit.Assert.assertTrue(loaded.await(15,TimeUnit.SECONDS));var course=app.courses().get("can201");org.junit.Assert.assertNotNull(course);String courseTitle=course.course.code+" · "+course.course.name;awaitText(courseTitle);shot("courses");onView(withText(courseTitle)).perform(scrollTo(),click());
+            org.junit.Assert.assertTrue(loaded.await(15,TimeUnit.SECONDS));var course=app.courses().get("can201");org.junit.Assert.assertNotNull(course);String courseTitle=course.course.name;awaitText(courseTitle);shot("courses");onView(withText(courseTitle)).perform(scrollTo(),click());
             onView(withId(R.id.search_input)).perform(replaceText("DNS"),closeSoftKeyboard());awaitText("Domain Name System");
             var node=course.nodes.stream().filter(n->n.aliases.contains("DNS")||n.title.contains("Domain Name System")).findFirst().orElseThrow();onView(allOf(withText(node.title),isDescendantOfA(isAssignableFrom(androidx.recyclerview.widget.RecyclerView.class)))).perform(scrollTo(),click());awaitText(node.explanation);shot("knowledge-point");
             onView(withText(R.string.view_source)).perform(scrollTo(),click());var src=node.sources.get(0);String page="Page "+src.pageNumber+" of "+course.material(src.materialId).pageCount;awaitText(page);onView(withId(R.id.pdf_view)).check(matches(isDisplayed()));shot("pdf");activity.recreate();awaitText(page);Espresso.pressBack();awaitText(node.explanation);Espresso.pressBack();onView(withId(R.id.search_input)).check(matches(withText("DNS")));shot("search-restored");
@@ -37,7 +37,7 @@ public class LearningFlowTest {
     @Test public void secondCourseLectureSearchAndLandscapeKeepContext()throws Exception{
         try(ActivityScenario<MainActivity> activity=ActivityScenario.launch(MainActivity.class)){
             awaitText("AIP304");FogMapApp app=(FogMapApp)InstrumentationRegistry.getInstrumentation().getTargetContext().getApplicationContext();var course=app.courses().get("aip304");
-            onView(withText(course.course.code+" · "+course.course.name)).perform(scrollTo(),click());onView(withText(R.string.enter_learning)).perform(scrollTo(),click());
+            onView(withText(course.course.name)).perform(scrollTo(),click());onView(withText(R.string.enter_learning)).perform(scrollTo(),click());
             onView(withText(app.getString(R.string.lectures)+"  +")).perform(scrollTo(),click());
             var lecture=course.lectures.get(0);onView(withText(app.getString(R.string.lecture_format,lecture.lectureNumber,lecture.title))).perform(scrollTo(),click());
             String unmatched="unmatched_894612_query";onView(withId(R.id.search_input)).perform(replaceText(unmatched),closeSoftKeyboard());awaitText(app.getString(R.string.no_results));

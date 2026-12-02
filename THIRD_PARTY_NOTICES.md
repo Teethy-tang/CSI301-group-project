@@ -53,3 +53,7 @@ Firebase CLI 的复现版本为 15.37.0，操作说明见 [backend/README.md](ba
 ## Phosphor title icons
 
 Duotone title icons adapted from https://github.com/phosphor-icons/core (assets/duotone), downloaded 2026-12-01. Copyright (c) 2023 Phosphor Icons, MIT License; full license in licenses/phosphor/LICENSE. SVG paths converted to Android VectorDrawable with the FogMap blue palette and original translucent fills. Icons: network, brain, notebook, chats-circle, calendar-dots, book-open, gear-six, user-circle, chat-circle-text, arrow-counter-clockwise.
+
+## XJTLU campus background
+
+Central Building photograph from the [Xi’an Jiaotong-Liverpool University website](https://www.xjtlu.edu.cn/en/). [Original image](https://www.xjtlu.edu.cn/wp-content/uploads/2026/04/central-building.jpg). The app crops and tints the photo at display time.

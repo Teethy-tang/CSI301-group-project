@@ -137,3 +137,17 @@
 新增新成员从零运行与协作指南，并在 README 添加入口。指南包含本机环境、模拟器/实体设备、测试和 main/任务分支/PR 流程；没有分配成员职责。源码打包脚本改为显式过滤 raw，并继续由 `--include-client-config` 控制客户端文件是否进入 ZIP，避免 Git 跟踪策略改变影响交付打包。
 
 本轮验证：44 个本地 Markdown 链接有效，Git 差异空白检查通过；在独立临时 Git 工程中验证了已跟踪 raw 始终不进入源码 ZIP、已跟踪客户端配置仅在显式开关启用时进入 ZIP，两种模式均通过。未重跑 Android 构建、设备或云端验收，未改动本机现有 dist 产物。
+
+
+## 西浦背景与全屏图谱（2026-12-02）
+
+课程首页使用西浦中心楼照片和半透明课程卡片。全屏图谱采用浅蓝画布，工具栏合并课程代码与图谱标题，底部保留 Fit full map。知识点与 Lecture 关系列表使用独立圆角条目和取消操作区。
+
+本机 Gradle Wrapper 的 `assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug --offline` 通过。API 37 模拟器覆盖安装 Debug APK 后，`LayoutFlowTest` 与 `LearningFlowTest` 共 7 项通过，覆盖拖动平移、无障碍缩放、恢复全图、知识点列表跳转、Lecture 切换、工具栏返回与视口恢复。微信链接能返回视频号页面，但未能播放参考视频，本轮按截图和文字反馈实现。
+
+
+## 课程入口信息精简（2026-12-02）
+
+课程图谱按钮下方的引导仅在本机首次进入课程页时显示。课程标题卡去掉常驻说明，课程入口去掉重复的 Reference material 标签。日程折叠时展示最多三个课程资料日期，展开后展示原有事项详情和学期状态说明。
+
+Gradle Wrapper 构建、单元测试和 Lint 通过。API 37 模拟器上的 LayoutFlowTest 与 LearningFlowTest 共 8 项通过，覆盖首次提示关闭后再次进入、日程预览与详情切换，以及课程图谱和 PDF 流程。

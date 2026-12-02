@@ -1,0 +1,4 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/course_info_staff_surface" />
+    <corners android:radius="@dimen/fogmap_corner_radius" />
+</shape>

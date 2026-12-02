@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="fogmap_corner_radius">12dp</dimen>
+    <dimen name="fogmap_button_text_size">14sp</dimen>
+</resources>

@@ -64,10 +64,9 @@ public final class LectureGraph {
 
     public void browseConnections() {
         List<GraphRules.Link> pairs = List.copyOf(connections.keySet());
-        new MaterialAlertDialogBuilder(context).setTitle(R.string.lecture_connections)
-                .setItems(pairs.stream().map(this::connectionTitle).toArray(String[]::new),
-                        (dialog, index) -> showConnection(pairs.get(index)))
-                .setNegativeButton(R.string.cancel, null).show();
+        GraphItemPicker.show(context, R.string.lecture_connections,
+                pairs.stream().map(this::connectionTitle).toArray(String[]::new),
+                index -> showConnection(pairs.get(index)));
     }
 
     private void showConnection(GraphRules.Link link) {

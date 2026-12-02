@@ -40,14 +40,25 @@ public final class MainActivity extends AppCompatActivity {
         });
         nav.addOnDestinationChangedListener((controller,destination,args)->{
             boolean home=destination.getId()==R.id.courses;
+            boolean fullscreenGraph = destination.getId() == R.id.fullscreen_graph_page;
+            b.campusBackground.setVisibility(home || fullscreenGraph ? View.VISIBLE : View.GONE);
+            b.campusBackground.setAlpha(fullscreenGraph ? 0.62f : 0.26f);
             b.toolbar.setTitle(destination.getLabel());
             if(home)b.toolbar.setNavigationIcon((android.graphics.drawable.Drawable)null);else b.toolbar.setNavigationIcon(R.drawable.ic_back);
-            b.bottomNav.setVisibility(destination.getId()==R.id.reader||destination.getId()==R.id.fullscreen_graph_page?View.GONE:View.VISIBLE);
+            b.toolbar.setNavigationContentDescription(home ? 0 : R.string.back);
+            b.bottomNav.setVisibility(destination.getId()==R.id.reader||fullscreenGraph?View.GONE:View.VISIBLE);
             int selected=destination.getId();if(selected==R.id.study||selected==R.id.reader||selected==R.id.review)selected=R.id.courses;
             if(b.bottomNav.getMenu().findItem(selected)!=null)b.bottomNav.getMenu().findItem(selected).setChecked(true);
         });
         var app=(edu.xjtlu.csi301.fogmap.FogMapApp)getApplication();app.courses().state().observe(this,s->{if(!s.loading())app.alarms().reconcile();});app.session().state().observe(this,t->app.alarms().reconcile());
         if(saved==null)openReminder(getIntent());
+    }
+    public void setFullscreenGraphTitle(CharSequence title) {
+        NavDestination current = nav.getCurrentDestination();
+        if (current != null && current.getId() == R.id.fullscreen_graph_page) {
+            com.google.android.material.appbar.MaterialToolbar toolbar = findViewById(R.id.toolbar);
+            toolbar.setTitle(title);
+        }
     }
     @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);setIntent(intent);openReminder(intent);}
     private void openReminder(Intent intent){if(intent==null||!intent.hasExtra("eventId"))return;var app=(edu.xjtlu.csi301.fogmap.FogMapApp)getApplication();var token=app.session().token();String hash=intent.getStringExtra("accountHash");if(token.uid()!=null&&edu.xjtlu.csi301.fogmap.data.local.LocalRepository.accountDigest(token.uid()).equals(hash)){Bundle args=new Bundle();args.putString("eventId",intent.getStringExtra("eventId"));navigate(R.id.schedule,args);}intent.removeExtra("eventId");}

@@ -15,7 +15,7 @@ import edu.xjtlu.csi301.fogmap.ui.ScreenFragment;
 public final class CoursesFragment extends ScreenFragment {
     @Override public void onViewCreated(@NonNull View view, Bundle state) {
         super.onViewCreated(view,state);
-        binding.scroll.setBackgroundColor(requireContext().getColor(R.color.discovery_background));
+        binding.scroll.setBackground(null);
         app().courses().state().observe(getViewLifecycleOwner(),s->{
             clear();
             if(s.loading()){label(R.string.loading);return;}
@@ -35,8 +35,9 @@ public final class CoursesFragment extends ScreenFragment {
     }
     private void courseCard(CourseData data,int index){
         MaterialCardView card=new MaterialCardView(requireContext());
-        card.setRadius(dp(24));card.setCardElevation(0);card.setStrokeWidth(0);
-        card.setCardBackgroundColor(requireContext().getColor(index%2==0?R.color.discovery_blue:R.color.discovery_peach));
+        card.setRadius(getResources().getDimension(R.dimen.fogmap_corner_radius));card.setCardElevation(0);card.setStrokeWidth(0);
+        int cardColor = requireContext().getColor(index%2==0?R.color.discovery_blue:R.color.discovery_peach);
+        card.setCardBackgroundColor(androidx.core.graphics.ColorUtils.setAlphaComponent(cardColor, 236));
         LinearLayout.LayoutParams outer=new LinearLayout.LayoutParams(-1,-2);
         outer.setMargins(0,dp(2),0,dp(12));content.addView(card,outer);
         LinearLayout body=new LinearLayout(requireContext());body.setOrientation(LinearLayout.VERTICAL);

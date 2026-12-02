@@ -1,6 +1,7 @@
 package edu.xjtlu.csi301.fogmap.ui.course;
 
 import android.animation.ValueAnimator;
+import android.content.Context;
 import android.os.*;
 import android.transition.AutoTransition;
 import android.transition.TransitionManager;
@@ -23,7 +24,11 @@ import edu.xjtlu.csi301.fogmap.logic.search.SearchEngine;
 import edu.xjtlu.csi301.fogmap.ui.ScreenFragment;
 import edu.xjtlu.csi301.fogmap.ui.graph.ConceptOverview;
 import edu.xjtlu.csi301.fogmap.ui.graph.GraphView;
+import edu.xjtlu.csi301.fogmap.ui.graph.GraphItemPicker;
 import edu.xjtlu.csi301.fogmap.ui.graph.LectureGraph;
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -33,6 +38,7 @@ public final class StudyFragment extends ScreenFragment {
     private final Handler handler=new Handler(Looper.getMainLooper());private Runnable search;
     private AccountSession.Token account;private boolean restored;private long foreground=-1;
     private LinearLayout learningPanel;
+    private Boolean showCourseTip;
     private final Runnable nudgeTick=new Runnable(){public void run(){
         if(binding==null||!isResumed())return;
         long now=SystemClock.elapsedRealtime();boolean active=requireActivity().hasWindowFocus()&&!requireContext().getSystemService(android.app.KeyguardManager.class).isKeyguardLocked();
@@ -56,13 +62,28 @@ public final class StudyFragment extends ScreenFragment {
     private void render(){
         clear();graph=null;conceptGraph=null;
         CourseData.Node node=data.node(arg("nodeId"));CourseData.Lecture lecture=data.lecture(arg("lectureId"));
-        featureHeader(node!=null?node.title:lecture!=null?getString(R.string.lecture_format,lecture.lectureNumber,lecture.title):data.course.code+" · "+data.course.name,node!=null?R.string.style_concept_intro:R.string.discovery_course_intro,false);
-        caption(data.course.code+" · "+getString("demo".equals(data.course.datasetKind)?R.string.demo:R.string.reference));
+        boolean courseLanding = node == null && lecture == null && arg("mode") == null;
+        boolean demo = "demo".equals(data.course.datasetKind);
+        String title = node != null ? node.title : lecture != null
+                ? getString(R.string.lecture_format, lecture.lectureNumber, lecture.title)
+                : getString(R.string.graph_detail_scope, data.course.code, data.course.name);
+        int subtitle = courseLanding ? 0
+                : node != null ? R.string.style_concept_intro : R.string.discovery_course_intro;
+        featureHeader(title, subtitle, false);
+        if (!courseLanding) {
+            caption(data.course.code+" · "+getString(demo ? R.string.demo : R.string.reference));
+        } else if (demo) {
+            caption(getString(R.string.demo));
+        }
         if(node!=null){renderNode(node);Integer scroll=model.state.get("scroll");if(scroll!=null)binding.scroll.post(()->{if(binding!=null)binding.scroll.scrollTo(0,scroll);});return;}
-        if(lecture==null&&arg("mode")==null){
+        if(courseLanding){
             binding.scroll.setBackgroundColor(requireContext().getColor(R.color.discovery_background));
-            com.google.android.material.button.MaterialButton start=button(R.string.enter_learning,()->{Bundle b=scope(data.course.id,null,null);b.putString("mode","overview");go(R.id.study,b);});
-            start.setCornerRadius(dp(16));
+            button(R.string.enter_learning, () -> {
+                Bundle args = scope(data.course.id, null, null);
+                args.putString("mode", "overview");
+                go(R.id.study, args);
+            });
+            courseTip();
             searchBox(null);
             courseInformation();restoreScroll();return;
         }
@@ -87,6 +108,43 @@ public final class StudyFragment extends ScreenFragment {
         }
         restoreScroll();
     }
+    private void courseTip() {
+        if (showCourseTip == null) {
+            var preferences = requireContext().getSharedPreferences("course-onboarding", Context.MODE_PRIVATE);
+            showCourseTip = !preferences.getBoolean("landingTipShown", false);
+            if (showCourseTip) preferences.edit().putBoolean("landingTipShown", true).apply();
+        }
+        if (!showCourseTip) return;
+
+        LinearLayout tip = new LinearLayout(requireContext());
+        tip.setGravity(Gravity.CENTER_VERTICAL);
+        tip.setBackgroundResource(R.drawable.bg_course_staff);
+        tip.setPadding(dp(12), dp(4), dp(6), dp(4));
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
+        params.topMargin = dp(4);
+        params.bottomMargin = dp(8);
+        content.addView(tip, params);
+
+        TextView instruction = new TextView(requireContext());
+        instruction.setText(R.string.course_landing_tip);
+        instruction.setTextColor(requireContext().getColor(R.color.course_info_body));
+        instruction.setTextSize(14);
+        instruction.setPadding(0, dp(6), dp(8), dp(6));
+        tip.addView(instruction, new LinearLayout.LayoutParams(0, -2, 1));
+
+        Button dismiss = new Button(requireContext(), null, android.R.attr.borderlessButtonStyle);
+        dismiss.setAllCaps(false);
+        dismiss.setTextColor(requireContext().getColor(R.color.course_info_accent));
+        dismiss.setTextSize(14);
+        dismiss.setText(R.string.course_tip_dismiss);
+        dismiss.setMinHeight(dp(48));
+        dismiss.setOnClickListener(view -> {
+            showCourseTip = false;
+            tip.setVisibility(View.GONE);
+        });
+        tip.addView(dismiss, new LinearLayout.LayoutParams(-2, -2));
+    }
+
     private void restoreScroll(){
         Integer scroll=model.state.get("scroll");if(scroll!=null)binding.scroll.post(()->{if(binding!=null)binding.scroll.scrollTo(0,scroll);});
     }
@@ -112,9 +170,9 @@ public final class StudyFragment extends ScreenFragment {
             go(R.id.fullscreen_graph_page,args);
         },()->{
             List<CourseData.Node> nodes=overview.nodes();
-            new MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.browse_concepts)
-                    .setItems(nodes.stream().map(n->n.title).toArray(String[]::new),(dialog,index)->openNode(nodes.get(index).id))
-                    .setNegativeButton(R.string.cancel,null).show();
+            GraphItemPicker.show(requireContext(), R.string.browse_concepts,
+                    nodes.stream().map(n -> n.title).toArray(String[]::new),
+                    index -> openNode(nodes.get(index).id));
         });
     }
     private void showLectureGraph(){
@@ -138,7 +196,7 @@ public final class StudyFragment extends ScreenFragment {
         watch(input,q->{model.state.set("query",q);if(search!=null)handler.removeCallbacks(search);search=()->renderResults(q,lecture);handler.postDelayed(search,200);});renderResults(model.query(),lecture);
     }
     private void courseInformation(){
-        courseDisclosure(R.string.course_info,"courseInfoExpanded",
+        courseDisclosure(R.string.course_info,"courseInfoExpanded",false,
                 ()->infoRow(R.string.academic_period,(data.course.academicYear==null?getString(R.string.info_pending):data.course.academicYear)+(data.course.semester==null?"":" · "+data.course.semester)),
                 ()->{
             divider();infoSection(R.string.teaching_staff);
@@ -155,15 +213,47 @@ public final class StudyFragment extends ScreenFragment {
                 infoRow("lecture".equals(info.kind)?R.string.lecture_arrangement:"lab_tutorial".equals(info.kind)?R.string.lab_arrangement:R.string.timetable,info.value==null?getString(R.string.timetable_pending):info.value);
             }
         });
-        courseDisclosure(R.string.course_schedule,"courseScheduleExpanded",
-                ()->caption(getString(R.string.reference_schedule_notice)),()->{
+        courseDisclosure(R.string.course_schedule,"courseScheduleExpanded",true,
+                this::courseSchedulePreview,()->{
+            divider();
+            caption(getString(R.string.reference_schedule_notice));
             for(CourseData.Event event:data.events.stream().limit(3).collect(Collectors.toList())){text(event.title,15);caption(event.startAt!=null?java.time.OffsetDateTime.parse(event.startAt).format(java.time.format.DateTimeFormatter.ofPattern("dd MMM yyyy · HH:mm",Locale.ENGLISH)):event.dateOnly!=null?event.dateOnly:getString(R.string.time_unknown));divider();}
             button(R.string.view_course_schedule,()->go(R.id.schedule,scope(data.course.id,null,null)));
         });
         button(R.string.review_learning,()->go(R.id.review,null));
         disclosure(R.string.content_sources,()->card(()->{field(R.string.coverage,data.manifest.coverage.description);divider();field(R.string.course_version,data.course.courseVersionId);caption(data.course.description);button(R.string.sources,()->chooseSources(data.materials.stream().filter(m->"handbook".equals(m.kind)).map(m->source(m.id,1)).collect(Collectors.toList())));}));
     }
-    private void courseDisclosure(int label,String stateKey,Runnable summary,Runnable details){
+    private void courseSchedulePreview() {
+        LinearLayout dates = new LinearLayout(requireContext());
+        dates.setBaselineAligned(false);
+        DateTimeFormatter monthAndYear = DateTimeFormatter.ofPattern("MMM yyyy", Locale.ENGLISH);
+        DateTimeFormatter fullDate = DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.ENGLISH);
+        for (CourseData.Event event : data.events) {
+            if (dates.getChildCount() == 3) break;
+            if (!"active".equals(event.sourceStatus)) continue;
+            LocalDate date = event.startAt != null ? OffsetDateTime.parse(event.startAt).toLocalDate()
+                    : event.dateOnly != null ? LocalDate.parse(event.dateOnly) : null;
+            if (date == null) continue;
+
+            TextView tile = new TextView(requireContext());
+            tile.setText(getString(R.string.course_schedule_date_tile,
+                    date.getDayOfMonth(), date.format(monthAndYear)));
+            tile.setContentDescription(getString(R.string.course_schedule_date_accessibility,
+                    event.title, date.format(fullDate)));
+            tile.setGravity(Gravity.CENTER);
+            tile.setTextSize(13);
+            tile.setTextColor(requireContext().getColor(R.color.course_info_title));
+            tile.setBackgroundResource(R.drawable.bg_course_schedule_date);
+            tile.setPadding(dp(4), dp(6), dp(4), dp(6));
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1);
+            if (dates.getChildCount() > 0) params.setMarginStart(dp(6));
+            dates.addView(tile, params);
+        }
+        if (dates.getChildCount() > 0) content.addView(dates);
+        else caption(getString(R.string.course_schedule_no_dates));
+    }
+
+    private void courseDisclosure(int label,String stateKey,boolean hideSummaryWhenExpanded,Runnable summary,Runnable details){
         card(()->{
             LinearLayout header=new LinearLayout(requireContext());
             header.setGravity(Gravity.CENTER_VERTICAL);
@@ -192,8 +282,13 @@ public final class StudyFragment extends ScreenFragment {
             arrowParams.setMarginStart(dp(8));
             header.addView(arrow,arrowParams);
 
-            summary.run();
             LinearLayout parent=content;
+            LinearLayout preview=new LinearLayout(requireContext());
+            preview.setOrientation(LinearLayout.VERTICAL);
+            parent.addView(preview);
+            content=preview;
+            try{summary.run();}finally{content=parent;}
+
             LinearLayout body=new LinearLayout(requireContext());
             body.setOrientation(LinearLayout.VERTICAL);
             parent.addView(body);
@@ -211,6 +306,7 @@ public final class StudyFragment extends ScreenFragment {
                 }else{
                     arrow.setRotation(rotation);
                 }
+                preview.setVisibility(expanded && hideSummaryWhenExpanded ? View.GONE : View.VISIBLE);
                 body.setVisibility(expanded?View.VISIBLE:View.GONE);
                 ViewCompat.setStateDescription(header,getString(expanded?R.string.course_section_expanded:R.string.course_section_collapsed));
             };
@@ -331,5 +427,5 @@ public final class StudyFragment extends ScreenFragment {
     @Override public void onPause(){pauseTiming();handler.removeCallbacks(nudgeTick);capture();super.onPause();}
     @Override public void onStop(){capture();super.onStop();}
     @Override public void onSaveInstanceState(@NonNull Bundle out){capture();super.onSaveInstanceState(out);}
-    @Override public void onDestroyView(){capture();handler.removeCallbacksAndMessages(null);graph=null;conceptGraph=null;results=null;super.onDestroyView();}
+    @Override public void onDestroyView(){capture();handler.removeCallbacksAndMessages(null);graph=null;conceptGraph=null;results=null;showCourseTip=null;super.onDestroyView();}
 }

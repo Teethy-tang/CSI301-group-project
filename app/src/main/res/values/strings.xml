@@ -35,6 +35,8 @@
     <string name="lecture_map_title">Lecture Map</string>
     <string name="concept_map_hint">Tap a key concept to open its explanation and sources.</string>
     <string name="concept_map_accessibility">Knowledge map of key concepts. Use Browse knowledge points to open a concept.</string>
+    <string name="lecture_map_scope">%1$s · Lecture Map</string>
+    <string name="graph_detail_scope">%1$s · %2$s</string>
     <string name="concept_map_scope">%1$s · Knowledge Map</string>
     <string name="fullscreen_concept_map">Open full knowledge map</string>
     <string name="browse_concepts">Browse knowledge points</string>
@@ -107,6 +109,11 @@
     <string name="teaching_staff">Teaching staff</string>
     <string name="timetable">Teaching arrangements</string>
     <string name="course_schedule">Course schedule</string>
+    <string name="course_landing_tip">Tap Explore course graph to see how topics connect and open the original slides.</string>
+    <string name="course_tip_dismiss">Got it</string>
+    <string name="course_schedule_date_tile">%1$d\n%2$s</string>
+    <string name="course_schedule_date_accessibility">%1$s, %2$s</string>
+    <string name="course_schedule_no_dates">No dates listed</string>
     <string name="reference_schedule_notice">Dates from the course materials. Current-semester arrangements remain to be confirmed.</string>
     <string name="view_course_schedule">View course schedule</string>
     <string name="course_section_expanded">Expanded</string>
