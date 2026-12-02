@@ -13,6 +13,8 @@ import edu.xjtlu.csi301.fogmap.R;
 import edu.xjtlu.csi301.fogmap.data.local.*;
 import edu.xjtlu.csi301.fogmap.data.model.*;
 import edu.xjtlu.csi301.fogmap.ui.ScreenFragment;
+import edu.xjtlu.csi301.fogmap.logic.schedule.ScheduleFilter;
+import edu.xjtlu.csi301.fogmap.logic.schedule.SchedulePresentation;
 import java.time.*;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
@@ -21,19 +23,27 @@ import java.util.stream.Collectors;
 
 public final class ScheduleFragment extends ScreenFragment {
     private List<ScheduleData.Item> items=List.of();private boolean refreshing,refreshed;private ScheduleViewModel model;private LinearLayout eventList;
+    private LinearLayout plans;
+    private ScheduleCalendar calendar;
+    private TextView sourceStatus;
+    private boolean offline;
     private final androidx.activity.result.ActivityResultLauncher<String> permission=registerForActivityResult(new ActivityResultContracts.RequestPermission(),allowed->{app().alarms().reconcile();render();});
-    @Override public void onViewCreated(@NonNull View view,Bundle state){super.onViewCreated(view,state);model=new androidx.lifecycle.ViewModelProvider(this).get(ScheduleViewModel.class);if(!model.state.contains("courseFilter"))model.state.set("courseFilter",arg("courseId")==null?"all":arg("courseId"));app().courses().state().observe(getViewLifecycleOwner(),s->{if(!s.loading()){load();if(!refreshed){refreshed=true;refresh();}}});app().session().state().observe(getViewLifecycleOwner(),t->{items=List.of();eventList=null;clear();label(R.string.loading);refreshing=false;load();});}
-    @Override public void onDestroyView(){eventList=null;super.onDestroyView();}
-    private void refresh(){if(refreshing)return;refreshing=true;app().schedule().refresh(ok->{refreshing=false;if(binding!=null)load();},e->{refreshing=false;if(binding!=null){label(R.string.source_cached);error(e);}});}
+    @Override public void onViewCreated(@NonNull View view,Bundle state){super.onViewCreated(view,state);model=new androidx.lifecycle.ViewModelProvider(this).get(ScheduleViewModel.class);if(!model.state.contains("courseFilter"))model.state.set("courseFilter",arg("courseId")==null?"all":arg("courseId"));app().courses().state().observe(getViewLifecycleOwner(),s->{if(!s.loading()){load();if(!refreshed){refreshed=true;refresh();}}});app().session().state().observe(getViewLifecycleOwner(),t->{items=List.of();eventList=null;calendar=null;sourceStatus=null;clear();label(R.string.loading);refreshing=false;load();});}
+    @Override public void onDestroyView(){eventList=null;plans=null;calendar=null;sourceStatus=null;super.onDestroyView();}
+    private void refresh(){if(refreshing)return;refreshing=true;app().schedule().refresh(ok->{refreshing=false;offline=false;showSourceStatus();if(binding!=null)load();},e->{refreshing=false;offline=true;showSourceStatus();});}
     private void load(){app().schedule().load(result->{if(binding==null)return;items=result;if(eventList!=null&&arg("eventId")==null)renderEvents();else render();},e->{if(binding!=null)error(e);});}
-    private String time(ScheduleData.Item i){return i.time()!=null?Instant.ofEpochMilli(i.time()).atZone(ZoneId.of("Asia/Shanghai")).format(DateTimeFormatter.ofPattern("dd MMM yyyy · HH:mm z",Locale.ENGLISH)):i.dateOnly()!=null?i.dateOnly()+" · "+getString(R.string.time_unknown):getString(R.string.time_unknown);}
-    private void render(){clear();eventList=null;
+    private String time(ScheduleData.Item i){return i.time()!=null?Instant.ofEpochMilli(i.time()).atZone(SchedulePresentation.CALENDAR_ZONE).format(DateTimeFormatter.ofPattern("dd MMM yyyy · HH:mm z",Locale.ENGLISH)):i.dateOnly()!=null?i.dateOnly()+" · "+getString(R.string.time_unknown):getString(R.string.time_unknown);}
+    private void render(){clear();eventList=null;calendar=null;sourceStatus=null;
         if(arg("eventId")!=null){ScheduleData.Item item=items.stream().filter(i->i.id().equals(arg("eventId"))).findFirst().orElse(null);if(item==null){label(R.string.missing_content);return;}detail(item);return;}
-        featureHeader(getString(R.string.schedule),R.string.style_schedule_intro,true);
+        eventList=new LinearLayout(requireContext());eventList.setOrientation(LinearLayout.VERTICAL);eventList.setId(R.id.schedule_results);content.addView(eventList);
         filters();
-        button(R.string.new_event,()->{if(requireLogin())editPersonal(null);});
-        eventList=new LinearLayout(requireContext());eventList.setOrientation(LinearLayout.VERTICAL);eventList.setId(R.id.schedule_results);content.addView(eventList);renderEvents();
-        disclosure(R.string.schedule_help,()->{caption(getString(R.string.reminder_inexact));long checked=app().schedule().lastChecked();if(checked>0)caption(getString(R.string.source_refreshed,Instant.ofEpochMilli(checked).atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("dd MMM yyyy · HH:mm z",Locale.ENGLISH))));else caption(getString(R.string.source_cached));button(R.string.refresh,this::refresh);});
+        plans=new LinearLayout(requireContext());plans.setOrientation(LinearLayout.VERTICAL);content.addView(plans);
+        sourceStatus=caption(getString(R.string.source_cached));showSourceStatus();
+        disclosure(R.string.schedule_help,()->{caption(getString(R.string.reminder_inexact));long checked=app().schedule().lastChecked();if(checked>0)caption(getString(R.string.source_refreshed,Instant.ofEpochMilli(checked).atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("dd MMM yyyy · HH:mm z",Locale.ENGLISH))));else if(!offline)caption(getString(R.string.source_cached));button(R.string.refresh,this::refresh);});
+        renderEvents();
+    }
+    private void showSourceStatus() {
+        if (sourceStatus != null) sourceStatus.setVisibility(offline ? View.VISIBLE : View.GONE);
     }
     private void filters(){
         card(()->{List<String> ids=new ArrayList<>(),labels=new ArrayList<>();ids.add("all");labels.add(getString(R.string.filter_all_courses));for(CourseData c:app().courses().state().getValue().courses()){ids.add(c.course.id);labels.add(c.course.code);}ids.add("none");labels.add(getString(R.string.no_course));
@@ -46,26 +56,87 @@ public final class ScheduleFragment extends ScreenFragment {
             category.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener(){public void onNothingSelected(AdapterView<?> p){}public void onItemSelected(AdapterView<?> p,View v,int position,long id){String next=kinds[position];if(!Objects.equals(next,model.category())){model.state.set("categoryFilter",next);renderEvents();}}});
         });
     }
-    private void tintFilter(com.google.android.material.button.MaterialButton button,boolean selected){button.setSelected(selected);button.setBackgroundTintList(android.content.res.ColorStateList.valueOf(selected?0xffe3eaf9:0xffffffff));button.setStrokeColor(android.content.res.ColorStateList.valueOf(selected?0xff4568ab:0xffe8e3dc));}
-    private void renderEvents(){if(eventList==null)return;eventList.removeAllViews();LinearLayout parent=content;content=eventList;try{
-        var visible=items.stream().filter(i->edu.xjtlu.csi301.fogmap.logic.schedule.ScheduleFilter.matches(i,model.course(),model.category())).collect(Collectors.toList());
-        if(visible.isEmpty()){label(items.isEmpty()?R.string.empty_schedule:R.string.filter_no_results);if(!"all".equals(model.course())||!"all".equals(model.category()))button(R.string.filter_clear,()->{model.state.set("courseFilter","all");model.state.set("categoryFilter","all");render();});}
-        long now=System.currentTimeMillis();
-        var reference=visible.stream().filter(i->edu.xjtlu.csi301.fogmap.logic.schedule.SchedulePresentation.reference(i,now)).collect(Collectors.toList());
-        for(var item:visible)if(!reference.contains(item))eventCard(item);
-        if(!reference.isEmpty()){
-            LinearLayout parentList=content,body=new LinearLayout(requireContext());body.setOrientation(LinearLayout.VERTICAL);
-            boolean expanded=Boolean.TRUE.equals(model.state.get("referenceExpanded"));
-            String title=getString(R.string.schedule_reference_dates)+" ("+reference.size()+")";
-            var toggle=button(title+(expanded?"  -":"  +"),()->{});
-            toggle.setOnClickListener(v->{boolean open=body.getVisibility()!=View.VISIBLE;body.setVisibility(open?View.VISIBLE:View.GONE);model.state.set("referenceExpanded",open);toggle.setText(title+(open?"  -":"  +"));});
-            parentList.addView(body);content=body;try{caption(getString(R.string.schedule_reference_intro));for(var item:reference)eventCard(item);}finally{content=parentList;}
-            body.setVisibility(expanded?View.VISIBLE:View.GONE);
+    private void renderEvents() {
+        if (eventList == null || plans == null) return;
+        plans.removeAllViews();
+        List<ScheduleData.Item> visible = items.stream()
+                .filter(item -> ScheduleFilter.matches(item, model.course(), model.category()))
+                .sorted(Comparator.comparing(SchedulePresentation::day, Comparator.nullsLast(Comparator.naturalOrder()))
+                        .thenComparing(ScheduleData.Item::time, Comparator.nullsLast(Comparator.naturalOrder()))
+                        .thenComparing(ScheduleData.Item::title, String.CASE_INSENSITIVE_ORDER))
+                .collect(Collectors.toList());
+        long now = System.currentTimeMillis();
+        LocalDate selected = model.selectedDay();
+        LocalDate today = Instant.ofEpochMilli(now).atZone(SchedulePresentation.CALENDAR_ZONE).toLocalDate();
+        Set<LocalDate> activeDays = visible.stream().filter(item -> SchedulePresentation.activeOnCalendar(item, now))
+                .map(SchedulePresentation::day).collect(Collectors.toSet());
+        LinearLayout parent = content;
+        try {
+            content = eventList;
+            if (calendar == null || !calendar.contains(selected)) {
+                eventList.removeAllViews();
+                card(() -> {
+                    calendar = new ScheduleCalendar(requireContext(), selected, day -> {
+                        model.selectDay(day);
+                        renderEvents();
+                    });
+                    content.setPadding(dp(6), dp(4), dp(6), dp(6));
+                    content.addView(calendar.view());
+                });
+            } else {
+                eventList.removeViews(1, eventList.getChildCount() - 1);
+            }
+            calendar.update(selected, today, activeDays);
+            TextView dayHeading = heading(selected.format(DateTimeFormatter.ofPattern("EEE, d MMM", Locale.ENGLISH)));
+            dayHeading.setTextSize(21);
+            dayHeading.setTextIsSelectable(false);
+            var onDay = visible.stream().filter(item -> selected.equals(SchedulePresentation.day(item))).collect(Collectors.toList());
+            if (onDay.isEmpty()) label(R.string.calendar_no_events);
+            else for (var item : onDay) eventCard(item);
+            button(R.string.new_event, () -> { if (requireLogin()) editPersonal(null); });
+
+            content = plans;
+            var upcoming = visible.stream().filter(item -> !SchedulePresentation.reference(item, now))
+                    .filter(item -> !selected.equals(SchedulePresentation.day(item))).collect(Collectors.toList());
+            if (!upcoming.isEmpty()) {
+                heading(getString(R.string.calendar_other_plans)).setTextIsSelectable(false);
+                for (var item : upcoming) eventCard(item);
+            }
+            var reference = visible.stream().filter(item -> SchedulePresentation.reference(item, now))
+                    .filter(item -> !selected.equals(SchedulePresentation.day(item))).collect(Collectors.toList());
+            if (!reference.isEmpty()) {
+                LinearLayout body = new LinearLayout(requireContext());
+                body.setOrientation(LinearLayout.VERTICAL);
+                boolean expanded = Boolean.TRUE.equals(model.state.get("referenceExpanded"));
+                String title = getString(R.string.schedule_reference_dates);
+                var toggle = button(getString(R.string.schedule_reference_toggle, title, reference.size(), expanded ? "−" : "+"), () -> {});
+                toggle.setOnClickListener(view -> {
+                    boolean open = body.getVisibility() != View.VISIBLE;
+                    body.setVisibility(open ? View.VISIBLE : View.GONE);
+                    model.state.set("referenceExpanded", open);
+                    toggle.setText(getString(R.string.schedule_reference_toggle, title, reference.size(), open ? "−" : "+"));
+                });
+                plans.addView(body);
+                content = body;
+                for (var item : reference) eventCard(item);
+                body.setVisibility(expanded ? View.VISIBLE : View.GONE);
+            }
+            if (visible.isEmpty() && (!"all".equals(model.course()) || !"all".equals(model.category()))) {
+                content = plans;
+                button(R.string.filter_clear, () -> {
+                    model.state.set("courseFilter", "all");
+                    model.state.set("categoryFilter", "all");
+                    render();
+                });
+            }
+        } finally {
+            content = parent;
         }
-    }finally{content=parent;}}
+    }
     private void eventCard(ScheduleData.Item item){
         LinearLayout parent=content;
-        card(()->{eventHeader(item);caption(item.courseId()==null?getString(R.string.no_course):item.courseId().toUpperCase(Locale.ROOT)).setTextIsSelectable(false);text(time(item),15).setTextIsSelectable(false);divider();caption(getString(!item.enabledCourse()?R.string.event_historical:item.preference().reminderEnabled?R.string.event_reminder_on:R.string.event_reminder_off)).setTextIsSelectable(false);});
+        card(()->{eventHeader(item);String course = item.courseId() == null ? "" : item.courseId().toUpperCase(Locale.ROOT) + " · ";
+            caption(course + time(item)).setTextIsSelectable(false);});
         View card=parent.getChildAt(parent.getChildCount()-1);card.setClickable(true);card.setFocusable(true);card.setOnClickListener(v->{Bundle b=new Bundle();b.putString("eventId",item.id());go(R.id.schedule,b);});
     }
     private void eventHeader(ScheduleData.Item item){
@@ -82,8 +153,8 @@ public final class ScheduleFragment extends ScreenFragment {
         if(item.courseId()!=null)button(R.string.enter_learning,()->go(R.id.study,scope(item.courseId(),null,null)));
         if(app().session().token().uid()==null){button(R.string.sign_in,()->requireLogin());return;}
         if(item.preference().conflict){label(R.string.conflict_time);button(R.string.use_source,()->{item.preference().hasTimeOverride=false;item.preference().conflict=false;savePreference(item);});button(R.string.keep_override,()->{item.preference().conflict=false;savePreference(item);});}
-        if(!app().alarms().permitted()&&Build.VERSION.SDK_INT>=33)button(R.string.notification_permission,()->permission.launch(Manifest.permission.POST_NOTIFICATIONS));
-        button(R.string.reminder,()->new MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.reminder).setItems(new String[]{getString(R.string.reminder_off),getString(R.string.lead_15),getString(R.string.lead_60),getString(R.string.lead_1440)},(d,index)->{item.preference().reminderEnabled=index!=0;item.preference().leadMinutes=new int[]{0,15,60,1440}[index];savePreference(item);}).show());
+        if(item.enabledCourse()&&!app().alarms().permitted()&&Build.VERSION.SDK_INT>=33)button(R.string.notification_permission,()->permission.launch(Manifest.permission.POST_NOTIFICATIONS));
+        if(item.enabledCourse())button(item.preference().reminderEnabled ? R.string.event_reminder_on : R.string.event_reminder_off,()->new MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.reminder).setItems(new String[]{getString(R.string.reminder_off),getString(R.string.lead_15),getString(R.string.lead_60),getString(R.string.lead_1440)},(d,index)->{item.preference().reminderEnabled=index!=0;item.preference().leadMinutes=new int[]{0,15,60,1440}[index];savePreference(item);}).show());
         button(R.string.complete,()->setStatus(item,"completed"));button(R.string.cancel_event,()->setStatus(item,"cancelled"));
         if(item.personal()){
             button(R.string.edit,()->app().local().run(app().session().token(),db->db.dao().record("personalEvent",item.id()),record->{if(binding!=null&&record!=null)editPersonal(app().local().gson.fromJson(record.payload,ScheduleData.PersonalEvent.class));},this::error));
@@ -99,8 +170,8 @@ public final class ScheduleFragment extends ScreenFragment {
         LinearLayout old=content,form=new LinearLayout(requireContext());form.setOrientation(LinearLayout.VERTICAL);form.setPadding(dp(16),0,dp(16),0);content=form;TextInputEditText title=input(R.string.title,event.title,false),note=input(R.string.note,event.note,true);
         List<CourseData> courses=app().courses().state().getValue().courses();List<String> labels=new ArrayList<>();labels.add(getString(R.string.no_course));courses.forEach(c->labels.add(c.course.code));Spinner course=new Spinner(requireContext());course.setAdapter(new ArrayAdapter<>(requireContext(),android.R.layout.simple_spinner_dropdown_item,labels));for(int i=0;i<courses.size();i++)if(Objects.equals(courses.get(i).course.id,event.courseId))course.setSelection(i+1);form.addView(course);
         TextView when=text(event.startAt==null?getString(R.string.no_time):Instant.ofEpochMilli(event.startAt).atZone(ZoneId.of(event.zoneId)).toString(),16);
-        button(R.string.set_time,()->pickTime(event.startAt,value->{event.startAt=value;when.setText(Instant.ofEpochMilli(value).atZone(ZoneId.of(event.zoneId)).toString());}));button(R.string.clear_time,()->{event.startAt=null;when.setText(R.string.no_time);});content=old;
-        ScrollView scroll=new ScrollView(requireContext());scroll.addView(form);var dialog=new MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.new_event).setView(scroll).setPositiveButton(R.string.save,null).setNegativeButton(R.string.cancel,null).create();dialog.setOnShowListener(v->dialog.getButton(-1).setOnClickListener(w->{event.title=title.getText().toString().trim();event.note=note.getText().toString();if(event.title.isEmpty()){title.setError(getString(R.string.required_title));return;}int index=course.getSelectedItemPosition();event.courseId=index==0?null:courses.get(index-1).course.id;event.courseVersionId=index==0?null:courses.get(index-1).course.courseVersionId;event.revision++;event.updatedAt=System.currentTimeMillis();app().local().run(app().session().token(),db->{db.dao().putRecord(new LocalRecord("personalEvent",event.id,app().local().gson.toJson(event)));return true;},ok->{dialog.dismiss();app().alarms().reconcile();load();},this::error);}));dialog.show();
+        button(R.string.set_time,()->pickTime(event.startAt == null ? model.selectedDay().atTime(LocalTime.now(SchedulePresentation.CALENDAR_ZONE)).atZone(SchedulePresentation.CALENDAR_ZONE).toInstant().toEpochMilli() : event.startAt,value->{event.startAt=value;when.setText(Instant.ofEpochMilli(value).atZone(ZoneId.of(event.zoneId)).toString());}));button(R.string.clear_time,()->{event.startAt=null;when.setText(R.string.no_time);});content=old;
+        ScrollView scroll=new ScrollView(requireContext());scroll.addView(form);var dialog=new MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.new_event).setView(scroll).setPositiveButton(R.string.save,null).setNegativeButton(R.string.cancel,null).create();dialog.setOnShowListener(v->dialog.getButton(-1).setOnClickListener(w->{event.title=title.getText().toString().trim();event.note=note.getText().toString();if(event.title.isEmpty()){title.setError(getString(R.string.required_title));return;}int index=course.getSelectedItemPosition();event.courseId=index==0?null:courses.get(index-1).course.id;event.courseVersionId=index==0?null:courses.get(index-1).course.courseVersionId;event.revision++;event.updatedAt=System.currentTimeMillis();app().local().run(app().session().token(),db->{db.dao().putRecord(new LocalRecord("personalEvent",event.id,app().local().gson.toJson(event)));return true;},ok->{dialog.dismiss();if(existing==null&&event.startAt!=null)model.selectDay(Instant.ofEpochMilli(event.startAt).atZone(SchedulePresentation.CALENDAR_ZONE).toLocalDate());app().alarms().reconcile();load();},this::error);}));dialog.show();
     }
-    private void pickTime(Long initial,Consumer<Long> chosen){ZonedDateTime now=(initial==null?Instant.now():Instant.ofEpochMilli(initial)).atZone(ZoneId.of("Asia/Shanghai"));new DatePickerDialog(requireContext(),(date,y,m,d)->new TimePickerDialog(requireContext(),(clock,h,min)->chosen.accept(ZonedDateTime.of(y,m+1,d,h,min,0,0,ZoneId.of("Asia/Shanghai")).toInstant().toEpochMilli()),now.getHour(),now.getMinute(),true).show(),now.getYear(),now.getMonthValue()-1,now.getDayOfMonth()).show();}
+    private void pickTime(Long initial,Consumer<Long> chosen){ZonedDateTime now=(initial==null?Instant.now():Instant.ofEpochMilli(initial)).atZone(SchedulePresentation.CALENDAR_ZONE);new DatePickerDialog(requireContext(),(date,y,m,d)->new TimePickerDialog(requireContext(),(clock,h,min)->chosen.accept(ZonedDateTime.of(y,m+1,d,h,min,0,0,SchedulePresentation.CALENDAR_ZONE).toInstant().toEpochMilli()),now.getHour(),now.getMinute(),true).show(),now.getYear(),now.getMonthValue()-1,now.getDayOfMonth()).show();}
 }

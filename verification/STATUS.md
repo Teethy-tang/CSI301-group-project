@@ -172,3 +172,13 @@ Gradle Wrapper 的 assembleDebug、assembleDebugAndroidTest、testDebugUnitTest 
 AIP304 接入 11 份课件、91 个核心知识点和 111 条关系，分别绑定课件原文物理页。两份原文均为 Lecture 8，应用用 8A 和 8B 区分。未收到正文标为 Lecture 7 或 9 的课件，因此地图不推断其编号。保留已有内容 ID，独立人工复核仍待完成。
 
 课程校验通过，两门课共 196 个节点，资料哈希、引用页码和前置关系无环检查通过。Gradle 构建、21 项单元测试和 Lint 通过。API 37 模拟器的 9 项 LearningFlowTest／LayoutFlowTest 通过，包含 8A／8B 关系查看、8B 讲次跳转及全量知识图到 Lecture 12 LSTM 物理第 71 页。
+
+## 月历与图谱交互（2026-12-02）
+
+基于 `f95e361`。Schedule 顶部显示月历和选中日事项，绿色圆点标记活动事项。下方保留新增、筛选及按日排列的计划和参考日期。断网时显示可用来源状态。关联课程仅用于归类个人事项，活动个人事项可独立设置提醒。
+
+课程图谱首点突出选中节点与直接连线，邻居用浅绿色，其他节点淡化。再次点选或使用打开按钮进入详情。连线可打开对应关系和解释，全屏提供列表入口。减少常驻提示，功能页和图谱的校园照片透明度降低，保留两门课的浅蓝与浅杏配色。
+
+`python tools/validate_content.py` 校验两门课合计 196 个知识点及 PDF 哈希、引用物理页码。Gradle Wrapper 的 `assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug --offline` 通过。22 项单元测试通过，Lint 0 错误、37 条警告。
+
+API 36 模拟器在断网时通过 10 项界面、学习与存储测试，并以 320 dp 宽度复跑 1 项日程测试。使用本机 Firebase Auth/Firestore 模拟器另通过 2 项设备测试，确认关联参考课程的个人事项显示活动标记、发出后台通知并在完成后取消通知。目视检查了月历、320 dp 月历、知识点聚焦、全屏讲次聚焦及关系弹窗。本轮设备验证覆盖 API 36，未连接生产 Firebase。

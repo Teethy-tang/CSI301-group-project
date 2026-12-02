@@ -24,6 +24,7 @@ import edu.xjtlu.csi301.fogmap.logic.search.SearchEngine;
 import edu.xjtlu.csi301.fogmap.ui.ScreenFragment;
 import edu.xjtlu.csi301.fogmap.ui.graph.ConceptOverview;
 import edu.xjtlu.csi301.fogmap.ui.graph.GraphView;
+import edu.xjtlu.csi301.fogmap.ui.graph.GraphExploration;
 import edu.xjtlu.csi301.fogmap.ui.graph.GraphItemPicker;
 import edu.xjtlu.csi301.fogmap.ui.graph.LectureGraph;
 import java.time.LocalDate;
@@ -67,11 +68,10 @@ public final class StudyFragment extends ScreenFragment {
         String title = node != null ? node.title : lecture != null
                 ? getString(R.string.lecture_format, lecture.numberLabel(), lecture.title)
                 : getString(R.string.graph_detail_scope, data.course.code, data.course.name);
-        int subtitle = courseLanding ? 0
-                : node != null ? R.string.style_concept_intro : R.string.discovery_course_intro;
-        featureHeader(title, subtitle, warmCourseAccent(data));
+        featureHeader(title, 0, warmCourseAccent(data));
         if (!courseLanding) {
-            caption(data.course.code+" · "+getString(demo ? R.string.demo : R.string.reference));
+            String scope = node == null && lecture == null ? "" : data.course.code + " · ";
+            caption(scope + getString(demo ? R.string.demo : R.string.reference));
         } else if (demo) {
             caption(getString(R.string.demo));
         }
@@ -152,16 +152,15 @@ public final class StudyFragment extends ScreenFragment {
     }
     private void showConceptOverview(){
         section(R.string.course_knowledge_map);
-        caption(getString(R.string.concept_map_hint));
         ConceptOverview overview=new ConceptOverview(data);
         if(overview.nodes().isEmpty()){label(R.string.missing_content);return;}
         conceptGraph=new GraphView(requireContext());
         conceptGraph.setMinimumHeight(0);
         conceptGraph.setId(R.id.concept_map);
         overview.render(conceptGraph);
-        conceptGraph.setOnSelect(this::openNode);
         attachGraph(conceptGraph,240,"conceptViewport");
-        button(R.string.fit_full_map,conceptGraph::animateFocus);
+        exploreGraph(conceptGraph, this::openNode);
+        GraphExploration.connectConcepts(conceptGraph, data);
         actions(new int[]{R.string.fullscreen_concept_map,R.string.browse_concepts},()->{
             Bundle args=scope(data.course.id,null,null);
             args.putBoolean("conceptOverview",true);
@@ -177,16 +176,16 @@ public final class StudyFragment extends ScreenFragment {
     }
     private void showLectureGraph(){
         section(R.string.lecture_map_title);
-        caption(getString(R.string.structure_hint));
         LectureGraph lectures=new LectureGraph(requireContext(),data);
         graph=new GraphView(requireContext());
         graph.setId(R.id.lecture_map);
         lectures.render(graph,lectures.items());
-        graph.setOnSelect(id->go(R.id.study,scope(data.course.id,id,null)));
         int screenHeight=getResources().getConfiguration().screenHeightDp;
         attachGraph(graph,Math.min(440,Math.max(260,screenHeight-180)),"viewport");
+        exploreGraph(graph, id -> go(R.id.study, scope(data.course.id, id, null)));
         graphControls();
         if(lectures.hasConnections())button(R.string.lecture_connections,lectures::browseConnections);
+        graphGuide();
     }
     private void searchBox(CourseData.Lecture lecture){
         TextInputEditText input=input(R.string.search_short,model.query(),false);input.setId(R.id.search_input);
@@ -354,13 +353,19 @@ public final class StudyFragment extends ScreenFragment {
         else rows(data.nodes.stream().filter(n->n.lectureId.equals(lecture.id)).map(this::nodeRow).collect(Collectors.toList()));
     }
     private Row nodeRow(CourseData.Node n){CourseData.Lecture l=data.lecture(n.lectureId);return new Row(n.title,n.summary,getString(R.string.lecture_format,l.numberLabel(),l.title),()->openNode(n.id));}
-    private void openNode(String id){CourseData.Node n=data.node(id);if(n!=null)go(R.id.study,scope(data.course.id,n.lectureId,n.id));}
+    private void openNode(String id){CourseData.Node n=data.node(id);if(n!=null&&!id.equals(arg("nodeId")))go(R.id.study,scope(data.course.id,n.lectureId,n.id));}
     private void renderNode(CourseData.Node n){
-        text(getString(R.string.lecture_format,data.lecture(n.lectureId).numberLabel(),data.lecture(n.lectureId).title),14);
+        text(getString(R.string.lecture_format,data.lecture(n.lectureId).numberLabel(),data.lecture(n.lectureId).title),15).setTextIsSelectable(false);
         List<GraphRules.Link> links=links();Set<String> neighbourhood=GraphRules.neighbours(n.id,links,model.depth());
         List<CourseData.Node> nodes=data.nodes.stream().filter(i->neighbourhood.contains(i.id)).collect(Collectors.toList());
         showNodes(nodes,n.id);
-        actions(new int[]{R.string.fit_full_map,R.string.expand,R.string.collapse},graph::animateFocus,()->{model.state.set("depth",model.depth()+1);model.state.remove("viewport");render();},()->{model.state.set("depth",1);model.state.remove("viewport");render();});
+        int depth = model.depth();
+        if (depth == 1) {
+            actions(new int[]{R.string.fit_full_map,R.string.expand},graph::animateFocus,()->changeDepth(depth+1));
+        } else {
+            actions(new int[]{R.string.fit_full_map,R.string.expand,R.string.collapse},graph::animateFocus,
+                    ()->changeDepth(depth+1),()->changeDepth(1));
+        }
         graphGuide();
         card(()->{section(R.string.explanation);text(n.explanation,16);if(!n.examples.isEmpty()){divider();section(R.string.examples);for(String example:n.examples)text(example,15);}button(R.string.view_source,()->chooseSources(n.sources));});
         disclosure(R.string.explanation_source,()->caption(getString(R.string.editorial)));
@@ -376,6 +381,11 @@ public final class StudyFragment extends ScreenFragment {
         learningPanel=new LinearLayout(requireContext());learningPanel.setOrientation(LinearLayout.VERTICAL);content.addView(learningPanel);learningControls(n);
         button(R.string.feedback,()->{Bundle b=scope(data.course.id,n.lectureId,n.id);b.putString("targetKind","preset_node");b.putString("targetId",n.id);b.putString("courseVersionId",data.course.courseVersionId);go(R.id.feedback,b);});
     }
+    private void changeDepth(int depth) {
+        model.state.set("depth", depth);
+        model.state.remove("viewport");
+        render();
+    }
     private void learningControls(CourseData.Node n){
         LinearLayout panel=learningPanel;panel.removeAllViews();if(account==null||account.uid()==null){LinearLayout old=content;content=panel;button(R.string.sign_in,()->go(R.id.auth,null));content=old;return;}
         AccountSession.Token t=account;app().local().run(t,db->db.dao().record("learningState",n.id),row->{if(binding==null||learningPanel!=panel)return;ScheduleData.LearningState state=row==null?new ScheduleData.LearningState():app().local().gson.fromJson(row.payload,ScheduleData.LearningState.class);state.ownerUid=t.uid();state.courseVersionId=data.course.courseVersionId;state.targetId=n.id;
@@ -390,9 +400,15 @@ public final class StudyFragment extends ScreenFragment {
     private void showGraph(List<GraphView.Item> items,List<GraphRules.Link> links,java.util.function.Consumer<String> action){
         graph=new GraphView(requireContext());
         graph.setGraph(items,links,false);
-        graph.setOnSelect(action);
         attachGraph(graph,arg("nodeId")==null?280:220,"viewport");
+        exploreGraph(graph, action);
+        GraphExploration.connectConcepts(graph, data);
         graphControls();
+    }
+    private void exploreGraph(GraphView current, java.util.function.Consumer<String> action) {
+        var focused = button("", () -> {});
+        focused.setVisibility(View.GONE);
+        GraphExploration.configure(current, focused, action, true);
     }
     private void attachGraph(GraphView current,int height,String viewportKey){
         content.addView(current,new LinearLayout.LayoutParams(-1,dp(height)));
@@ -403,7 +419,6 @@ public final class StudyFragment extends ScreenFragment {
     }
     private void graphControls(){
         GraphView current=graph;
-        if(arg("nodeId")==null)button(R.string.fit_full_map,current::animateFocus);
         button(R.string.fullscreen_graph,()->{
             Bundle args=scope(data.course.id,arg("lectureId"),arg("nodeId"));
             args.putInt("depth",model.depth());

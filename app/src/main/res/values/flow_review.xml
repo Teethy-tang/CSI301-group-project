@@ -4,7 +4,6 @@
     <string name="local_storage_details">About local storage</string>
     <string name="profile_permission_error">Your profile update was denied. Your edits are preserved. Please contact support if this continues.</string>
     <string name="schedule_reference_dates">Past and reference dates</string>
-    <string name="schedule_reference_intro">These dates are kept for reference. They are separate from your current plans.</string>
     <string name="event_reference">Reference</string>
     <string name="event_past">Past</string>
     <string name="profile_waiting">Still waiting for the server. You can close this dialog and check your profile later. Saving is not yet confirmed.</string>

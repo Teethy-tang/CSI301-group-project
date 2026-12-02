@@ -23,12 +23,24 @@ public final class GraphView extends View {
     }
     public interface PositionListener {void moved(String id,float x,float y);}
     private List<Item> items=List.of();private List<GraphRules.Link> links=List.of();
+    private final DashPathEffect relatedLine = new DashPathEffect(new float[]{6, 5}, 0);
+    private final DashPathEffect learningLine = new DashPathEffect(new float[]{12, 4, 2, 4}, 0);
+    private final Rect clip = new Rect();
+    private final RectF nodeBounds = new RectF();
     private final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);
     private final TextPaint textPaint=new TextPaint(Paint.ANTI_ALIAS_FLAG);
     private final ScaleGestureDetector detector;
     private float zoom=1,panX=14,panY=14,lastX,lastY,downX,downY;
     private ValueAnimator viewportAnimator;
     private float targetZoom;
+    private static final int FOCUS_BLUE = 0xff365c98;
+    private static final int NEIGHBOUR_SURFACE = 0xffdcedeb;
+    private static final int NEIGHBOUR_STROKE = 0xff48857d;
+    private static final int MUTED_TEXT = 0xff526376;
+    private String highlighted;
+    private final Set<String> adjacent = new HashSet<>();
+    private Consumer<Item> onFocusChanged;
+    private boolean embedded, horizontalGesture;
     private String selected;private Item dragged;private boolean editing,moved,scaled;
     private Consumer<String> onSelect;private PositionListener onPosition;
     private Consumer<GraphRules.Link> onLinkSelect;
@@ -142,9 +154,41 @@ public final class GraphView extends View {
         knowledgeGroupByNode.clear();
         courseLabels.clear();
         for(Item item:items)itemsById.put(item.id,item);
+        highlight(itemsById.get(highlighted));
     }
     public void setSelected(String id){selected=id;invalidate();}
     public void setOnSelect(Consumer<String> select){onSelect=select;}
+    public void explore(Consumer<String> open, Consumer<Item> focusChanged, boolean embedded) {
+        this.embedded = embedded;
+        onSelect = open;
+        onFocusChanged = focusChanged;
+    }
+    private void highlight(Item item) {
+        highlighted = item == null ? null : item.id;
+        adjacent.clear();
+        if (highlighted != null) for (GraphRules.Link link : links) {
+            if (highlighted.equals(link.from())) adjacent.add(link.to());
+            if (highlighted.equals(link.to())) adjacent.add(link.from());
+        }
+        if (onFocusChanged != null) onFocusChanged.accept(item);
+        invalidate();
+    }
+    private boolean incident(GraphRules.Link link) {
+        return highlighted != null && (highlighted.equals(link.from()) || highlighted.equals(link.to()));
+    }
+    private boolean active(Item item) { return item.id.equals(highlighted == null ? selected : highlighted); }
+    private boolean muted(Item item) { return highlighted != null && !active(item) && !adjacent.contains(item.id); }
+    private int nodeFill(Item item) {
+        if (active(item)) return FOCUS_BLUE;
+        if (adjacent.contains(item.id)) return NEIGHBOUR_SURFACE;
+        return muted(item) ? 0xfff2f5f8 : Color.WHITE;
+    }
+    private int nodeStroke(Item item, int normal) {
+        if (active(item)) return 0xff173d72;
+        if (adjacent.contains(item.id)) return NEIGHBOUR_STROKE;
+        return muted(item) ? 0xffc6d0df : normal;
+    }
+    private int nodeText(Item item) { return active(item) ? Color.WHITE : muted(item) ? MUTED_TEXT : 0xff263449; }
     public void setOnLinkSelect(Consumer<GraphRules.Link> select){onLinkSelect=select;}
     public void setEditing(boolean value,PositionListener listener){editing=value;onPosition=listener;}
     public void focus(){fitToGraph(false);}
@@ -222,6 +266,7 @@ public final class GraphView extends View {
     private float minimumZoom(){return knowledgeGroups.isEmpty()?.3f:.1f;}
     public Bundle viewport(){
         Bundle b=new Bundle();
+        b.putString("highlighted", highlighted);
         b.putFloat("zoom",zoom);b.putFloat("x",panX);b.putFloat("y",panY);
         if(lectureGraph||conceptOverview){
             b.putFloat("width",getWidth()/density);
@@ -232,6 +277,7 @@ public final class GraphView extends View {
     public void viewport(Bundle b){
         if(b==null)return;
         stopViewportAnimation();
+        if (onFocusChanged != null) highlight(itemsById.get(b.getString("highlighted")));
         zoom=b.getFloat("zoom",1);panX=b.getFloat("x",14);panY=b.getFloat("y",14);
         if((lectureGraph||conceptOverview)&&b.containsKey("width")&&getWidth()>0&&getHeight()>0){
             panX+=(getWidth()/density-b.getFloat("width"))/2;
@@ -242,29 +288,49 @@ public final class GraphView extends View {
     @Override protected void onDraw(Canvas canvas){super.onDraw(canvas);canvas.save();canvas.scale(density,density);canvas.translate(panX,panY);canvas.scale(zoom,zoom);
         if(lectureGraph){drawLectureGraph(canvas);canvas.restore();return;}
         drawKnowledgeGroups(canvas);
-        paint.setStrokeWidth(1.6f);
-        for(GraphRules.Link link:links){Item a=itemsById.get(link.from()),b=itemsById.get(link.to());if(a==null||b==null)continue;
-            boolean differentGroups=!Objects.equals(knowledgeGroupByNode.get(link.from()),knowledgeGroupByNode.get(link.to()));
-            paint.setStyle(Paint.Style.STROKE);paint.setColor(differentGroups?0x88647996:0xff647996);paint.setPathEffect("related".equals(link.type())?new DashPathEffect(new float[]{6,5},0):"learning_order".equals(link.type())?new DashPathEffect(new float[]{12,4,2,4},0):null);
-            float ax=a.x+nodeWidth/2,ay=a.y+nodeHeight/2,bx=b.x+nodeWidth/2,by=b.y+nodeHeight/2;
-            float dx=bx-ax,dy=by-ay;float r=1/Math.max(Math.abs(dx)/(nodeWidth/2),Math.abs(dy)/(nodeHeight/2));float ex=bx-dx*r,ey=by-dy*r;
-            canvas.drawLine(ax,ay,ex,ey,paint);
-            if(!"related".equals(link.type())) {paint.setPathEffect(null);double angle=Math.atan2(dy,dx);canvas.drawLine(ex,ey,ex-(float)Math.cos(angle-.5)*10,ey-(float)Math.sin(angle-.5)*10,paint);canvas.drawLine(ex,ey,ex-(float)Math.cos(angle+.5)*10,ey-(float)Math.sin(angle+.5)*10,paint);}
-        }
+        drawConceptLinks(canvas, false);
+        if (highlighted != null) drawConceptLinks(canvas, true);
         paint.setPathEffect(null);
-        Rect clip=canvas.getClipBounds();
-        RectF bounds=new RectF();
-        for(Item i:items){boolean active=i.id.equals(selected);bounds.set(i.x,i.y,i.x+nodeWidth,i.y+nodeHeight);
+        paint.setStrokeWidth(1.6f);
+        canvas.getClipBounds(clip);
+        RectF bounds = nodeBounds;
+        for(Item i:items){bounds.set(i.x,i.y,i.x+nodeWidth,i.y+nodeHeight);
             if(bounds.right<clip.left||bounds.left>clip.right||bounds.bottom<clip.top||bounds.top>clip.bottom)continue;
-            paint.setStyle(Paint.Style.FILL);paint.setColor(active?0xff4568ab:0xffffffff);canvas.drawRoundRect(bounds,cornerRadius,cornerRadius,paint);paint.setStyle(Paint.Style.STROKE);paint.setColor(active?0xff173d72:0xffbec9da);canvas.drawRoundRect(bounds,cornerRadius,cornerRadius,paint);
-            textPaint.setColor(active?Color.WHITE:0xff263449);textPaint.setTextSize((conceptOverview?13:14)*getResources().getConfiguration().fontScale);textPaint.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));
+            paint.setStyle(Paint.Style.FILL);paint.setColor(nodeFill(i));canvas.drawRoundRect(bounds,cornerRadius,cornerRadius,paint);paint.setStyle(Paint.Style.STROKE);paint.setColor(nodeStroke(i, 0xffbec9da));canvas.drawRoundRect(bounds,cornerRadius,cornerRadius,paint);
+            textPaint.setColor(nodeText(i));textPaint.setTextSize((conceptOverview?13:14)*getResources().getConfiguration().fontScale);textPaint.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));
             String title=conceptOverview?i.topic:i.title;
             int padding=conceptOverview?5:10;
             int textWidth=(int)nodeWidth-2*padding;
-            StaticLayout layout=knowledgeGroups.isEmpty()?nodeLabel(title,textPaint,textWidth)
+            StaticLayout layout=knowledgeGroups.isEmpty() || active(i) || muted(i)?nodeLabel(title,textPaint,textWidth)
                     :courseLabels.computeIfAbsent(i.id,ignored->nodeLabel(title,new TextPaint(textPaint),textWidth));
             canvas.save();canvas.translate(i.x+padding,i.y+(nodeHeight-layout.getHeight())/2);layout.draw(canvas);canvas.restore();
         }canvas.restore();
+    }
+    private void drawConceptLinks(Canvas canvas, boolean focusedPass) {
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(focusedPass ? Math.max(2.3f, 1.8f/zoom) : 1.6f);
+        for (GraphRules.Link link : links) {
+            if (incident(link) != focusedPass) continue;
+            Item from = itemsById.get(link.from()), to = itemsById.get(link.to());
+            if (from == null || to == null) continue;
+            boolean crossGroup = !Objects.equals(knowledgeGroupByNode.get(link.from()), knowledgeGroupByNode.get(link.to()));
+            int normalColor = crossGroup ? 0x88647996 : 0xff647996;
+            paint.setColor(highlighted == null ? normalColor : focusedPass ? FOCUS_BLUE : 0x58647996);
+            boolean related = "related".equals(link.type());
+            paint.setPathEffect(related ? relatedLine : "learning_order".equals(link.type()) ? learningLine : null);
+            float startX = from.x+nodeWidth/2, startY = from.y+nodeHeight/2;
+            float dx = to.x-from.x, dy = to.y-from.y;
+            if (dx == 0 && dy == 0) continue;
+            float inset = 1/Math.max(Math.abs(dx)/(nodeWidth/2), Math.abs(dy)/(nodeHeight/2));
+            float endX = startX+dx*(1-inset), endY = startY+dy*(1-inset);
+            canvas.drawLine(startX, startY, endX, endY, paint);
+            if (!related) {
+                paint.setPathEffect(null);
+                double angle = Math.atan2(dy, dx);
+                canvas.drawLine(endX,endY,endX-(float)Math.cos(angle-.5)*10,endY-(float)Math.sin(angle-.5)*10,paint);
+                canvas.drawLine(endX,endY,endX-(float)Math.cos(angle+.5)*10,endY-(float)Math.sin(angle+.5)*10,paint);
+            }
+        }
     }
     private StaticLayout nodeLabel(String title,TextPaint paint,int width){
         return StaticLayout.Builder.obtain(title,0,title.length(),paint,width)
@@ -289,29 +355,23 @@ public final class GraphView extends View {
         float fontScale=getResources().getConfiguration().fontScale;
         paint.setPathEffect(null);
         paint.setStyle(Paint.Style.STROKE);
+        drawLectureLinks(canvas, false);
+        if (highlighted != null) drawLectureLinks(canvas, true);
         paint.setStrokeWidth(Math.max(2,1.15f/zoom));
-        for(GraphRules.Link link:links){
-            Item from=itemsById.get(link.from()),to=itemsById.get(link.to());
-            if(from==null||to==null)continue;
-            paint.setColor(link.from().equals(selected)||link.to().equals(selected)?0xff527fba:0xff8ba1c0);
-            canvas.drawLine(from.x+LECTURE_WIDTH/2,from.y+LECTURE_CENTER_Y,
-                    to.x+LECTURE_WIDTH/2,to.y+LECTURE_CENTER_Y,paint);
-        }
         for(Item item:items){
             float x=item.x+LECTURE_WIDTH/2,y=item.y+LECTURE_CENTER_Y;
-            boolean active=item.id.equals(selected);
             paint.setStyle(Paint.Style.FILL);
-            paint.setColor(active?0xff4568ab:Color.WHITE);
+            paint.setColor(nodeFill(item));
             canvas.drawCircle(x,y,radius,paint);
             paint.setStyle(Paint.Style.STROKE);
-            paint.setColor(active?0xff173d72:0xff7891b3);
+            paint.setColor(nodeStroke(item, 0xff7891b3));
             canvas.drawCircle(x,y,radius,paint);
             textPaint.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));
             textPaint.setTextSize(Math.max(16,11/zoom)*fontScale);
-            textPaint.setColor(active?Color.WHITE:0xff263449);
+            textPaint.setColor(nodeText(item));
             canvas.drawText(item.badge,x-textPaint.measureText(item.badge)/2,
                     y-(textPaint.ascent()+textPaint.descent())/2,textPaint);
-            textPaint.setColor(0xff263449);
+            textPaint.setColor(muted(item) ? MUTED_TEXT : 0xff263449);
             textPaint.setTextSize(Math.max(16,10/zoom)*fontScale);
             StaticLayout topic=StaticLayout.Builder.obtain(item.topic,0,item.topic.length(),textPaint,(int)(LECTURE_WIDTH+2*LECTURE_LABEL_MARGIN))
                     .setAlignment(Layout.Alignment.ALIGN_CENTER).setIncludePad(false)
@@ -320,6 +380,18 @@ public final class GraphView extends View {
             canvas.translate(item.x-LECTURE_LABEL_MARGIN,labelAbove(item)?y-radius-6-topic.getHeight():y+radius+6);
             topic.draw(canvas);
             canvas.restore();
+        }
+    }
+    private void drawLectureLinks(Canvas canvas, boolean focusedPass) {
+        paint.setStrokeWidth(Math.max(2, (focusedPass ? 2.1f : 1.15f)/zoom));
+        for (GraphRules.Link link : links) {
+            if (incident(link) != focusedPass) continue;
+            Item from = itemsById.get(link.from()), to = itemsById.get(link.to());
+            if (from == null || to == null) continue;
+            int normal = link.from().equals(selected) || link.to().equals(selected) ? 0xff527fba : 0xff8ba1c0;
+            paint.setColor(highlighted == null ? normal : focusedPass ? FOCUS_BLUE : 0x688ba1c0);
+            canvas.drawLine(from.x+LECTURE_WIDTH/2, from.y+LECTURE_CENTER_Y,
+                    to.x+LECTURE_WIDTH/2, to.y+LECTURE_CENTER_Y, paint);
         }
     }
     private float lectureRadius(){
@@ -344,30 +416,90 @@ public final class GraphView extends View {
         }
         return null;
     }
-    private void selectLectureConnection(float x,float y){
-        if(!lectureGraph||onLinkSelect==null)return;
-        float gx=(x/density-panX)/zoom,gy=(y/density-panY)/zoom;
-        float closest=16/zoom;
-        GraphRules.Link selectedLink=null;
-        for(GraphRules.Link link:links){
-            Item from=itemsById.get(link.from()),to=itemsById.get(link.to());
-            float dx=to.x-from.x,dy=to.y-from.y;
-            float startX=from.x+LECTURE_WIDTH/2,startY=from.y+LECTURE_CENTER_Y;
-            float fraction=Math.max(0,Math.min(1,((gx-startX)*dx+(gy-startY)*dy)/(dx*dx+dy*dy)));
-            float distance=(float)Math.hypot(gx-startX-fraction*dx,gy-startY-fraction*dy);
-            if(distance<closest){closest=distance;selectedLink=link;}
+    private boolean selectConnection(float x,float y) {
+        if (onLinkSelect == null) return false;
+        float gx = (x/density-panX)/zoom, gy = (y/density-panY)/zoom;
+        float closest = (lectureGraph ? 16 : 12)/zoom;
+        GraphRules.Link nearest = null;
+        for (GraphRules.Link link : links) {
+            Item from = itemsById.get(link.from()), to = itemsById.get(link.to());
+            if (from == null || to == null) continue;
+            float dx = to.x-from.x, dy = to.y-from.y;
+            if (dx == 0 && dy == 0) continue;
+            float startX = from.x+(lectureGraph ? LECTURE_WIDTH : nodeWidth)/2;
+            float startY = from.y+(lectureGraph ? LECTURE_CENTER_Y : nodeHeight/2);
+            float fraction = Math.max(0, Math.min(1, ((gx-startX)*dx+(gy-startY)*dy)/(dx*dx+dy*dy)));
+            float distance = (float)Math.hypot(gx-startX-fraction*dx, gy-startY-fraction*dy);
+            if (distance < closest || (distance == closest && incident(link))) {
+                closest = distance;
+                nearest = link;
+            }
         }
-        if(selectedLink!=null)onLinkSelect.accept(selectedLink);
+        if (nearest == null) return false;
+        onLinkSelect.accept(nearest);
+        return true;
     }
-    @Override public boolean onTouchEvent(android.view.MotionEvent e){
-        if(e.getActionMasked()==MotionEvent.ACTION_DOWN)stopViewportAnimation();
-        detector.onTouchEvent(e);
-        switch(e.getActionMasked()){
-            case MotionEvent.ACTION_DOWN -> {getParent().requestDisallowInterceptTouchEvent(true);lastX=downX=e.getX();lastY=downY=e.getY();dragged=editing?hit(e.getX(),e.getY()):null;moved=false;scaled=false;return true;}
-            case MotionEvent.ACTION_MOVE -> {if(Math.hypot(e.getX()-downX,e.getY()-downY)>8*density)moved=true;if(!detector.isInProgress()&&e.getPointerCount()==1){float dx=(e.getX()-lastX)/density,dy=(e.getY()-lastY)/density;if(dragged!=null){dragged.x+=dx/zoom;dragged.y+=dy/zoom;}else{panX+=dx;panY+=dy;}invalidate();}lastX=e.getX();lastY=e.getY();return true;}
-            case MotionEvent.ACTION_UP -> {if(dragged!=null&&moved&&onPosition!=null)onPosition.moved(dragged.id,dragged.x,dragged.y);if(!moved&&!scaled){Item i=hit(e.getX(),e.getY());if(i!=null&&onSelect!=null)onSelect.accept(i.id);else if(i==null)selectLectureConnection(e.getX(),e.getY());performClick();}dragged=null;getParent().requestDisallowInterceptTouchEvent(false);return true;}
-            case MotionEvent.ACTION_CANCEL -> {dragged=null;getParent().requestDisallowInterceptTouchEvent(false);return true;}
-        }return true;
+
+    @Override public boolean onTouchEvent(MotionEvent event) {
+        int action = event.getActionMasked();
+        if (action == MotionEvent.ACTION_DOWN) stopViewportAnimation();
+        detector.onTouchEvent(event);
+        switch (action) {
+            case MotionEvent.ACTION_DOWN -> {
+                if (!embedded) getParent().requestDisallowInterceptTouchEvent(true);
+                lastX = downX = event.getX();
+                lastY = downY = event.getY();
+                dragged = editing ? hit(downX, downY) : null;
+                moved = scaled = horizontalGesture = false;
+            }
+            case MotionEvent.ACTION_POINTER_DOWN -> {
+                scaled = true;
+                getParent().requestDisallowInterceptTouchEvent(true);
+            }
+            case MotionEvent.ACTION_MOVE -> {
+                float totalX = event.getX()-downX, totalY = event.getY()-downY;
+                if (Math.hypot(totalX,totalY)>8*density) {
+                    moved = true;
+                    if (embedded && !scaled && Math.abs(totalX)>1.35f*Math.abs(totalY)) {
+                        horizontalGesture = true;
+                        getParent().requestDisallowInterceptTouchEvent(true);
+                    }
+                }
+                if (!scaled && event.getPointerCount()==1 && (!embedded || horizontalGesture)) {
+                    float dx = (event.getX()-lastX)/density, dy = (event.getY()-lastY)/density;
+                    if (dragged != null) {
+                        dragged.x += dx/zoom;
+                        dragged.y += dy/zoom;
+                    } else {
+                        panX += dx;
+                        panY += dy;
+                    }
+                    invalidate();
+                }
+                lastX = event.getX();
+                lastY = event.getY();
+            }
+            case MotionEvent.ACTION_UP -> {
+                if (dragged != null && moved && onPosition != null) onPosition.moved(dragged.id,dragged.x,dragged.y);
+                if (!moved && !scaled) {
+                    Item item = hit(event.getX(),event.getY());
+                    if (item != null && onSelect != null) {
+                        if (onFocusChanged != null && !item.id.equals(highlighted)) highlight(item);
+                        else onSelect.accept(item.id);
+                    } else if (item == null && !selectConnection(event.getX(),event.getY()) && onFocusChanged != null) {
+                        highlight(null);
+                    }
+                    performClick();
+                }
+                dragged = null;
+                getParent().requestDisallowInterceptTouchEvent(false);
+            }
+            case MotionEvent.ACTION_CANCEL -> {
+                dragged = null;
+                getParent().requestDisallowInterceptTouchEvent(false);
+            }
+        }
+        return true;
     }
     @Override protected void onDetachedFromWindow(){
         stopViewportAnimation();
