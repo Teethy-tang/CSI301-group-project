@@ -1,0 +1,10 @@
+<resources>
+<string name="profile_edit">Edit profile</string><string name="profile_save">Save changes</string>
+<string name="profile_avatar">Choose an avatar</string><string name="profile_visibility">Your nickname and avatar are public. Your email is visible only to you. Existing posts show updated details after refresh.</string>
+<string name="profile_invalid">Enter a nickname of 1 to 100 characters without line breaks.</string>
+<string name="profile_saving">Saving public profile. Waiting for server confirmation...</string>
+<string name="profile_saved">Public profile saved.</string>
+<string name="profile_load_error">Could not refresh your public profile. Check your connection and try again.</string>
+<string name="profile_save_error">Profile could not be saved. Check your connection and profile permissions, then retry. Your edits are preserved.</string>
+<string name="avatar_fox">Fox</string><string name="avatar_cat">Cat</string><string name="avatar_panda">Panda</string><string name="avatar_owl">Owl</string><string name="avatar_koala">Koala</string><string name="avatar_rabbit">Rabbit</string>
+</resources>

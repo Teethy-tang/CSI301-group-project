@@ -61,7 +61,7 @@ service cloud.firestore {
     }
     match /profiles/{uid} {
       allow read: if signedIn();
-      allow create, update: if signedIn() && request.auth.uid == uid && request.resource.data.keys().hasOnly(['displayName','updatedAt']) && shortString(request.resource.data.displayName,100) && request.resource.data.updatedAt == request.time;
+      allow create, update: if signedIn() && request.auth.uid == uid && request.resource.data.keys().hasOnly(['displayName','avatarId','updatedAt']) && shortString(request.resource.data.displayName,100) && request.resource.data.get('avatarId','fox') in ['fox','cat','panda','owl','koala','rabbit'] && request.resource.data.updatedAt == request.time;
       allow delete: if false;
     }
     match /{document=**} { allow read, write: if false; }

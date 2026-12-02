@@ -50,12 +50,28 @@ public final class ScheduleFragment extends ScreenFragment {
     private void renderEvents(){if(eventList==null)return;eventList.removeAllViews();LinearLayout parent=content;content=eventList;try{
         var visible=items.stream().filter(i->edu.xjtlu.csi301.fogmap.logic.schedule.ScheduleFilter.matches(i,model.course(),model.category())).collect(Collectors.toList());
         if(visible.isEmpty()){label(items.isEmpty()?R.string.empty_schedule:R.string.filter_no_results);if(!"all".equals(model.course())||!"all".equals(model.category()))button(R.string.filter_clear,()->{model.state.set("courseFilter","all");model.state.set("categoryFilter","all");render();});}
-        for(ScheduleData.Item item:visible){card(()->{eventHeader(item);caption(item.courseId()==null?getString(R.string.no_course):item.courseId().toUpperCase(Locale.ROOT)).setTextIsSelectable(false);text(time(item),15).setTextIsSelectable(false);divider();caption(getString(!item.enabledCourse()?R.string.event_historical:item.preference().reminderEnabled?R.string.event_reminder_on:R.string.event_reminder_off)).setTextIsSelectable(false);});View card=eventList.getChildAt(eventList.getChildCount()-1);card.setClickable(true);card.setFocusable(true);card.setOnClickListener(v->{Bundle b=new Bundle();b.putString("eventId",item.id());go(R.id.schedule,b);});}
+        long now=System.currentTimeMillis();
+        var reference=visible.stream().filter(i->edu.xjtlu.csi301.fogmap.logic.schedule.SchedulePresentation.reference(i,now)).collect(Collectors.toList());
+        for(var item:visible)if(!reference.contains(item))eventCard(item);
+        if(!reference.isEmpty()){
+            LinearLayout parentList=content,body=new LinearLayout(requireContext());body.setOrientation(LinearLayout.VERTICAL);
+            boolean expanded=Boolean.TRUE.equals(model.state.get("referenceExpanded"));
+            String title=getString(R.string.schedule_reference_dates)+" ("+reference.size()+")";
+            var toggle=button(title+(expanded?"  -":"  +"),()->{});
+            toggle.setOnClickListener(v->{boolean open=body.getVisibility()!=View.VISIBLE;body.setVisibility(open?View.VISIBLE:View.GONE);model.state.set("referenceExpanded",open);toggle.setText(title+(open?"  -":"  +"));});
+            parentList.addView(body);content=body;try{caption(getString(R.string.schedule_reference_intro));for(var item:reference)eventCard(item);}finally{content=parentList;}
+            body.setVisibility(expanded?View.VISIBLE:View.GONE);
+        }
     }finally{content=parent;}}
+    private void eventCard(ScheduleData.Item item){
+        LinearLayout parent=content;
+        card(()->{eventHeader(item);caption(item.courseId()==null?getString(R.string.no_course):item.courseId().toUpperCase(Locale.ROOT)).setTextIsSelectable(false);text(time(item),15).setTextIsSelectable(false);divider();caption(getString(!item.enabledCourse()?R.string.event_historical:item.preference().reminderEnabled?R.string.event_reminder_on:R.string.event_reminder_off)).setTextIsSelectable(false);});
+        View card=parent.getChildAt(parent.getChildCount()-1);card.setClickable(true);card.setFocusable(true);card.setOnClickListener(v->{Bundle b=new Bundle();b.putString("eventId",item.id());go(R.id.schedule,b);});
+    }
     private void eventHeader(ScheduleData.Item item){
         LinearLayout header=new LinearLayout(requireContext());header.setGravity(android.view.Gravity.TOP);content.addView(header);TextView title=new TextView(requireContext());title.setText(item.title());title.setTextColor(0xff173456);title.setTextSize(17);title.setLineSpacing(dp(3),1.05f);title.setTypeface(null,android.graphics.Typeface.BOLD);header.addView(title,new LinearLayout.LayoutParams(0,-2,1));
         String state="cancelled".equals(item.sourceStatus())?"cancelled":item.preference().personalStatus;
-        int label="cancelled".equals(state)?R.string.event_cancelled:"completed".equals(state)?R.string.event_completed:item.preference().conflict?R.string.event_conflict:R.string.event_active;
+        int label="cancelled".equals(state)?R.string.event_cancelled:"completed".equals(state)?R.string.event_completed:item.preference().conflict?R.string.event_conflict:!item.personal()&&!item.enabledCourse()?R.string.event_reference:edu.xjtlu.csi301.fogmap.logic.schedule.SchedulePresentation.past(item,System.currentTimeMillis())?R.string.event_past:R.string.event_active;
         int color=label==R.string.event_active?0xff237a4a:label==R.string.event_conflict?0xffa56413:0xff617187;
         TextView status=new TextView(requireContext());status.setText(label);status.setTextSize(12);status.setTextColor(color);status.setMaxWidth(dp(106));status.setPadding(dp(10),dp(3),0,0);android.graphics.drawable.GradientDrawable dot=new android.graphics.drawable.GradientDrawable();dot.setShape(android.graphics.drawable.GradientDrawable.OVAL);dot.setColor(color);dot.setBounds(0,0,dp(7),dp(7));status.setCompoundDrawablesRelative(dot,null,null,null);status.setCompoundDrawablePadding(dp(5));header.addView(status,new LinearLayout.LayoutParams(-2,-2));
     }

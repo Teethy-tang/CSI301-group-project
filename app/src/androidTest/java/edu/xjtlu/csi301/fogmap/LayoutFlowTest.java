@@ -93,7 +93,7 @@ public final class LayoutFlowTest {
             Espresso.pressBack();
             onView(withId(R.id.lecture_map)).perform(scrollTo()).check(matches(isDisplayed()));
             shot("lecture-map-lower");
-            assertGraphZoom(activity,R.id.lecture_map,withText(R.string.zoom_in),withText(R.string.zoom_out));
+            assertGraphZoom(activity,R.id.lecture_map);
 
             // Midpoint of the line between the L03 and L04 circles in the full lecture layout.
             onView(withId(R.id.lecture_map)).perform(scrollTo(),clickGraphPoint(351.11f,-50.39f));
@@ -140,14 +140,33 @@ public final class LayoutFlowTest {
         org.junit.Assert.assertTrue(graph.performAccessibilityAction(action.getId(), null));
     }
 
-    private void assertGraphZoom(ActivityScenario<MainActivity> activity,int id,Matcher<View> zoomIn,Matcher<View> zoomOut){
-        float[] initial=new float[1];
-        activity.onActivity(a->initial[0]=((GraphView)a.findViewById(id)).viewport().getFloat("zoom"));
-        if(id==R.id.lecture_map)onView(zoomIn).perform(scrollTo());
-        onView(zoomIn).perform(click());
-        awaitGraphZoom(id,value->Math.abs(value-Math.min(3.5,initial[0]*1.35))<.001);
-        onView(zoomOut).perform(click());
-        awaitGraphZoom(id,value->Math.abs(value-initial[0])<.001);
+    private void assertGraphZoom(ActivityScenario<MainActivity> activity,int id){
+        onView(withId(id)).perform(scrollTo(),new ViewAction(){
+            public Matcher<View> getConstraints(){return isAssignableFrom(GraphView.class);}
+            public String getDescription(){return "pinch the embedded graph without zoom buttons";}
+            public void perform(UiController ui,View view){
+                GraphView graph=(GraphView)view;Bundle before=graph.viewport();
+                float x=view.getWidth()/2f,y=view.getHeight()/2f,d=view.getResources().getDisplayMetrics().density;
+                long down=SystemClock.uptimeMillis();
+                MotionEvent.PointerProperties[] properties=new MotionEvent.PointerProperties[2];
+                MotionEvent.PointerCoords[] points=new MotionEvent.PointerCoords[2];
+                for(int i=0;i<2;i++){properties[i]=new MotionEvent.PointerProperties();properties[i].id=i;properties[i].toolType=MotionEvent.TOOL_TYPE_FINGER;points[i]=new MotionEvent.PointerCoords();points[i].y=y;points[i].pressure=1;points[i].size=1;}
+                points[0].x=x-36*d;points[1].x=x+36*d;
+                send(graph,down,MotionEvent.ACTION_DOWN,1,properties,points);
+                send(graph,down,MotionEvent.ACTION_POINTER_DOWN|(1<<MotionEvent.ACTION_POINTER_INDEX_SHIFT),2,properties,points);
+                for(int step=1;step<=12;step++){ui.loopMainThreadForAtLeast(16);float span=(36+step*5)*d;points[0].x=x-span;points[1].x=x+span;send(graph,down,MotionEvent.ACTION_MOVE,2,properties,points);}
+                send(graph,down,MotionEvent.ACTION_POINTER_UP|(1<<MotionEvent.ACTION_POINTER_INDEX_SHIFT),2,properties,points);
+                send(graph,down,MotionEvent.ACTION_UP,1,properties,points);
+                org.junit.Assert.assertTrue("Pinch must zoom the graph",graph.viewport().getFloat("zoom")>before.getFloat("zoom"));
+                graph.viewport(before);
+            }
+            private void send(GraphView graph,long down,int action,int count,MotionEvent.PointerProperties[] properties,MotionEvent.PointerCoords[] points){
+                MotionEvent event=MotionEvent.obtain(down,SystemClock.uptimeMillis(),action,count,properties,points,0,0,1,1,0,0,InputDevice.SOURCE_TOUCHSCREEN,0);
+                graph.dispatchTouchEvent(event);event.recycle();
+            }
+        });
+        onView(withText(R.string.zoom_in)).check(doesNotExist());
+        onView(withText(R.string.zoom_out)).check(doesNotExist());
     }
     private void awaitGraphZoom(int id,java.util.function.DoublePredicate ready){
         onView(withId(id)).perform(new ViewAction(){
@@ -224,7 +243,7 @@ public final class LayoutFlowTest {
             onView(withContentDescription(R.string.all_categories)).perform(scrollTo(),click());
             onData(is(app.getString(R.string.filter_personal))).perform(click());shot("schedule-filtered");activity.onActivity(a->{var host=(androidx.navigation.fragment.NavHostFragment)a.getSupportFragmentManager().findFragmentById(R.id.nav_host);var f=host.getChildFragmentManager().getPrimaryNavigationFragment();org.junit.Assert.assertEquals("personal",new androidx.lifecycle.ViewModelProvider(f).get(edu.xjtlu.csi301.fogmap.ui.schedule.ScheduleViewModel.class).category());});onView(withText(c.events.get(0).title)).check(doesNotExist());
             onView(withContentDescription(R.string.all_categories)).perform(scrollTo(),click());
-            onData(is(app.getString(R.string.filter_all_events))).perform(click());await(c.events.get(0).title);onView(withText(c.events.get(0).title)).perform(scrollTo(),click());await(app.getString(R.string.event_source_course));shot("event-detail");Espresso.pressBack();onView(withId(R.id.schedule_course_filter)).check(matches(withSpinnerText("AIP304")));
+            onData(is(app.getString(R.string.filter_all_events))).perform(click());await(c.events.get(0).title);onView(withText(startsWith(app.getString(R.string.schedule_reference_dates)))).perform(scrollTo(),click());onView(withText(c.events.get(0).title)).perform(scrollTo(),click());await(app.getString(R.string.event_source_course));shot("event-detail");Espresso.pressBack();onView(withId(R.id.schedule_course_filter)).check(matches(withSpinnerText("AIP304")));
         }
     }
 

@@ -162,6 +162,7 @@ public final class StudyFragment extends ScreenFragment {
         overview.render(conceptGraph);
         conceptGraph.setOnSelect(this::openNode);
         attachGraph(conceptGraph,240,"conceptViewport");
+        button(R.string.fit_full_map,conceptGraph::animateFocus);
         actions(new int[]{R.string.fullscreen_concept_map,R.string.browse_concepts},()->{
             Bundle args=scope(data.course.id,null,null);
             args.putBoolean("conceptOverview",true);
@@ -185,7 +186,6 @@ public final class StudyFragment extends ScreenFragment {
         graph.setOnSelect(id->go(R.id.study,scope(data.course.id,id,null)));
         int screenHeight=getResources().getConfiguration().screenHeightDp;
         attachGraph(graph,Math.min(440,Math.max(260,screenHeight-180)),"viewport");
-        actions(new int[]{R.string.zoom_out,R.string.zoom_in},graph::zoomOut,graph::zoomIn);
         graphControls();
         if(lectures.hasConnections())button(R.string.lecture_connections,lectures::browseConnections);
     }
@@ -361,7 +361,7 @@ public final class StudyFragment extends ScreenFragment {
         List<GraphRules.Link> links=links();Set<String> neighbourhood=GraphRules.neighbours(n.id,links,model.depth());
         List<CourseData.Node> nodes=data.nodes.stream().filter(i->neighbourhood.contains(i.id)).collect(Collectors.toList());
         showNodes(nodes,n.id);
-        actions(new int[]{R.string.focus,R.string.expand,R.string.collapse},graph::animateFocus,()->{model.state.set("depth",model.depth()+1);model.state.remove("viewport");render();},()->{model.state.set("depth",1);model.state.remove("viewport");render();});
+        actions(new int[]{R.string.fit_full_map,R.string.expand,R.string.collapse},graph::animateFocus,()->{model.state.set("depth",model.depth()+1);model.state.remove("viewport");render();},()->{model.state.set("depth",1);model.state.remove("viewport");render();});
         graphGuide();
         card(()->{section(R.string.explanation);text(n.explanation,16);if(!n.examples.isEmpty()){divider();section(R.string.examples);for(String example:n.examples)text(example,15);}button(R.string.view_source,()->chooseSources(n.sources));});
         disclosure(R.string.explanation_source,()->caption(getString(R.string.editorial)));
@@ -404,7 +404,7 @@ public final class StudyFragment extends ScreenFragment {
     }
     private void graphControls(){
         GraphView current=graph;
-        if(arg("nodeId")==null)button(R.string.focus,current::animateFocus);
+        if(arg("nodeId")==null)button(R.string.fit_full_map,current::animateFocus);
         button(R.string.fullscreen_graph,()->{
             Bundle args=scope(data.course.id,arg("lectureId"),arg("nodeId"));
             args.putInt("depth",model.depth());
