@@ -15,7 +15,7 @@ public final class CommunityRepository {
         if(!session.configured())throw new IllegalStateException("Firebase is not configured");
         if(firestore==null){firestore=FirebaseFirestore.getInstance();firestore.setFirestoreSettings(new FirebaseFirestoreSettings.Builder().setLocalCacheSettings(MemoryCacheSettings.newBuilder().build()).build());}return firestore;
     }
-    public boolean online(){ConnectivityManager m=context.getSystemService(ConnectivityManager.class);NetworkCapabilities n=m.getNetworkCapabilities(m.getActiveNetwork());return n!=null&&n.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);}
+    public boolean online(){ConnectivityManager m=context.getSystemService(ConnectivityManager.class);if(m==null)return false;NetworkCapabilities n=m.getNetworkCapabilities(m.getActiveNetwork());return n!=null&&n.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);}
     public void list(AccountSession.Token t,String version,String node,String category,boolean mine,DocumentSnapshot cursor,Consumer<Page> done,Consumer<Throwable> fail){
         if(t.uid()==null){fail.accept(new SecurityException("Sign in required"));return;}
         Query q=store().collection("posts");if(mine)q=q.whereEqualTo("authorUid",t.uid());else q=q.whereEqualTo("publicationStatus","published").whereEqualTo("moderationStatus","visible");

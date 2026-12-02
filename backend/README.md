@@ -61,3 +61,7 @@ node backend/maintain.cjs seed-events --apply
 初始化按稳定 ID 和 sourceRevision 幂等写入，用 updateTime 前置条件拒绝并发覆盖；已运行第二次为 0 写入、7 跳过。数据只来自审核包，不改变历史日期。REST 协议见 [官方文档](https://firebase.google.com/docs/firestore/use-rest-api)。
 
 真实验收的 `LiveBackendTest` 必须显式传 `cloudBackend=true`、唯一 `runId=verification-...` 和 `livePhase`；不会默认运行或使用本机服务。两个设备分别运行 author_publish / reader_copy_deny / author_update / reader_updated_copy_independent。维护者随后运行 `node backend/maintain.cjs moderate verification-ID hidden --apply`，设备运行 author_cannot_unhide / reader_hidden；再恢复 visible 并运行 `resolve-ticket verification-ID --apply`，最后运行 author_withdraw / reader_withdrawn。验收后公开测试内容已撤回，独立本机副本保留。不得将这些测试对真实用户内容执行。
+
+## Public profile avatar update (2026-12-02)
+
+The Edit profile UI requires the updated profiles rules allowing only preset avatarId values alongside displayName and updatedAt. Deploy firestore.rules with an authorized Firebase CLI session (`firebase deploy --only firestore:rules --project fogmap-7f21f`). Rule changes are not deployed by Git merge or APK installation. No new index or storage bucket is required. Until deployed, saving avatarId is denied; the UI retains input and reports failure. Community author details refresh from profiles; old post content remains unchanged.

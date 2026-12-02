@@ -35,7 +35,7 @@ public final class PersonalFragment extends AuthenticatedFragment {
         if(arg("courseId")==null){featureHeader(getString(R.string.personal),R.string.style_personal_intro,false);section(R.string.choose_course);courseChoices(R.id.personal);return;}
         data=app().courses().get(arg("courseId"));if(data==null){label(R.string.loading);return;}
         if(arg("documentId")!=null){if(model.loaded){editor();return;}loadDocument();return;}
-        clear();featureHeader(data.course.code+" · "+getString(R.string.personal),R.string.style_personal_intro,false);label(R.string.local_only);
+        clear();featureHeader(data.course.code+" · "+getString(R.string.personal),R.string.notes_course_intro,false);caption(getString(R.string.local_short));
         if(arg("nodeId")!=null){CourseData.Node n=data.node(arg("nodeId"));if(n!=null){text(n.title,18);button(R.string.copy_preset,()->{PersonalDocument d=DocumentRules.fromPreset(data,n.id,token.uid());openNew(d);});}}
         button(R.string.new_document,()->{PersonalDocument d=new PersonalDocument();d.ownerUid=token.uid();d.courseId=data.course.id;d.courseVersionId=data.course.courseVersionId;if(arg("nodeId")!=null)d.linkedNodeIds.add(arg("nodeId"));openNew(d);});
         app().local().run(token,db->{List<PersonalDocument> docs=new ArrayList<>();Set<String> ids=new HashSet<>();for(DocumentEntity e:db.dao().documents(data.course.id)){docs.add(app().local().gson.fromJson(e.payload,PersonalDocument.class));ids.add(e.id);}for(DraftEntity draft:db.dao().drafts(data.course.id))if(!ids.contains(draft.documentId))docs.add(app().local().gson.fromJson(draft.payload,PersonalDocument.class));return docs;},docs->{if(!alive())return;List<Row> rows=new ArrayList<>();for(PersonalDocument d:docs)if(arg("nodeId")==null||d.linkedNodeIds.contains(arg("nodeId")))rows.add(new Row(d.title.isBlank()?getString(R.string.new_document):d.title,d.overallExplanation,()->openId(d.id)));if(rows.isEmpty())label(R.string.empty_personal);else rows(rows);},this::error);
@@ -56,14 +56,15 @@ public final class PersonalFragment extends AuthenticatedFragment {
         model.loaded=true;editor();
     },this::error);}
     private void editor(){
-        clear();PersonalDocument d=model.document;if(d==null)return;heading(getString(R.string.personal));label(R.string.local_only);
+        clear();PersonalDocument d=model.document;if(d==null)return;caption(getString(R.string.local_short));
         TextInputEditText title=input(R.string.title,d.title,false),overall=input(R.string.overall,d.overallExplanation,true);
         watch(title,s->{d.title=s;changed();});watch(overall,s->{d.overallExplanation=s;changed();});
         status=label(model.dirty?R.string.draft_saved:R.string.saved);
         button(R.string.save,()->save(null));disclosure(R.string.graph_guide,()->caption(getString(R.string.edit_hint)));graph=new GraphView(requireContext());
         graph.setGraph(d.nodes.stream().map(n->new GraphView.Item(n.id,n.title,n.position.x,n.position.y)).collect(Collectors.toList()),d.edges.stream().map(e->new GraphRules.Link(e.fromNodeId,e.toNodeId,e.type)).collect(Collectors.toList()),true);
         graph.setEditing(true,(id,x,y)->{for(PersonalDocument.Node n:d.nodes)if(n.id.equals(id)){n.position.x=x;n.position.y=y;changed();break;}});graph.setOnSelect(id->d.nodes.stream().filter(n->n.id.equals(id)).findFirst().ifPresent(this::editNode));content.addView(graph,new LinearLayout.LayoutParams(-1,dp(280)));graph.post(graph::focus);
-        button(R.string.focus,graph::focus);button(R.string.add_node,()->editNode(null));button(R.string.add_edge,this::addEdge);
+        button(R.string.fit_full_map,graph::focus);button(R.string.add_node,()->editNode(null));button(R.string.add_edge,this::addEdge);
+        disclosure(R.string.local_storage_details,()->caption(getString(R.string.local_only)));
         section(R.string.directory);rows(d.nodes.stream().map(n->new Row(n.title,n.explanation,()->editNode(n))).collect(Collectors.toList()));
         section(R.string.relations);for(PersonalDocument.Edge e:d.edges)card(()->{caption(typeLabel(e.type));text(nodeTitle(e.fromNodeId)+" → "+nodeTitle(e.toNodeId),16);text(e.reason,15);button(R.string.edit,()->editEdge(e));});
         button(R.string.preview,()->{if(model.dirty){save(()->publish());}else publish();});

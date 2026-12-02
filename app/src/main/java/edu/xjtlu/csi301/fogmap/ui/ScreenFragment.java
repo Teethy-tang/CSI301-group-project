@@ -50,7 +50,7 @@ public abstract class ScreenFragment extends Fragment {
         return R.drawable.ic_duo_book_open;
     }
     private int featureIcon(int description){
-        if(description==R.string.style_personal_intro)return R.drawable.ic_duo_notebook;
+        if(description==R.string.style_personal_intro||description==R.string.notes_course_intro)return R.drawable.ic_duo_notebook;
         if(description==R.string.style_auth_intro)return R.drawable.ic_duo_user_circle;
         if(description==R.string.style_settings_intro)return R.drawable.ic_duo_gear_six;
         if(description==R.string.style_community_intro)return R.drawable.ic_duo_chats_circle;
@@ -94,12 +94,13 @@ public abstract class ScreenFragment extends Fragment {
     protected void message(int res){Toast.makeText(requireContext(),res,Toast.LENGTH_LONG).show();}
     protected void error(Throwable e){if(isAdded())text(getString(R.string.operation_error,e.getMessage()),16);}
     protected int dp(float value){return Math.round(value*getResources().getDisplayMetrics().density);}
-    public record Row(String title,String detail,String metadata,Runnable action){public Row(String title,String detail,Runnable action){this(title,detail,"",action);}}
+    public record Row(String title,String detail,String metadata,Runnable action,String authorUid){public Row(String title,String detail,String metadata,Runnable action){this(title,detail,metadata,action,null);}public Row(String title,String detail,Runnable action){this(title,detail,"",action,null);}}
+    protected void bindAuthor(Row row,TextView target){}
     protected RecyclerView rows(List<Row> data){
         RecyclerView list=new RecyclerView(requireContext());list.setLayoutManager(new LinearLayoutManager(requireContext()));list.setNestedScrollingEnabled(false);
         list.setAdapter(new RecyclerView.Adapter<RowHolder>(){
             @NonNull public RowHolder onCreateViewHolder(@NonNull ViewGroup p,int type){return new RowHolder(ItemRowBinding.inflate(getLayoutInflater(),p,false));}
-            public void onBindViewHolder(@NonNull RowHolder h,int pos){Row row=data.get(pos);h.b.rowTitle.setText(row.title);h.b.rowDetail.setText(row.detail);h.b.rowDetail.setVisibility(row.detail==null||row.detail.isBlank()?View.GONE:View.VISIBLE);h.b.rowMeta.setText(row.metadata);h.b.rowMeta.setVisibility(row.metadata==null||row.metadata.isBlank()?View.GONE:View.VISIBLE);h.b.getRoot().setOnClickListener(v->row.action.run());h.b.getRoot().setFocusable(true);}
+            public void onBindViewHolder(@NonNull RowHolder h,int pos){Row row=data.get(pos);h.b.rowTitle.setText(row.title);h.b.rowDetail.setText(row.detail);h.b.rowDetail.setVisibility(row.detail==null||row.detail.isBlank()?View.GONE:View.VISIBLE);h.b.rowMeta.setText(row.metadata);h.b.rowMeta.setVisibility(row.metadata==null||row.metadata.isBlank()?View.GONE:View.VISIBLE);bindAuthor(row,h.b.rowMeta);h.b.getRoot().setOnClickListener(v->row.action.run());h.b.getRoot().setFocusable(true);}
             public int getItemCount(){return data.size();}
         });content.addView(list,new LinearLayout.LayoutParams(-1,-2));return list;
     }

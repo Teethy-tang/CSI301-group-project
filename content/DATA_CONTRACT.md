@@ -172,3 +172,7 @@ courses/CAN201/
 Room schema 单独版本化并导出到源码。改变字段或索引时提供需要的迁移；有实际个人数据后不得以 destructive migration 默认清库。应用内容包版本、Room schemaVersion 与个人文档 schemaVersion 分别管理。
 
 后续补课程资料时按此格式整理即可。真实知识内容、页码和日程尚未核实完整，不影响先用有效的开发样例搭建应用，但最终内容完成度必须单独记录。
+
+## Public profile extension 2026-12-02
+
+profiles/{Firebase UID}: displayName (trimmed 1-100 characters), optional avatarId (fox, cat, panda, owl, koala, rabbit), updatedAt (server timestamp). Only the owner writes; signed-in users read. No email, private notes or learning records are uploaded. Missing legacy avatar defaults to fox. Community displays a current server-read profile after refresh, falling back to the publication author name if unavailable; immutable post payloads and revisions are unchanged. Firebase Auth displayName is a compatibility mirror; the public profile is the source of truth. Nicknames are not unique login identifiers.

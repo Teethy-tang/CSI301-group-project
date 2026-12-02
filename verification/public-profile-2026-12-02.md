@@ -1,0 +1,19 @@
+# Public profile implementation 2026-12-02
+
+Entry: toolbar avatar -> Account and settings -> Edit profile. Nickname validation (trim, nonblank, <=100 code points, no control characters), six built-in emoji avatars, private email shown only in the owner account view. Profile documents whitelist displayName/avatarId/updatedAt; community fetches current author profile with snapshot-name fallback. Session generation guards all callbacks; Settings profile cache resets on UID change. No private notes or learning records uploaded.
+
+Validation: new ProfileRules tests initially failed compilation before implementation. Final assembleDebug testDebugUnitTest lintDebug passed using Gradle Wrapper 8.13/JDK17. Existing 13 plus 4 new unit tests passed. Installed with adb install -r. Opened account and Edit profile UI; screenshot visually inspected. No user profile save or public content mutation performed.
+
+Pending: updated backend/firestore.rules is prepared but NOT deployed. Backend dependency/CLI setup is not available in this checkout; added emulator rule test has NOT been executed. Real server save, cross-device public profile changes, offline/pending behavior and account-switch device regressions are NOT verified. Do not claim full feature acceptance until an authorized maintainer tests/deploys the profiles rule update and performs real two-account checks. No git commit/push performed.
+
+
+## User-flow fixes after QA (2026-12-02)
+
+- Confirmed a false negative in the network preflight: the API 30 emulator could authenticate but lacked Android NET_CAPABILITY_VALIDATED. Preflight now checks for an Internet-capable active network; the actual server request determines success. Profile writes use a server transaction rather than an offline queued set. Inputs stay intact on failure, access-denied feedback is separate, and a delayed waiting message explains unconfirmed requests.
+- Course notes now show an action-oriented description after a course is selected. The editor uses a short local-storage caption and keeps the full storage explanation in a disclosure; the duplicate editor heading is removed. Settings opens with the profile card instead of repeating its toolbar title.
+- Past/reference dates are collapsed separately from current plans. Expansion survives state recreation via the existing SavedStateHandle. Reference/past status is display-only: no event dates, completion or reminder rules are changed. Untimed personal plans remain in the main list.
+- The outdated lecture-map regression now sends two-pointer touch events to the scale detector and verifies that zoom buttons are absent.
+
+Validation: JDK 17 / Gradle Wrapper 8.13, `assembleDebug testDebugUnitTest lintDebug` passed after final changes; 21 unit tests passed, including four date/grouping regressions. Test APK built successfully. Seven of eight LearningFlowTest/LayoutFlowTest cases passed in the isolated API 30 emulator user. The remaining case initially used an unsupported embedded-graph accessibility action; after replacing that assertion with a pinch, its targeted rerun passed (1 test, 19.252 seconds). Final APK installed successfully; manually inspected schedule screenshot with the test personal event first and seven reference dates collapsed.
+
+Cloud boundary: real test-account login and local note persistence were confirmed during QA. Final profile UI can submit despite unvalidated connectivity, but real profile server success remains unverified: host Firebase probes timed out/reset and the emulator waited for a server response. Updated backend profile rules remain NOT deployed; no maintainer CLI/session was available. Do not interpret client fixes as verified production-rule deployment or two-device acceptance. Original emulator user data was not modified by QA; test records live in Android user 10.

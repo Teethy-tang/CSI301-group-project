@@ -50,8 +50,18 @@ public final class MainActivity extends AppCompatActivity {
             int selected=destination.getId();if(selected==R.id.study||selected==R.id.reader||selected==R.id.review)selected=R.id.courses;
             if(b.bottomNav.getMenu().findItem(selected)!=null)b.bottomNav.getMenu().findItem(selected).setChecked(true);
         });
-        var app=(edu.xjtlu.csi301.fogmap.FogMapApp)getApplication();app.courses().state().observe(this,s->{if(!s.loading())app.alarms().reconcile();});app.session().state().observe(this,t->app.alarms().reconcile());
+        var app=(edu.xjtlu.csi301.fogmap.FogMapApp)getApplication();app.courses().state().observe(this,s->{if(!s.loading())app.alarms().reconcile();});app.session().state().observe(this,t->{app.alarms().reconcile();refreshProfileAvatar();});
         if(saved==null)openReminder(getIntent());
+    }
+    public void showProfileAvatar(String avatar){
+        com.google.android.material.appbar.MaterialToolbar toolbar=findViewById(R.id.toolbar);var item=toolbar.getMenu().findItem(R.id.account_avatar);if(item==null)return;
+        int size=Math.round(40*getResources().getDisplayMetrics().density);android.graphics.Bitmap bitmap=android.graphics.Bitmap.createBitmap(size,size,android.graphics.Bitmap.Config.ARGB_8888);android.graphics.Canvas canvas=new android.graphics.Canvas(bitmap);android.graphics.Paint paint=new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);paint.setColor(0xffe3eaf9);canvas.drawCircle(size/2f,size/2f,size/2f,paint);paint.setTextSize(size*.64f);paint.setTextAlign(android.graphics.Paint.Align.CENTER);canvas.drawText(edu.xjtlu.csi301.fogmap.logic.ProfileRules.symbol(avatar),size/2f,size/2f-(paint.ascent()+paint.descent())/2f,paint);item.setIcon(new android.graphics.drawable.BitmapDrawable(getResources(),bitmap));
+    }
+    private void refreshProfileAvatar(){
+        var app=(edu.xjtlu.csi301.fogmap.FogMapApp)getApplication();var token=app.session().token();
+        com.google.android.material.appbar.MaterialToolbar toolbar=findViewById(R.id.toolbar);var item=toolbar.getMenu().findItem(R.id.account_avatar);if(item!=null)item.setIcon(R.drawable.ic_account_avatar);
+        if(token.uid()==null)return;
+        edu.xjtlu.csi301.fogmap.data.remote.PublicProfiles.load(app.community(),app.session(),token,token.uid(),profile->{if(profile!=null&&!isDestroyed()){app.session().publicName(token,profile.name());showProfileAvatar(profile.avatar());}},e->{});
     }
     public void setFullscreenGraphTitle(CharSequence title) {
         NavDestination current = nav.getCurrentDestination();
