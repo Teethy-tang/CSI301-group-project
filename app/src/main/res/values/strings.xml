@@ -22,7 +22,7 @@
     <string name="search_scope">Search scope: %1$s</string><string name="whole_course">Search whole course</string>
     <string name="no_results">No matching knowledge points. Try another keyword or clear the search to browse.</string>
     <string name="enter_learning">Explore course graph</string><string name="course_info">Course information</string>
-    <string name="lecture_format">Lecture %1$d · %2$s</string><string name="overview">Course overview</string>
+    <string name="lecture_format">Lecture %1$s · %2$s</string><string name="overview">Course overview</string>
     <string name="open_slides">Open lecture slides</string><string name="view_source">Read original PDF</string>
     <string name="source_format">%1$s · physical page %2$d</string><string name="select_source">Choose a source</string>
     <string name="explanation">Explanation</string><string name="examples">Example</string><string name="sources">Sources</string><string name="relations">Connections and reasons</string>
@@ -40,15 +40,15 @@
     <string name="concept_map_scope">%1$s · Knowledge Map</string>
     <string name="fullscreen_concept_map">Open full knowledge map</string>
     <string name="browse_concepts">Browse knowledge points</string>
-    <string name="lecture_number_only">Lecture %1$d</string>
+    <string name="lecture_number_only">Lecture %1$s</string>
     <string name="concept_with_lecture">%1$s · %2$s</string>
     <string name="full_knowledge_map_accessibility">Full course knowledge map, grouped by lecture. Drag to explore, choose Fit full map for the overview, or use Browse graph items.</string>
     <string name="fit_full_map">Fit full map</string>
     <string name="switch_lecture">Switch lecture</string>
-    <string name="lecture_switch_scope">%1$s · Current lecture: %2$d</string>
+    <string name="lecture_switch_scope">%1$s · Current lecture: %2$s</string>
     <string name="lecture_connections">Browse lecture connections</string>
-    <string name="lecture_connection_title">Lectures %1$d and %2$d</string>
-    <string name="lecture_connection_reason">L%1$02d · %2$s %3$s L%4$02d · %5$s\n%6$s</string>
+    <string name="lecture_connection_title">Lectures %1$s and %2$s</string>
+    <string name="lecture_connection_reason">%1$s · %2$s %3$s %4$s · %5$s\n%6$s</string>
     <string name="lecture_graph_accessibility">Course knowledge map. Use the lecture list and Browse lecture connections to explore.</string>
     <string name="focus">Focus graph</string><string name="expand">Expand neighbours</string><string name="collapse">One-hop view</string>
     <string name="graph_accessibility">Knowledge graph. Use the list below for all nodes and relationships.</string>

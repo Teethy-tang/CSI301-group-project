@@ -2,7 +2,7 @@
 
 2026-11-27 基本信息更新：核对两门课 Handbook 物理第 1 页后，将每位教师的姓名、Office hour、Office 分开保存。CAN201 为 Fei Cheng（EE216，周二 14:00–16:00）与 Gordon Boateng（SC554A，周二及周三 14:00–15:00）；AIP304 为 Siyue Yu（SD553，周一 14:00–18:00）。这些是来源版本的信息，当前适用性仍待确认，CAN201 Lecture 3 署名冲突仍保留。Lecture 与 Lab / Tutorial 当前时间、教室未知，不填入示例课表；数据包修订号增至 2，课程与知识点 ID 不变。
 
-本目录保存 AIP304 Machine Learning 与 CAN201 Introduction to Networking 的课程内容。2026-11-24 已接收 CAN201 的 12 份 Lecture PDF 和 1 份 Module Handbook；2026-11-25 已接收 AIP304 的 10 份课件 PDF 和 1 份 Handbook（562 页），完整性仍待核实。当前已有两门课的真实样例数据包及审核 PDF，共 6 个 Lecture、46 个节点、49 条关系、8 份 PDF 和 7 个事件；两包 `schemaVersion=1`、`datasetVersion=2`，均未声明完整课程覆盖。raw 原件保留不变，不直接打包。
+本目录保存 AIP304 Machine Learning 与 CAN201 Introduction to Networking 的课程内容。2026-11-24 已接收 CAN201 的 12 份 Lecture PDF 和 1 份 Module Handbook；2026-11-25 已接收 AIP304 的 10 份课件 PDF 和 1 份 Handbook（562 页），完整性仍待核实。截至 2026-12-02，两门课的数据包共 23 个 Lecture 条目、196 个节点、250 条关系、25 份课件及 Handbook PDF 和 7 个事件。两包均为 `schemaVersion=1`、`datasetVersion=4`，均未声明完整课程覆盖。raw 原件保留不变，运行时使用 pdf 目录中的已核对副本。
 
 当前 CAN201 与 AIP304 均使用部分真实来源内容，不是 Demo 包。格式规范见 [数据格式与状态约定](DATA_CONTRACT.md)；资料已接收、样例已接入和整门课程已复核是不同状态。
 
@@ -66,9 +66,9 @@
 
 ## 当前覆盖与后续整理
 
-CAN201 的 Lecture Map 已覆盖 Lecture 1–12，完整 Knowledge Map 含 105 个核心知识点和 139 条关系，分别关联原始课件的物理页。依赖理由为整理者对课件内容的归纳。Lecture 6 同一课件同时包含 TCP 拥塞控制和网络层转发，Lecture 7 则包含 IP 寻址、数据平面和路由算法，课程框架按实际内容标注。AIP304 当前覆盖 Lecture 1–3 的 24 个节点、27 条关系。CAN201 的课件例题和细节仍应在原文查看，两门课都待独立人工内容复核。
+CAN201 的 Lecture Map 已覆盖 Lecture 1–12，完整 Knowledge Map 含 105 个核心知识点和 139 条关系，分别关联原始课件的物理页。依赖理由为整理者对课件内容的归纳。Lecture 6 同一课件同时包含 TCP 拥塞控制和网络层转发，Lecture 7 则包含 IP 寻址、数据平面和路由算法，课程框架按实际内容标注。AIP304 已覆盖收到的 11 份课件，含 91 个节点和 111 条关系。CAN201 的课件例题和细节仍应在原文查看，两门课都待独立人工内容复核。
 
-其余原始材料保留待整理；后续可以按实际需要扩充相关 Lecture 和知识点，无需重新搭建 App。当前学期、考核安排和 AIP304 编号冲突仍需核实，不能以自动校验通过代替内容正确性判断。
+课件例题和更多细节可以继续按需要整理。当前学期、考核安排和 AIP304 的官方讲次顺序仍需核实，不能以自动校验通过代替内容正确性判断。
 
 ## 内容维护入口
 
@@ -94,3 +94,10 @@ python tools/validate_content.py
 新增原件 `courses/AIP304/raw/AIP304_2627_Lecture_12 RNN and LSTM.pdf`，共 93 个物理页，封面标记 AIP304 Lecture 12、Erick Purwanto。现有 AIP304 原始材料为 11 份课件和 1 份 Handbook，共 655 页；两课程原始 PDF 合计 25 份。
 
 用户反馈补充后课程材料应已齐全。本次确认新增文件可读取及封面编号，未据此认定 Lecture 7／9 与重复 Lecture 8 的编号疑问已解决，也未完成全课程内容复核。新增文件仅纳入 raw 归档；App 内已审核内容覆盖与打包清单不变。
+
+
+## AIP304 图谱扩展（2026-12-02）
+
+Lecture Map 覆盖收到的 11 份课件。保留正文标记的 Lecture 1–6、8、10–12，其中两份 Lecture 8 分别显示为 8A（Decision Trees）和 8B（Bagging & Boosting）。两个条目各自连接对应的原文。Handbook 的周次不用于替换课件讲次，缺少标为 Lecture 7／9 的原件。
+
+Knowledge Map 覆盖 91 个核心概念和 111 条关系。新增节点引用核对过的 PDF 物理页，并提供中英文检索别名。讲次关系从跨 Lecture 的知识边汇总。课程版本、原有 24 个节点的 ID、提醒安排和原始文件保持原值，独立内容复核待完成。

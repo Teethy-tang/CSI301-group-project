@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "datasetVersion": 3,
+  "datasetVersion": 4,
   "courseId": "aip304",
   "courseVersionId": "aip304-2026-materials",
   "datasetKind": "reference",
   "academicYear": null,
   "semester": "SEM1",
-  "updatedAt": "2026-12-01T18:14:39+08:00",
+  "updatedAt": "2026-12-02T17:44:00+08:00",
   "files": [
     "course.json",
     "lectures.json",
@@ -19,10 +19,18 @@
     "lectureIds": [
       "aip304-2026-materials:l01",
       "aip304-2026-materials:l02",
-      "aip304-2026-materials:l03"
+      "aip304-2026-materials:l03",
+      "aip304-2026-materials:l04",
+      "aip304-2026-materials:l05",
+      "aip304-2026-materials:l06",
+      "aip304-2026-materials:l08a",
+      "aip304-2026-materials:l08b",
+      "aip304-2026-materials:l10",
+      "aip304-2026-materials:l11",
+      "aip304-2026-materials:l12"
     ],
-    "nodeCount": 24,
-    "description": "24 reviewed starter concepts across Lectures 1, 2, 3. Full course coverage and an independent human review remain pending.",
+    "nodeCount": 91,
+    "description": "91 core concepts from 11 supplied slide decks. Two decks are labelled Lecture 8 (8A and 8B in FogMap). No deck is labelled Lecture 7 or 9. Independent content review is pending.",
     "isCompleteCourse": false
   }
 }

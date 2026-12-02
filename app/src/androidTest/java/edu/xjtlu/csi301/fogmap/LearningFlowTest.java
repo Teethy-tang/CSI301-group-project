@@ -10,6 +10,7 @@ import androidx.test.espresso.*;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.hamcrest.Matcher;
+import static androidx.test.espresso.Espresso.onData;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.*;
 import static androidx.test.espresso.matcher.ViewMatchers.*;
@@ -46,4 +47,50 @@ public class LearningFlowTest {
             activity.onActivity(a->a.setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT));awaitText(node.explanation);
         }
     }
+    @Test public void aip304MapsDistinguishBothLectureEightsAndOpenLstmSource() throws Exception {
+        try (var activity = ActivityScenario.launch(MainActivity.class)) {
+            awaitText("AIP304");
+            var app = (FogMapApp) InstrumentationRegistry.getInstrumentation()
+                    .getTargetContext().getApplicationContext();
+            var course = app.courses().get("aip304");
+            onView(withText(course.course.name)).perform(scrollTo(), click());
+            onView(withText(R.string.enter_learning)).perform(scrollTo(), click());
+
+            onView(withText(R.string.fullscreen_graph)).perform(scrollTo(), click());
+            awaitText(app.getString(R.string.lecture_map_scope, "AIP304"));
+            shot("aip304-lecture-map");
+            onView(withId(R.id.graph_connections)).perform(click());
+            onData(is(app.getString(R.string.lecture_connection_title, "8A", "8B"))).perform(click());
+            awaitText("Random forests");
+            Espresso.pressBack();
+            onView(withId(R.id.graph_list)).perform(click());
+            var bagging = course.lectures.stream().filter(l -> l.numberLabel().equals("8B"))
+                    .findFirst().orElseThrow();
+            String baggingTitle = app.getString(R.string.lecture_format, "8B", bagging.title);
+            onData(is(baggingTitle)).perform(click());
+            awaitText(baggingTitle);
+            Espresso.pressBack();
+            Espresso.pressBack();
+
+            onView(withText(R.string.fullscreen_concept_map)).perform(scrollTo(), click());
+            awaitText(app.getString(R.string.concept_map_scope, "AIP304"));
+            onView(withId(R.id.graph_focus)).perform(click());
+            shot("aip304-knowledge-map");
+            var lstm = course.node(course.course.courseVersionId + ":lstm");
+            String listTitle = app.getString(R.string.concept_with_lecture,
+                    app.getString(R.string.lecture_number_only, "12"), lstm.title);
+            onView(withId(R.id.graph_list)).perform(click());
+            onData(is(listTitle)).perform(click());
+            awaitText(lstm.explanation);
+            var source = lstm.sources.get(0);
+            var material = course.material(source.materialId);
+            onView(withText(R.string.view_source)).perform(scrollTo(), click());
+            onData(is(app.getString(R.string.source_format, material.title, source.pageNumber)))
+                    .perform(click());
+            awaitText(app.getString(R.string.page_format, source.pageNumber, material.pageCount));
+            onView(withId(R.id.pdf_view)).check(matches(isDisplayed()));
+            shot("aip304-lstm-pdf");
+        }
+    }
+
 }

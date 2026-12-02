@@ -786,5 +786,2716 @@
     ],
     "displayOrder": 23,
     "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:hyperplane",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l04",
+    "title": "Separating hyperplane",
+    "aliases": [
+      "Linear decision boundary",
+      "分离超平面"
+    ],
+    "keywords": [
+      "Separating hyperplane",
+      "Linear decision boundary",
+      "分离超平面"
+    ],
+    "summary": "A linear score defines a hyperplane where the score is zero.",
+    "explanation": "A linear score defines a hyperplane where the score is zero. Points on opposite sides receive opposite binary labels.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l04",
+        "pageNumber": 5,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 24,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:max-margin",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l04",
+    "title": "Maximum margin classifier",
+    "aliases": [
+      "Hard-margin classifier",
+      "最大间隔"
+    ],
+    "keywords": [
+      "Maximum margin classifier",
+      "Hard-margin classifier",
+      "最大间隔"
+    ],
+    "summary": "Among separating hyperplanes, choose one whose closest training point is as far away as possible.",
+    "explanation": "Among separating hyperplanes, choose one whose closest training point is as far away as possible. This distance is measured perpendicular to the boundary.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l04",
+        "pageNumber": 8,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 25,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:svm-objective",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l04",
+    "title": "Hard-margin SVM objective",
+    "aliases": [
+      "Hard-margin SVM",
+      "硬间隔支持向量机"
+    ],
+    "keywords": [
+      "Hard-margin SVM objective",
+      "Hard-margin SVM",
+      "硬间隔支持向量机"
+    ],
+    "summary": "With each signed training score constrained to be at least one, minimizing the squared norm of the weight vector maximizes the geometric margin.",
+    "explanation": "With each signed training score constrained to be at least one, minimizing the squared norm of the weight vector maximizes the geometric margin.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l04",
+        "pageNumber": 14,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 26,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:soft-margin",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l04",
+    "title": "Soft-margin support vector machine",
+    "aliases": [
+      "SVM",
+      "软间隔支持向量机"
+    ],
+    "keywords": [
+      "Soft-margin support vector machine",
+      "SVM",
+      "软间隔支持向量机"
+    ],
+    "summary": "Slack variables handle points inside the required margin or on the wrong side.",
+    "explanation": "Slack variables handle points inside the required margin or on the wrong side. The objective trades a wider margin against a penalty for these violations.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l04",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 27,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:hinge",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l04",
+    "title": "Hinge loss",
+    "aliases": [
+      "Hinge",
+      "合页损失"
+    ],
+    "keywords": [
+      "Hinge loss",
+      "Hinge",
+      "合页损失"
+    ],
+    "summary": "The binary hinge loss is max(0, 1 minus the signed score).",
+    "explanation": "The binary hinge loss is max(0, 1 minus the signed score). It penalizes confident errors and also correctly classified points whose signed scores are below one.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l04",
+        "pageNumber": 19,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l04",
+        "pageNumber": 20,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 28,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:multiclass-svm",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l04",
+    "title": "Multiclass SVM loss",
+    "aliases": [
+      "Multiclass hinge loss",
+      "多类别间隔损失"
+    ],
+    "keywords": [
+      "Multiclass SVM loss",
+      "Multiclass hinge loss",
+      "多类别间隔损失"
+    ],
+    "summary": "Compare the correct class score with every competing score and sum positive violations of the required gap.",
+    "explanation": "Compare the correct class score with every competing score and sum positive violations of the required gap.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l04",
+        "pageNumber": 21,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 29,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:softmax-loss",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l04",
+    "title": "Softmax classification loss",
+    "aliases": [
+      "Multiclass cross-entropy",
+      "Softmax loss",
+      "软最大损失"
+    ],
+    "keywords": [
+      "Softmax classification loss",
+      "Multiclass cross-entropy",
+      "Softmax loss",
+      "软最大损失"
+    ],
+    "summary": "Convert class scores to probabilities with softmax and take the negative log probability of the true class.",
+    "explanation": "Convert class scores to probabilities with softmax and take the negative log probability of the true class. Raising the true-class probability reduces this loss.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l04",
+        "pageNumber": 34,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l04",
+        "pageNumber": 37,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 30,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:feedforward",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l05",
+    "title": "Feedforward neural network",
+    "aliases": [
+      "MLP",
+      "Multilayer perceptron",
+      "前馈神经网络"
+    ],
+    "keywords": [
+      "Feedforward neural network",
+      "MLP",
+      "Multilayer perceptron",
+      "前馈神经网络"
+    ],
+    "summary": "Layers apply weighted transforms and nonlinear activations.",
+    "explanation": "Layers apply weighted transforms and nonlinear activations. Stacking nonlinear layers lets the model express functions beyond a single linear score.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 5,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 31,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:activation",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l05",
+    "title": "Activation functions",
+    "aliases": [
+      "ReLU",
+      "tanh",
+      "激活函数"
+    ],
+    "keywords": [
+      "Activation functions",
+      "ReLU",
+      "tanh",
+      "激活函数"
+    ],
+    "summary": "An activation transforms a unit's preactivation.",
+    "explanation": "An activation transforms a unit's preactivation. ReLU keeps positive values and maps negative values to zero, while tanh and sigmoid have bounded outputs.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 6,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 32,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:nn-training",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l05",
+    "title": "Neural network gradient descent",
+    "aliases": [
+      "Neural network training",
+      "神经网络梯度下降"
+    ],
+    "keywords": [
+      "Neural network gradient descent",
+      "Neural network training",
+      "神经网络梯度下降"
+    ],
+    "summary": "Use the loss gradients with respect to network parameters to update weights in the direction that reduces the loss.",
+    "explanation": "Use the loss gradients with respect to network parameters to update weights in the direction that reduces the loss.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 9,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 33,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:computation-graph",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l05",
+    "title": "Computational graph",
+    "aliases": [
+      "Computation graph",
+      "计算图"
+    ],
+    "keywords": [
+      "Computational graph",
+      "Computation graph",
+      "计算图"
+    ],
+    "summary": "Represent a loss as operations and intermediate values.",
+    "explanation": "Represent a loss as operations and intermediate values. A forward pass computes values in dependency order.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 10,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 11,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 34,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:chain-rule",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l05",
+    "title": "Chain rule",
+    "aliases": [
+      "Derivative chain rule",
+      "链式法则"
+    ],
+    "keywords": [
+      "Chain rule",
+      "Derivative chain rule",
+      "链式法则"
+    ],
+    "summary": "A derivative through composed operations is calculated from their local derivatives.",
+    "explanation": "A derivative through composed operations is calculated from their local derivatives. The local factors connect output sensitivity to earlier inputs.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 25,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 35,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:backprop",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l05",
+    "title": "Backpropagation",
+    "aliases": [
+      "Backprop",
+      "BP",
+      "反向传播"
+    ],
+    "keywords": [
+      "Backpropagation",
+      "Backprop",
+      "BP",
+      "反向传播"
+    ],
+    "summary": "Propagate gradients from the loss backward through the computation graph.",
+    "explanation": "Propagate gradients from the loss backward through the computation graph. Each operation combines its incoming gradient with its derivative and contributes to gradients of its inputs.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 45,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 46,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 36,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:vector-gradient",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l05",
+    "title": "Vectorized gradient calculation",
+    "aliases": [
+      "Vector gradient",
+      "Jacobians",
+      "向量梯度"
+    ],
+    "keywords": [
+      "Vectorized gradient calculation",
+      "Vector gradient",
+      "Jacobians",
+      "向量梯度"
+    ],
+    "summary": "When an operation consumes or produces vectors, its local derivative describes how output components depend on input components.",
+    "explanation": "When an operation consumes or produces vectors, its local derivative describes how output components depend on input components. Backpropagation combines these dependencies with upstream gradients.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 48,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 49,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 37,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:local-fields",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l06",
+    "title": "Local receptive fields",
+    "aliases": [
+      "Receptive field",
+      "局部感受野"
+    ],
+    "keywords": [
+      "Local receptive fields",
+      "Receptive field",
+      "局部感受野"
+    ],
+    "summary": "A convolutional unit reads a small neighborhood rather than all input pixels.",
+    "explanation": "A convolutional unit reads a small neighborhood rather than all input pixels. The neighborhood size determines the local region used for one output value.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 13,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 21,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 38,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:conv-kernel",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l06",
+    "title": "Convolution kernels and shared weights",
+    "aliases": [
+      "Kernel",
+      "Convolution filter",
+      "卷积核",
+      "权重共享"
+    ],
+    "keywords": [
+      "Convolution kernels and shared weights",
+      "Kernel",
+      "Convolution filter",
+      "卷积核",
+      "权重共享"
+    ],
+    "summary": "A filter applies the same learned weights across input locations.",
+    "explanation": "A filter applies the same learned weights across input locations. Sliding it over the input produces a pattern detector that works at different positions.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 16,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 21,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 24,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 39,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:conv-padding",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l06",
+    "title": "Convolution padding",
+    "aliases": [
+      "Zero padding",
+      "填充"
+    ],
+    "keywords": [
+      "Convolution padding",
+      "Zero padding",
+      "填充"
+    ],
+    "summary": "Add artificial values around the input, commonly zeros, so the filter can cover positions near the borders.",
+    "explanation": "Add artificial values around the input, commonly zeros, so the filter can cover positions near the borders. Appropriate padding can preserve the spatial dimensions.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 17,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 40,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:conv-channels",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l06",
+    "title": "Multi-channel convolution",
+    "aliases": [
+      "Input channels",
+      "多通道卷积"
+    ],
+    "keywords": [
+      "Multi-channel convolution",
+      "Input channels",
+      "多通道卷积"
+    ],
+    "summary": "A filter has weights for each input channel and combines them to compute an output value.",
+    "explanation": "A filter has weights for each input channel and combines them to compute an output value. Multiple filters create multiple output channels.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 19,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 41,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:cnn-map",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l06",
+    "title": "Convolutional feature maps",
+    "aliases": [
+      "Feature map",
+      "特征图"
+    ],
+    "keywords": [
+      "Convolutional feature maps",
+      "Feature map",
+      "特征图"
+    ],
+    "summary": "The same two-dimensional filter produces an activation at each image location.",
+    "explanation": "The same two-dimensional filter produces an activation at each image location. Arranging the activations spatially yields a map of the local pattern responses.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 24,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 25,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 42,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:translation",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l06",
+    "title": "Translation equivariance",
+    "aliases": [
+      "Equivariance",
+      "平移等变性"
+    ],
+    "keywords": [
+      "Translation equivariance",
+      "Equivariance",
+      "平移等变性"
+    ],
+    "summary": "Moving the input moves the convolution output correspondingly in the usual shared-filter setting away from boundaries.",
+    "explanation": "Moving the input moves the convolution output correspondingly in the usual shared-filter setting away from boundaries. Equivariance means a predictable change of output.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 29,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 30,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 43,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:pooling",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l06",
+    "title": "Pooling layers",
+    "aliases": [
+      "Max pooling",
+      "池化"
+    ],
+    "keywords": [
+      "Pooling layers",
+      "Max pooling",
+      "池化"
+    ],
+    "summary": "Pooling aggregates a local window and usually lowers spatial resolution.",
+    "explanation": "Pooling aggregates a local window and usually lowers spatial resolution. Max pooling retains the largest activation from each window.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 32,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 34,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 44,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:cnn",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l06",
+    "title": "Convolutional neural network",
+    "aliases": [
+      "CNN",
+      "LeNet",
+      "AlexNet",
+      "卷积神经网络"
+    ],
+    "keywords": [
+      "Convolutional neural network",
+      "CNN",
+      "LeNet",
+      "AlexNet",
+      "卷积神经网络"
+    ],
+    "summary": "A CNN stacks layers such as convolution and pooling.",
+    "explanation": "A CNN stacks layers such as convolution and pooling. Early filters can detect simple local patterns that later layers combine into more complex features.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 37,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 39,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 47,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 45,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:decision-tree",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l08a",
+    "title": "Decision tree classification",
+    "aliases": [
+      "Decision tree",
+      "决策树"
+    ],
+    "keywords": [
+      "Decision tree classification",
+      "Decision tree",
+      "决策树"
+    ],
+    "summary": "A classifier follows feature tests from the root to a leaf.",
+    "explanation": "A classifier follows feature tests from the root to a leaf. The leaf supplies the prediction for examples that reach it.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 19,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 46,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:tree-training",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l08a",
+    "title": "Greedy tree induction",
+    "aliases": [
+      "ID3",
+      "Greedy split",
+      "决策树训练"
+    ],
+    "keywords": [
+      "Greedy tree induction",
+      "ID3",
+      "Greedy split",
+      "决策树训练"
+    ],
+    "summary": "A top-down tree learner extends one leaf at a time using a selected feature test.",
+    "explanation": "A top-down tree learner extends one leaf at a time using a selected feature test. Greedy induction keeps previously chosen splits.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 20,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 41,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 47,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:tree-stop",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l08a",
+    "title": "Tree stopping conditions",
+    "aliases": [
+      "Maximum depth",
+      "Stopping criteria",
+      "停止条件"
+    ],
+    "keywords": [
+      "Tree stopping conditions",
+      "Maximum depth",
+      "Stopping criteria",
+      "停止条件"
+    ],
+    "summary": "A branch can stop when the selected maximum depth is reached or no feature value can separate its examples further.",
+    "explanation": "A branch can stop when the selected maximum depth is reached or no feature value can separate its examples further. The leaf may predict its majority label.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 27,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 48,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:entropy",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l08a",
+    "title": "Entropy of class labels",
+    "aliases": [
+      "Shannon entropy",
+      "熵"
+    ],
+    "keywords": [
+      "Entropy of class labels",
+      "Shannon entropy",
+      "熵"
+    ],
+    "summary": "Class entropy is the probability-weighted average surprise.",
+    "explanation": "Class entropy is the probability-weighted average surprise. It is zero for a pure set and increases when the class distribution is more mixed.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 31,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 33,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 49,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:conditional-entropy",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l08a",
+    "title": "Conditional entropy of a split",
+    "aliases": [
+      "Conditional entropy",
+      "条件熵"
+    ],
+    "keywords": [
+      "Conditional entropy of a split",
+      "Conditional entropy",
+      "条件熵"
+    ],
+    "summary": "Calculate the entropy within every child and take an average weighted by the fraction of examples sent to each child.",
+    "explanation": "Calculate the entropy within every child and take an average weighted by the fraction of examples sent to each child.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 35,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 50,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:information-gain",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l08a",
+    "title": "Information gain",
+    "aliases": [
+      "IG",
+      "信息增益"
+    ],
+    "keywords": [
+      "Information gain",
+      "IG",
+      "信息增益"
+    ],
+    "summary": "Subtract the split's weighted child entropy from the parent entropy.",
+    "explanation": "Subtract the split's weighted child entropy from the parent entropy. A larger value means the split removed more uncertainty.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 36,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 40,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 51,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:numeric-split",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l08a",
+    "title": "Splitting numeric features",
+    "aliases": [
+      "Threshold split",
+      "数值特征划分"
+    ],
+    "keywords": [
+      "Splitting numeric features",
+      "Threshold split",
+      "数值特征划分"
+    ],
+    "summary": "Set a threshold and split the examples according to whether their feature value falls below it.",
+    "explanation": "Set a threshold and split the examples according to whether their feature value falls below it. Candidate thresholds can be tested between ordered observed values.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 42,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 52,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:tree-pruning",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l08a",
+    "title": "Decision tree pruning",
+    "aliases": [
+      "Post-pruning",
+      "剪枝"
+    ],
+    "keywords": [
+      "Decision tree pruning",
+      "Post-pruning",
+      "剪枝"
+    ],
+    "summary": "After induction, evaluate whether simplifying a branch helps on held-out data.",
+    "explanation": "After induction, evaluate whether simplifying a branch helps on held-out data. Replacing a subtree with a leaf can improve generalisation.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 46,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 49,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 53,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:regression-tree",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l08a",
+    "title": "Regression trees",
+    "aliases": [
+      "CART",
+      "回归树"
+    ],
+    "keywords": [
+      "Regression trees",
+      "CART",
+      "回归树"
+    ],
+    "summary": "For numerical targets, the leaf can predict the mean target of its training examples.",
+    "explanation": "For numerical targets, the leaf can predict the mean target of its training examples. Splits can be chosen by how much they reduce within-group target variation.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 50,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 51,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 52,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 54,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:bias-variance",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l08b",
+    "title": "Bias and variance decomposition",
+    "aliases": [
+      "Bias-variance trade-off",
+      "偏差方差"
+    ],
+    "keywords": [
+      "Bias and variance decomposition",
+      "Bias-variance trade-off",
+      "偏差方差"
+    ],
+    "summary": "Squared prediction error can be separated into squared bias, variance across training samples and irreducible noise.",
+    "explanation": "Squared prediction error can be separated into squared bias, variance across training samples and irreducible noise. Complexity can shift the balance between bias and variance.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 3,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 5,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 55,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:bagging",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l08b",
+    "title": "Bootstrap aggregation",
+    "aliases": [
+      "Bagging",
+      "Bootstrap",
+      "装袋法"
+    ],
+    "keywords": [
+      "Bootstrap aggregation",
+      "Bagging",
+      "Bootstrap",
+      "装袋法"
+    ],
+    "summary": "Sample training sets with replacement, fit a model to each sample and combine their predictions by averaging or voting.",
+    "explanation": "Sample training sets with replacement, fit a model to each sample and combine their predictions by averaging or voting.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 8,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 9,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 10,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 56,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:bagging-correlation",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l08b",
+    "title": "Correlation in bagging",
+    "aliases": [
+      "Ensemble diversity",
+      "模型相关性"
+    ],
+    "keywords": [
+      "Correlation in bagging",
+      "Ensemble diversity",
+      "模型相关性"
+    ],
+    "summary": "Averaging predictions reduces variance more effectively when the predictors disagree independently.",
+    "explanation": "Averaging predictions reduces variance more effectively when the predictors disagree independently. Positive correlation limits the reduction.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 13,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 57,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:random-forest",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l08b",
+    "title": "Random forests",
+    "aliases": [
+      "RF",
+      "随机森林"
+    ],
+    "keywords": [
+      "Random forests",
+      "RF",
+      "随机森林"
+    ],
+    "summary": "Bag decision trees and give each split a randomly selected set of candidate features.",
+    "explanation": "Bag decision trees and give each split a randomly selected set of candidate features. This reduces correlation among trees and improves the value of averaging.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 14,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 58,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:boosting",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l08b",
+    "title": "Boosting with weighted training data",
+    "aliases": [
+      "Boosting",
+      "提升方法"
+    ],
+    "keywords": [
+      "Boosting with weighted training data",
+      "Boosting",
+      "提升方法"
+    ],
+    "summary": "Train learners sequentially while shifting attention toward examples the current learner or ensemble handles poorly.",
+    "explanation": "Train learners sequentially while shifting attention toward examples the current learner or ensemble handles poorly.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 16,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 17,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 59,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:weak-learner",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l08b",
+    "title": "Weak learners and decision stumps",
+    "aliases": [
+      "Weak classifier",
+      "Decision stump",
+      "弱学习器",
+      "决策树桩"
+    ],
+    "keywords": [
+      "Weak learners and decision stumps",
+      "Weak classifier",
+      "Decision stump",
+      "弱学习器",
+      "决策树桩"
+    ],
+    "summary": "A weak binary classifier can perform slightly better than chance under the current training weights.",
+    "explanation": "A weak binary classifier can perform slightly better than chance under the current training weights. A decision stump uses one feature test.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 19,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 20,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 60,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:adaboost",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l08b",
+    "title": "Adaptive boosting",
+    "aliases": [
+      "AdaBoost",
+      "自适应提升"
+    ],
+    "keywords": [
+      "Adaptive boosting",
+      "AdaBoost",
+      "自适应提升"
+    ],
+    "summary": "Fit a weak learner to weighted examples, weight its contribution by its error, and increase the relative importance of examples it misclassified before the next round.",
+    "explanation": "Fit a weak learner to weighted examples, weight its contribution by its error, and increase the relative importance of examples it misclassified before the next round.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 23,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 61,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:additive-ensemble",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l08b",
+    "title": "Additive models and exponential loss",
+    "aliases": [
+      "Stagewise training",
+      "Exponential loss",
+      "加法模型",
+      "指数损失"
+    ],
+    "keywords": [
+      "Additive models and exponential loss",
+      "Stagewise training",
+      "Exponential loss",
+      "加法模型",
+      "指数损失"
+    ],
+    "summary": "AdaBoost can be interpreted as building a weighted sum of classifiers one stage at a time while reducing exponential loss.",
+    "explanation": "AdaBoost can be interpreted as building a weighted sum of classifiers one stage at a time while reducing exponential loss.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 35,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 36,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 37,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 62,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:joint-marginal",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l10",
+    "title": "Joint and marginal probability",
+    "aliases": [
+      "Joint probability",
+      "Marginalisation",
+      "联合概率",
+      "边缘概率"
+    ],
+    "keywords": [
+      "Joint and marginal probability",
+      "Joint probability",
+      "Marginalisation",
+      "联合概率",
+      "边缘概率"
+    ],
+    "summary": "Joint probability measures events occurring together.",
+    "explanation": "Joint probability measures events occurring together. A marginal is obtained by summing or integrating out the other variables.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 10,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 11,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 63,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:conditional-prob",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l10",
+    "title": "Conditional probability",
+    "aliases": [
+      "Conditional independence",
+      "条件概率",
+      "条件独立"
+    ],
+    "keywords": [
+      "Conditional probability",
+      "Conditional independence",
+      "条件概率",
+      "条件独立"
+    ],
+    "summary": "A conditional probability describes an event after observing another event.",
+    "explanation": "A conditional probability describes an event after observing another event. Conditional independence can hold within a known class even when the variables are dependent overall.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 13,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 15,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 16,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 64,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:bayes-rule",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l10",
+    "title": "Bayes rule",
+    "aliases": [
+      "Bayes theorem",
+      "贝叶斯公式"
+    ],
+    "keywords": [
+      "Bayes rule",
+      "Bayes theorem",
+      "贝叶斯公式"
+    ],
+    "summary": "Bayes rule combines a likelihood and prior and normalizes by the evidence to obtain a posterior probability.",
+    "explanation": "Bayes rule combines a likelihood and prior and normalizes by the evidence to obtain a posterior probability.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 17,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 20,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 65,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:likelihood",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l10",
+    "title": "Maximum likelihood and log-likelihood",
+    "aliases": [
+      "MLE",
+      "Log likelihood",
+      "最大似然",
+      "对数似然"
+    ],
+    "keywords": [
+      "Maximum likelihood and log-likelihood",
+      "MLE",
+      "Log likelihood",
+      "最大似然",
+      "对数似然"
+    ],
+    "summary": "Choose the model parameters that make the observed data most likely.",
+    "explanation": "Choose the model parameters that make the observed data most likely. A log transform preserves the maximizer and changes products of independent observation probabilities into sums.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 25,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 27,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 66,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:gaussian-mle",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l10",
+    "title": "Gaussian likelihood estimation",
+    "aliases": [
+      "Normal distribution",
+      "高斯分布参数估计"
+    ],
+    "keywords": [
+      "Gaussian likelihood estimation",
+      "Normal distribution",
+      "高斯分布参数估计"
+    ],
+    "summary": "For independent normal observations, the maximum-likelihood mean is the sample average and the variance is the average squared deviation from that mean.",
+    "explanation": "For independent normal observations, the maximum-likelihood mean is the sample average and the variance is the average squared deviation from that mean.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 29,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 34,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 35,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 67,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:bayesian-learning",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l10",
+    "title": "Bayesian learning",
+    "aliases": [
+      "Prior",
+      "Posterior",
+      "Model evidence",
+      "贝叶斯学习"
+    ],
+    "keywords": [
+      "Bayesian learning",
+      "Prior",
+      "Posterior",
+      "Model evidence",
+      "贝叶斯学习"
+    ],
+    "summary": "A prior describes plausible parameters before observing data.",
+    "explanation": "A prior describes plausible parameters before observing data. Combining it with the likelihood yields a posterior distribution over parameter values.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 37,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 38,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 41,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 68,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:bayes-classifier",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l10",
+    "title": "Generative Bayes classifier",
+    "aliases": [
+      "Generative classifier",
+      "Bayes classifier",
+      "生成式分类器"
+    ],
+    "keywords": [
+      "Generative Bayes classifier",
+      "Generative classifier",
+      "Bayes classifier",
+      "生成式分类器"
+    ],
+    "summary": "Estimate class priors and class-conditional feature distributions, then apply Bayes rule and select the class with the highest posterior.",
+    "explanation": "Estimate class priors and class-conditional feature distributions, then apply Bayes rule and select the class with the highest posterior.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 46,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 47,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 49,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 69,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:naive-bayes",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l10",
+    "title": "Naive Bayes",
+    "aliases": [
+      "NB",
+      "朴素贝叶斯"
+    ],
+    "keywords": [
+      "Naive Bayes",
+      "NB",
+      "朴素贝叶斯"
+    ],
+    "summary": "Assume the features are conditionally independent given the class.",
+    "explanation": "Assume the features are conditionally independent given the class. This lets the class-conditional likelihood factor into simpler per-feature terms.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 51,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 56,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 57,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 70,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:laplace-smoothing",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l10",
+    "title": "Laplace smoothing",
+    "aliases": [
+      "Add-one smoothing",
+      "拉普拉斯平滑"
+    ],
+    "keywords": [
+      "Laplace smoothing",
+      "Add-one smoothing",
+      "拉普拉斯平滑"
+    ],
+    "summary": "Add pseudo-counts when estimating categorical probabilities to keep an unseen event from making a whole feature likelihood zero.",
+    "explanation": "Add pseudo-counts when estimating categorical probabilities to keep an unseen event from making a whole feature likelihood zero.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 59,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 61,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 71,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:clustering",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l11",
+    "title": "Clustering",
+    "aliases": [
+      "Unsupervised clustering",
+      "聚类"
+    ],
+    "keywords": [
+      "Clustering",
+      "Unsupervised clustering",
+      "聚类"
+    ],
+    "summary": "Group observations so points within the same group are more similar than points in different groups.",
+    "explanation": "Group observations so points within the same group are more similar than points in different groups. The training data do not provide target cluster labels.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 4,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 72,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:kmeans",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l11",
+    "title": "K-means objective",
+    "aliases": [
+      "KMeans",
+      "K-means clustering",
+      "K均值"
+    ],
+    "keywords": [
+      "K-means objective",
+      "KMeans",
+      "K-means clustering",
+      "K均值"
+    ],
+    "summary": "Partition the observations into k groups and minimize the sum of squared distances to the assigned cluster mean.",
+    "explanation": "Partition the observations into k groups and minimize the sum of squared distances to the assigned cluster mean.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 7,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 73,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:lloyd",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l11",
+    "title": "Lloyd's algorithm",
+    "aliases": [
+      "Lloyd algorithm",
+      "劳埃德算法"
+    ],
+    "keywords": [
+      "Lloyd's algorithm",
+      "Lloyd algorithm",
+      "劳埃德算法"
+    ],
+    "summary": "Alternate between assigning each point to its nearest centroid and updating each centroid to the mean of its assigned points.",
+    "explanation": "Alternate between assigning each point to its nearest centroid and updating each centroid to the mean of its assigned points. Each step does not increase the objective.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 8,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 10,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 74,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:kmeans-init",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l11",
+    "title": "K-means initialization and local minima",
+    "aliases": [
+      "Random restarts",
+      "K均值初始化",
+      "局部最优"
+    ],
+    "keywords": [
+      "K-means initialization and local minima",
+      "Random restarts",
+      "K均值初始化",
+      "局部最优"
+    ],
+    "summary": "The final solution can depend on the starting centers.",
+    "explanation": "The final solution can depend on the starting centers. Run from several random initializations and keep the result with the lowest objective.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 11,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 12,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 13,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 75,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:kmedoids",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l11",
+    "title": "K-medoids",
+    "aliases": [
+      "Medoid",
+      "K中心点"
+    ],
+    "keywords": [
+      "K-medoids",
+      "Medoid",
+      "K中心点"
+    ],
+    "summary": "Represent each cluster by an observed point that minimizes the distance to its members.",
+    "explanation": "Represent each cluster by an observed point that minimizes the distance to its members. This can work with dissimilarities other than squared Euclidean distance.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 15,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 76,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:mvn",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l11",
+    "title": "Multivariate normal distribution",
+    "aliases": [
+      "MVN",
+      "Multivariate Gaussian",
+      "多元高斯分布"
+    ],
+    "keywords": [
+      "Multivariate normal distribution",
+      "MVN",
+      "Multivariate Gaussian",
+      "多元高斯分布"
+    ],
+    "summary": "A multivariate Gaussian describes continuous features through a mean vector and a covariance matrix.",
+    "explanation": "A multivariate Gaussian describes continuous features through a mean vector and a covariance matrix. The covariance governs spread and co-variation.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 30,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 39,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 77,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:gmm",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l11",
+    "title": "Gaussian mixture model",
+    "aliases": [
+      "GMM",
+      "高斯混合模型"
+    ],
+    "keywords": [
+      "Gaussian mixture model",
+      "GMM",
+      "高斯混合模型"
+    ],
+    "summary": "Combine several Gaussian components with nonnegative weights that sum to one.",
+    "explanation": "Combine several Gaussian components with nonnegative weights that sum to one. Each observation's generating component is hidden.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 42,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 44,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 60,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 78,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:responsibility",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l11",
+    "title": "Mixture responsibilities",
+    "aliases": [
+      "E-step",
+      "Soft assignment",
+      "责任度"
+    ],
+    "keywords": [
+      "Mixture responsibilities",
+      "E-step",
+      "Soft assignment",
+      "责任度"
+    ],
+    "summary": "Compute the posterior probability that each Gaussian component generated an observation.",
+    "explanation": "Compute the posterior probability that each Gaussian component generated an observation. Standardize the component's weighted density by the total mixture density at that point.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 65,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 87,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 79,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:em",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l11",
+    "title": "Expectation maximization",
+    "aliases": [
+      "EM",
+      "E-step",
+      "M-step",
+      "期望最大化"
+    ],
+    "keywords": [
+      "Expectation maximization",
+      "EM",
+      "E-step",
+      "M-step",
+      "期望最大化"
+    ],
+    "summary": "Alternate between using current parameters to estimate latent assignment probabilities and updating the model parameters to maximize the resulting expected complete-data objective.",
+    "explanation": "Alternate between using current parameters to estimate latent assignment probabilities and updating the model parameters to maximize the resulting expected complete-data objective.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 59,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 85,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 87,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 88,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 80,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:sequence-data",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l12",
+    "title": "Sequential data and chronological testing",
+    "aliases": [
+      "Time series",
+      "Temporal split",
+      "序列数据",
+      "时间切分"
+    ],
+    "keywords": [
+      "Sequential data and chronological testing",
+      "Time series",
+      "Temporal split",
+      "序列数据",
+      "时间切分"
+    ],
+    "summary": "Observations can form a meaningful ordered sequence.",
+    "explanation": "Observations can form a meaningful ordered sequence. For predicting future observations, preserve time order during train and test splitting to avoid using future information.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 9,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 11,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 12,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 81,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:markov",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l12",
+    "title": "Markov models and n-grams",
+    "aliases": [
+      "Markov assumption",
+      "N-gram",
+      "马尔可夫模型"
+    ],
+    "keywords": [
+      "Markov models and n-grams",
+      "Markov assumption",
+      "N-gram",
+      "马尔可夫模型"
+    ],
+    "summary": "A finite-order model approximates the next-token probability using only a fixed number of recent tokens.",
+    "explanation": "A finite-order model approximates the next-token probability using only a fixed number of recent tokens. This simplifies the conditional factors in a sequence probability.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 17,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 20,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 22,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 82,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:sequence-embedding",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l12",
+    "title": "Token embeddings",
+    "aliases": [
+      "Word embedding",
+      "Word2Vec",
+      "词嵌入"
+    ],
+    "keywords": [
+      "Token embeddings",
+      "Word embedding",
+      "Word2Vec",
+      "词嵌入"
+    ],
+    "summary": "Map a categorical token to a learned dense vector.",
+    "explanation": "Map a categorical token to a learned dense vector. Embeddings can be trained with the model or pretrained, for example by predicting context words.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 35,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 36,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 39,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 83,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:causal-sequence",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l12",
+    "title": "Causal sequence-to-sequence layers",
+    "aliases": [
+      "Causal sequence model",
+      "因果序列"
+    ],
+    "keywords": [
+      "Causal sequence-to-sequence layers",
+      "Causal sequence model",
+      "因果序列"
+    ],
+    "summary": "A causal layer restricts each output to available current or past inputs, so training does not use information that will be missing at prediction time.",
+    "explanation": "A causal layer restricts each output to available current or past inputs, so training does not use information that will be missing at prediction time.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 47,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 48,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 84,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:autoregressive",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l12",
+    "title": "Autoregressive sequence modelling",
+    "aliases": [
+      "Next-token prediction",
+      "自回归"
+    ],
+    "keywords": [
+      "Autoregressive sequence modelling",
+      "Next-token prediction",
+      "自回归"
+    ],
+    "summary": "Learn to predict the next element given earlier elements.",
+    "explanation": "Learn to predict the next element given earlier elements. During sampling, feed each generated value back into the model as part of its next input.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 52,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 54,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 85,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:rnn",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l12",
+    "title": "Recurrent neural network",
+    "aliases": [
+      "RNN",
+      "循环神经网络"
+    ],
+    "keywords": [
+      "Recurrent neural network",
+      "RNN",
+      "循环神经网络"
+    ],
+    "summary": "A recurrent layer reuses the same transition across time steps.",
+    "explanation": "A recurrent layer reuses the same transition across time steps. Each step combines the new input with a state summarizing earlier steps.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 59,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 62,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 86,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:bptt",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l12",
+    "title": "Backpropagation through time",
+    "aliases": [
+      "BPTT",
+      "时间反向传播"
+    ],
+    "keywords": [
+      "Backpropagation through time",
+      "BPTT",
+      "时间反向传播"
+    ],
+    "summary": "Unroll the repeated recurrent cell over the input sequence.",
+    "explanation": "Unroll the repeated recurrent cell over the input sequence. Backpropagate the sequence loss through the unrolled graph and accumulate contributions for shared parameters.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 65,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 66,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 67,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 87,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:vanishing-gradient",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l12",
+    "title": "Vanishing gradients in recurrent networks",
+    "aliases": [
+      "Long-term dependency",
+      "梯度消失",
+      "长期依赖"
+    ],
+    "keywords": [
+      "Vanishing gradients in recurrent networks",
+      "Long-term dependency",
+      "梯度消失",
+      "长期依赖"
+    ],
+    "summary": "Repeated gradient transformations over many time steps can reduce the early training signal.",
+    "explanation": "Repeated gradient transformations over many time steps can reduce the early training signal. Basic recurrent networks may therefore struggle to learn long-range dependencies.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 69,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 70,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 88,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:lstm",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l12",
+    "title": "Long short-term memory",
+    "aliases": [
+      "LSTM",
+      "Forget gate",
+      "长短期记忆网络",
+      "遗忘门"
+    ],
+    "keywords": [
+      "Long short-term memory",
+      "LSTM",
+      "Forget gate",
+      "长短期记忆网络",
+      "遗忘门"
+    ],
+    "summary": "An LSTM carries a separate cell state.",
+    "explanation": "An LSTM carries a separate cell state. Learned gates control what to retain, what new information to add, and what part of the updated state to expose.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 71,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 75,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 76,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 77,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 80,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 89,
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:teacher-forcing",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureId": "aip304-2026-materials:l12",
+    "title": "Teacher forcing",
+    "aliases": [
+      "Teacher forcing",
+      "教师强制"
+    ],
+    "keywords": [
+      "Teacher forcing",
+      "Teacher forcing",
+      "教师强制"
+    ],
+    "summary": "Train an autoregressive decoder using the known previous target as input at each step.",
+    "explanation": "Train an autoregressive decoder using the known previous target as input at each step. During generation, each next input instead comes from the model's sampled output.",
+    "examples": [],
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 89,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 90,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "displayOrder": 90,
+    "verificationStatus": "reviewed"
   }
 ]

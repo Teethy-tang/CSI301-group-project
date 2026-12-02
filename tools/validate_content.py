@@ -48,7 +48,12 @@ def validate(root=ROOT):
      assert info['sources']
      for ref in info['sources']:source(ref)
   for info in course['teachingInfo']:assert info.get('kind','general') in ['lecture','lab_tutorial','general']
+  lecture_labels=set()
   for l in ids['lectures'].values():
+   number=l['lectureNumber'];suffix=l.get('lectureSuffix')
+   assert type(number) is int and number>0
+   assert suffix is None or (isinstance(suffix,str) and re.fullmatch(r'[A-Z]',suffix))
+   label=(number,suffix);assert label not in lecture_labels;lecture_labels.add(label)
    assert l['courseId']==course['id']
    for m in l['materialIds']:assert m in ids['materials']
    for ref in l['sources']:source(ref)

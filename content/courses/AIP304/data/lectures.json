@@ -70,5 +70,199 @@
         "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
       }
     ]
+  },
+  {
+    "id": "aip304-2026-materials:l04",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureNumber": 4,
+    "teachingWeek": null,
+    "title": "Support Vector Machines and Softmax Loss",
+    "summary": "From linear decision boundaries and margins to hinge loss and multiclass loss functions.",
+    "displayOrder": 4,
+    "materialIds": [
+      "aip304-2026-materials:slides-l04"
+    ],
+    "verificationStatus": "reviewed",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l04",
+        "pageNumber": 1,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ]
+  },
+  {
+    "id": "aip304-2026-materials:l05",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureNumber": 5,
+    "teachingWeek": null,
+    "title": "Neural Networks and Backpropagation",
+    "summary": "Feedforward layers, activation functions, computational graphs and reverse-mode gradient calculation.",
+    "displayOrder": 5,
+    "materialIds": [
+      "aip304-2026-materials:slides-l05"
+    ],
+    "verificationStatus": "reviewed",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 1,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ]
+  },
+  {
+    "id": "aip304-2026-materials:l06",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureNumber": 6,
+    "teachingWeek": null,
+    "title": "Convolutional Neural Networks",
+    "summary": "Local filters, shared weights, image feature maps, pooling and classic CNN architectures.",
+    "displayOrder": 6,
+    "materialIds": [
+      "aip304-2026-materials:slides-l06"
+    ],
+    "verificationStatus": "reviewed",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 2,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ]
+  },
+  {
+    "id": "aip304-2026-materials:l08a",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureNumber": 8,
+    "teachingWeek": null,
+    "title": "Decision Trees",
+    "summary": "Tree induction, splits, entropy, information gain, pruning and regression trees. The source cover is labelled Lecture 8.",
+    "displayOrder": 7,
+    "materialIds": [
+      "aip304-2026-materials:slides-l08a"
+    ],
+    "verificationStatus": "reviewed",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 2,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "lectureSuffix": "A"
+  },
+  {
+    "id": "aip304-2026-materials:l08b",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureNumber": 8,
+    "teachingWeek": null,
+    "title": "Bagging and Boosting",
+    "summary": "Bias and variance, bootstrap aggregation, random forests, weak learners and AdaBoost. The source cover is labelled Lecture 8.",
+    "displayOrder": 8,
+    "materialIds": [
+      "aip304-2026-materials:slides-l08b"
+    ],
+    "verificationStatus": "reviewed",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 1,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "lectureSuffix": "B"
+  },
+  {
+    "id": "aip304-2026-materials:l10",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureNumber": 10,
+    "teachingWeek": null,
+    "title": "Probabilistic Models",
+    "summary": "Probability rules, likelihood, Bayesian learning, generative classifiers and naive Bayes.",
+    "displayOrder": 9,
+    "materialIds": [
+      "aip304-2026-materials:slides-l10"
+    ],
+    "verificationStatus": "reviewed",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 2,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ]
+  },
+  {
+    "id": "aip304-2026-materials:l11",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureNumber": 11,
+    "teachingWeek": null,
+    "title": "K-Means and the EM Algorithm",
+    "summary": "Clustering objectives, Gaussian mixtures, latent assignments and expectation maximization.",
+    "displayOrder": 10,
+    "materialIds": [
+      "aip304-2026-materials:slides-l11"
+    ],
+    "verificationStatus": "reviewed",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 2,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ]
+  },
+  {
+    "id": "aip304-2026-materials:l12",
+    "courseId": "aip304",
+    "courseVersionId": "aip304-2026-materials",
+    "lectureNumber": 12,
+    "teachingWeek": null,
+    "title": "Sequence Models, RNNs and LSTM",
+    "summary": "Sequential data, Markov models, embeddings, recurrence, backpropagation through time and LSTM gates.",
+    "displayOrder": 11,
+    "materialIds": [
+      "aip304-2026-materials:slides-l12"
+    ],
+    "verificationStatus": "reviewed",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 2,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ]
   }
 ]

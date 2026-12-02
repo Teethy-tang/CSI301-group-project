@@ -165,3 +165,10 @@ Gradle Wrapper 的 assembleDebug、assembleDebugAndroidTest、testDebugUnitTest 
 共享校园照片延伸到课程详情、笔记、社区、日程、设置和其他功能页。PDF 阅读器外围使用更淡的照片，全屏图谱沿用中心楼近景。
 
 构建、单元测试和 Lint 通过。新版覆盖安装至 API 37 模拟器，LayoutFlowTest 与 LearningFlowTest 共 8 项通过。已打开并截图检查课程详情、My Notes、Community、Schedule 和设置入口。
+
+
+## AIP304 Lecture Map 与 Knowledge Map（2026-12-02）
+
+AIP304 接入 11 份课件、91 个核心知识点和 111 条关系，分别绑定课件原文物理页。两份原文均为 Lecture 8，应用用 8A 和 8B 区分。未收到正文标为 Lecture 7 或 9 的课件，因此地图不推断其编号。保留已有内容 ID，独立人工复核仍待完成。
+
+课程校验通过，两门课共 196 个节点，资料哈希、引用页码和前置关系无环检查通过。Gradle 构建、21 项单元测试和 Lint 通过。API 37 模拟器的 9 项 LearningFlowTest／LayoutFlowTest 通过，包含 8A／8B 关系查看、8B 讲次跳转及全量知识图到 Lecture 12 LSTM 物理第 71 页。

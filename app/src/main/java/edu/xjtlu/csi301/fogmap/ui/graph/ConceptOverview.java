@@ -70,7 +70,7 @@ public final class ConceptOverview {
                     .findFirst().orElse(node.title);
             if(fullCourse){
                 CourseData.Lecture lecture=course.lecture(node.lectureId);
-                String group=view.getContext().getString(R.string.lecture_number_only,lecture.lectureNumber);
+                String group=view.getContext().getString(R.string.lecture_number_only,lecture.numberLabel());
                 String listTitle=view.getContext().getString(R.string.concept_with_lecture,group,node.title);
                 GraphView.Item item=new GraphView.Item(node.id,listTitle,null,shortTitle);
                 groups.computeIfAbsent(group,ignored->new ArrayList<>()).add(item);

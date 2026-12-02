@@ -26,6 +26,16 @@ public final class CourseData {
     public static class Lecture {
         public String id, courseId, courseVersionId, title, summary, verificationStatus;
         public int lectureNumber, displayOrder;
+        public String lectureSuffix;
+
+        public String numberLabel() {
+            return lectureNumber + (lectureSuffix == null ? "" : lectureSuffix);
+        }
+
+        public String badgeLabel() {
+            return String.format(Locale.ROOT, "L%02d%s", lectureNumber,
+                    lectureSuffix == null ? "" : lectureSuffix);
+        }
         public Integer teachingWeek;
         public List<String> materialIds = new ArrayList<>();
         public List<Source> sources = new ArrayList<>();

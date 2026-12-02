@@ -55,12 +55,27 @@ public final class CoursesFragment extends ScreenFragment {
             TextView code=new TextView(requireContext());code.setText(data.course.code);code.setTextSize(13);code.setTypeface(null,Typeface.BOLD);code.setLetterSpacing(.08f);code.setTextColor(0xff34465f);top.addView(code,new LinearLayout.LayoutParams(0,-2,1));
             View illustration=new ConnectionArt(requireContext());illustration.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);top.addView(illustration,new LinearLayout.LayoutParams(dp(72),dp(45)));
             TextView name=heading(data.course.name);titleIcon(name,courseIcon(data.course.name));name.setTextIsSelectable(false);name.setTextSize(21);name.setPadding(0,dp(10),0,dp(12));
-            TextView coverage=caption(getString(data.manifest.coverage.isCompleteCourse?R.string.discovery_complete:R.string.discovery_sample, data.lectures.stream().mapToInt(l->l.lectureNumber).min().orElse(0)+"\u2013"+data.lectures.stream().mapToInt(l->l.lectureNumber).max().orElse(0)));coverage.setTextIsSelectable(false);
+            if (!data.lectures.isEmpty()) {
+                TextView coverage = caption(getString(data.manifest.coverage.isCompleteCourse
+                        ? R.string.discovery_complete : R.string.discovery_sample, lectureRanges(data)));
+                coverage.setTextIsSelectable(false);
+            }
             TextView action=text(getString(R.string.discovery_explore),14);action.setTextIsSelectable(false);action.setTypeface(null,Typeface.BOLD);action.setTextColor(0xff365898);action.setPadding(0,dp(10),0,0);
         }finally{content=parent;}
         card.setClickable(true);card.setFocusable(true);
         android.util.TypedValue ripple=new android.util.TypedValue();requireContext().getTheme().resolveAttribute(android.R.attr.selectableItemBackground,ripple,true);card.setForeground(androidx.appcompat.content.res.AppCompatResources.getDrawable(requireContext(),ripple.resourceId));
         card.setOnClickListener(v->go(R.id.study,scope(data.course.id,null,null)));
+    }
+    private String lectureRanges(CourseData data) {
+        int[] numbers = data.lectures.stream().mapToInt(lecture -> lecture.lectureNumber)
+                .distinct().sorted().toArray();
+        java.util.StringJoiner ranges = new java.util.StringJoiner(", ");
+        for (int start = 0, end = 0; start < numbers.length; start = ++end) {
+            while (end + 1 < numbers.length && numbers[end + 1] == numbers[end] + 1) end++;
+            ranges.add(start == end ? String.valueOf(numbers[start])
+                    : numbers[start] + "\u2013" + numbers[end]);
+        }
+        return ranges.toString();
     }
     /** Small decorative knowledge-connection motif; carries no course-data meaning. */
     private static final class ConnectionArt extends View{

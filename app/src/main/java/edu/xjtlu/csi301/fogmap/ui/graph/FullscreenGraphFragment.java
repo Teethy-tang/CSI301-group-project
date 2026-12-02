@@ -64,7 +64,7 @@ public final class FullscreenGraphFragment extends Fragment {
             if (conceptOverview) {
                 graphTitle = getString(R.string.concept_map_scope, data.course.code);
             } else if (selected != null) {
-                graphTitle = getString(R.string.lecture_switch_scope, data.course.code, selected.lectureNumber);
+                graphTitle = getString(R.string.lecture_switch_scope, data.course.code, selected.numberLabel());
             } else if (node != null || lecture != null) {
                 graphTitle = getString(R.string.graph_detail_scope, data.course.code,
                         node != null ? node.title : lecture.title);

@@ -727,5 +727,2273 @@
       }
     ],
     "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-binary-hyperplane",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:binary",
+    "toNodeId": "aip304-2026-materials:hyperplane",
+    "type": "prerequisite",
+    "reason": "The binary linear score is the quantity whose zero set gives the separating hyperplane.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 3,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l04",
+        "pageNumber": 5,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-hyperplane-max-margin",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:hyperplane",
+    "toNodeId": "aip304-2026-materials:max-margin",
+    "type": "prerequisite",
+    "reason": "A candidate boundary is needed before comparing distances from the nearest data points.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l04",
+        "pageNumber": 5,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l04",
+        "pageNumber": 8,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-max-margin-svm-objective",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:max-margin",
+    "toNodeId": "aip304-2026-materials:svm-objective",
+    "type": "prerequisite",
+    "reason": "The weight norm is a way to write the geometric margin as an optimization objective.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l04",
+        "pageNumber": 8,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l04",
+        "pageNumber": 14,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-svm-objective-soft-margin",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:svm-objective",
+    "toNodeId": "aip304-2026-materials:soft-margin",
+    "type": "prerequisite",
+    "reason": "The soft-margin objective relaxes the separating constraints of the hard-margin objective.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l04",
+        "pageNumber": 14,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l04",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-soft-margin-hinge",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:soft-margin",
+    "toNodeId": "aip304-2026-materials:hinge",
+    "type": "prerequisite",
+    "reason": "Eliminating the slack variables yields hinge penalties on violated margins.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l04",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l04",
+        "pageNumber": 19,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-hinge-multiclass-svm",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:hinge",
+    "toNodeId": "aip304-2026-materials:multiclass-svm",
+    "type": "prerequisite",
+    "reason": "The multiclass form uses hinge penalties against all competing classes.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l04",
+        "pageNumber": 19,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l04",
+        "pageNumber": 21,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-softmax-softmax-loss",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:softmax",
+    "toNodeId": "aip304-2026-materials:softmax-loss",
+    "type": "prerequisite",
+    "reason": "Softmax probabilities provide the true-class probability used by the loss.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 34,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l04",
+        "pageNumber": 34,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-multiclass-svm-softmax-loss",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:multiclass-svm",
+    "toNodeId": "aip304-2026-materials:softmax-loss",
+    "type": "related",
+    "reason": "Both train from class scores but enforce different objectives.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l04",
+        "pageNumber": 21,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l04",
+        "pageNumber": 34,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-regularization-soft-margin",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:regularization",
+    "toNodeId": "aip304-2026-materials:soft-margin",
+    "type": "related",
+    "reason": "The SVM weight penalty and L2 regularisation both discourage large weights.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 28,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l04",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-binary-feedforward",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:binary",
+    "toNodeId": "aip304-2026-materials:feedforward",
+    "type": "related",
+    "reason": "A neural network can build on the linear score by transforming inputs through more layers.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 3,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 5,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-activation-feedforward",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:activation",
+    "toNodeId": "aip304-2026-materials:feedforward",
+    "type": "prerequisite",
+    "reason": "Nonlinear activations let successive linear transforms represent nonlinear functions.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 6,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 5,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-gradient-nn-training",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:gradient",
+    "toNodeId": "aip304-2026-materials:nn-training",
+    "type": "prerequisite",
+    "reason": "Neural network weight updates apply the same descent rule to parameters of many layers.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 32,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 9,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-feedforward-computation-graph",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:feedforward",
+    "toNodeId": "aip304-2026-materials:computation-graph",
+    "type": "prerequisite",
+    "reason": "A feedforward model can be decomposed into graph operations and intermediate values.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 5,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 10,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-computation-graph-backprop",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:computation-graph",
+    "toNodeId": "aip304-2026-materials:backprop",
+    "type": "prerequisite",
+    "reason": "The reverse pass follows dependencies recorded by the computation graph.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 10,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 45,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-chain-rule-backprop",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:chain-rule",
+    "toNodeId": "aip304-2026-materials:backprop",
+    "type": "prerequisite",
+    "reason": "Local derivatives are composed using the chain rule.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 25,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 45,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-backprop-nn-training",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:backprop",
+    "toNodeId": "aip304-2026-materials:nn-training",
+    "type": "prerequisite",
+    "reason": "The optimizer needs the parameter gradients produced by backpropagation.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 45,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 9,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-backprop-vector-gradient",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:backprop",
+    "toNodeId": "aip304-2026-materials:vector-gradient",
+    "type": "prerequisite",
+    "reason": "The same backward update principle applies when an operation acts on vectors.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 45,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 48,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-sigmoid-activation",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:sigmoid",
+    "toNodeId": "aip304-2026-materials:activation",
+    "type": "related",
+    "reason": "The sigmoid is one of the activation functions compared in this lecture.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 21,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 6,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-feedforward-cnn",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:feedforward",
+    "toNodeId": "aip304-2026-materials:cnn",
+    "type": "prerequisite",
+    "reason": "A CNN builds a feedforward stack from spatially structured layers.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 5,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 37,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-local-fields-conv-kernel",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:local-fields",
+    "toNodeId": "aip304-2026-materials:conv-kernel",
+    "type": "prerequisite",
+    "reason": "The receptive field defines which input entries the filter uses at each location.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 13,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 16,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-conv-kernel-conv-padding",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:conv-kernel",
+    "toNodeId": "aip304-2026-materials:conv-padding",
+    "type": "prerequisite",
+    "reason": "The size and placement of the filter determine which positions need border padding.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 16,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 17,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-conv-kernel-conv-channels",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:conv-kernel",
+    "toNodeId": "aip304-2026-materials:conv-channels",
+    "type": "prerequisite",
+    "reason": "Each channel contributes a spatial filter to a combined activation.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 16,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-conv-channels-cnn-map",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:conv-channels",
+    "toNodeId": "aip304-2026-materials:cnn-map",
+    "type": "prerequisite",
+    "reason": "A filter combines channels at every spatial position to form one feature map.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 24,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-cnn-map-pooling",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:cnn-map",
+    "toNodeId": "aip304-2026-materials:pooling",
+    "type": "prerequisite",
+    "reason": "Pooling summarizes neighborhoods in the feature map.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 24,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 32,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-conv-kernel-translation",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:conv-kernel",
+    "toNodeId": "aip304-2026-materials:translation",
+    "type": "prerequisite",
+    "reason": "Reusing the same filter across positions creates translation equivariance.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 16,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 29,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-pooling-cnn",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:pooling",
+    "toNodeId": "aip304-2026-materials:cnn",
+    "type": "prerequisite",
+    "reason": "Pooling is a component used in the discussed CNN architectures.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 32,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 37,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-cnn-map-cnn",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:cnn-map",
+    "toNodeId": "aip304-2026-materials:cnn",
+    "type": "prerequisite",
+    "reason": "Successive convolutional layers transform features represented as maps.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 24,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 37,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-targets-decision-tree",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:targets",
+    "toNodeId": "aip304-2026-materials:decision-tree",
+    "type": "prerequisite",
+    "reason": "A classification tree learns feature decisions from labelled examples.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 32,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-nonlinear-decision-tree",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:nonlinear",
+    "toNodeId": "aip304-2026-materials:decision-tree",
+    "type": "related",
+    "reason": "A tree can partition feature space with multiple splits instead of one linear boundary.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 38,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-decision-tree-tree-training",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:decision-tree",
+    "toNodeId": "aip304-2026-materials:tree-training",
+    "type": "prerequisite",
+    "reason": "The target object must be understood before learning its internal feature tests.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 20,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-tree-training-tree-stop",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:tree-training",
+    "toNodeId": "aip304-2026-materials:tree-stop",
+    "type": "prerequisite",
+    "reason": "The recursive split procedure needs a rule for when to stop extending a branch.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 20,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 27,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-entropy-conditional-entropy",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:entropy",
+    "toNodeId": "aip304-2026-materials:conditional-entropy",
+    "type": "prerequisite",
+    "reason": "The split score weights the entropies of its child distributions.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 31,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 35,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-conditional-entropy-information-gain",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:conditional-entropy",
+    "toNodeId": "aip304-2026-materials:information-gain",
+    "type": "prerequisite",
+    "reason": "The weighted after-split entropy is subtracted from the parent entropy.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 35,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 36,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-information-gain-numeric-split",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:information-gain",
+    "toNodeId": "aip304-2026-materials:numeric-split",
+    "type": "prerequisite",
+    "reason": "Information gain can rank competing threshold splits.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 36,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 42,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-tree-training-tree-pruning",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:tree-training",
+    "toNodeId": "aip304-2026-materials:tree-pruning",
+    "type": "prerequisite",
+    "reason": "Pruning simplifies a tree after it has been induced.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 20,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 46,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-validation-tree-pruning",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:validation",
+    "toNodeId": "aip304-2026-materials:tree-pruning",
+    "type": "prerequisite",
+    "reason": "Held-out examples estimate whether removing branches improves prediction outside the training set.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 44,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 46,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-decision-tree-regression-tree",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:decision-tree",
+    "toNodeId": "aip304-2026-materials:regression-tree",
+    "type": "related",
+    "reason": "Both use recursive feature tests but predict different kinds of targets.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 50,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-complexity-bias-variance",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:complexity",
+    "toNodeId": "aip304-2026-materials:bias-variance",
+    "type": "related",
+    "reason": "Model complexity affects the bias and variance trade-off.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 42,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 3,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-bias-variance-bagging",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:bias-variance",
+    "toNodeId": "aip304-2026-materials:bagging",
+    "type": "prerequisite",
+    "reason": "The decomposition helps explain why averaging learners can reduce variance.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 3,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 8,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-bagging-bagging-correlation",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:bagging",
+    "toNodeId": "aip304-2026-materials:bagging-correlation",
+    "type": "prerequisite",
+    "reason": "Correlation restricts the variance reduction from averaging bagged predictors.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 8,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 13,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-bagging-random-forest",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:bagging",
+    "toNodeId": "aip304-2026-materials:random-forest",
+    "type": "prerequisite",
+    "reason": "A random forest starts from bagged trees and adds random feature selection.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 8,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 14,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-decision-tree-random-forest",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:decision-tree",
+    "toNodeId": "aip304-2026-materials:random-forest",
+    "type": "prerequisite",
+    "reason": "Each classifier in the forest is built by learning a decision tree.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 14,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-bagging-correlation-random-forest",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:bagging-correlation",
+    "toNodeId": "aip304-2026-materials:random-forest",
+    "type": "prerequisite",
+    "reason": "Random feature subsets help decorrelate trees and improve the ensemble average.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 13,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 14,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-decision-tree-weak-learner",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:decision-tree",
+    "toNodeId": "aip304-2026-materials:weak-learner",
+    "type": "prerequisite",
+    "reason": "A decision stump is the smallest useful split-based tree in the lecture example.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08a",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 19,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-boosting-adaboost",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:boosting",
+    "toNodeId": "aip304-2026-materials:adaboost",
+    "type": "prerequisite",
+    "reason": "AdaBoost is a concrete update rule for learner and example weights.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 16,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-weak-learner-adaboost",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:weak-learner",
+    "toNodeId": "aip304-2026-materials:adaboost",
+    "type": "prerequisite",
+    "reason": "AdaBoost combines a sequence of weak classifiers.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 19,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-adaboost-additive-ensemble",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:adaboost",
+    "toNodeId": "aip304-2026-materials:additive-ensemble",
+    "type": "prerequisite",
+    "reason": "Its final prediction is a weighted sum with a stagewise loss interpretation.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 18,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 35,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-bagging-boosting",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:bagging",
+    "toNodeId": "aip304-2026-materials:boosting",
+    "type": "related",
+    "reason": "Both combine learners, while boosting changes training weights sequentially.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 8,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l08b",
+        "pageNumber": 16,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-joint-marginal-conditional-prob",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:joint-marginal",
+    "toNodeId": "aip304-2026-materials:conditional-prob",
+    "type": "prerequisite",
+    "reason": "A conditional probability can be obtained from a joint probability divided by the conditioning event probability.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 10,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 13,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-conditional-prob-bayes-rule",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:conditional-prob",
+    "toNodeId": "aip304-2026-materials:bayes-rule",
+    "type": "prerequisite",
+    "reason": "Bayes rule relates the two directions of conditional probability.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 13,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 17,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-likelihood-gaussian-mle",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:likelihood",
+    "toNodeId": "aip304-2026-materials:gaussian-mle",
+    "type": "prerequisite",
+    "reason": "The Gaussian estimators maximize a specific continuous model's likelihood.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 25,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 29,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-bayes-rule-bayesian-learning",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:bayes-rule",
+    "toNodeId": "aip304-2026-materials:bayesian-learning",
+    "type": "prerequisite",
+    "reason": "Learning a posterior over parameters applies Bayes rule to data and parameters.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 17,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 37,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-bayes-rule-bayes-classifier",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:bayes-rule",
+    "toNodeId": "aip304-2026-materials:bayes-classifier",
+    "type": "prerequisite",
+    "reason": "The classifier converts class-conditional densities and class priors into class posteriors.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 17,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 46,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-bayes-classifier-naive-bayes",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:bayes-classifier",
+    "toNodeId": "aip304-2026-materials:naive-bayes",
+    "type": "prerequisite",
+    "reason": "Naive Bayes specializes the generative classifier with a factorized likelihood.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 46,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 51,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-naive-bayes-laplace-smoothing",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:naive-bayes",
+    "toNodeId": "aip304-2026-materials:laplace-smoothing",
+    "type": "prerequisite",
+    "reason": "Smoothing addresses zero factors in a product of estimated categorical probabilities.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 51,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 59,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-logistic-bayes-classifier",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:logistic",
+    "toNodeId": "aip304-2026-materials:bayes-classifier",
+    "type": "related",
+    "reason": "The lecture compares modelling the class posterior directly with modelling features given the class.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l03",
+        "pageNumber": 24,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 46,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-loss-gaussian-mle",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:loss",
+    "toNodeId": "aip304-2026-materials:gaussian-mle",
+    "type": "related",
+    "reason": "The probabilistic lecture relates least squares to maximum likelihood under Gaussian observation noise.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l02",
+        "pageNumber": 7,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 29,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-clustering-kmeans",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:clustering",
+    "toNodeId": "aip304-2026-materials:kmeans",
+    "type": "prerequisite",
+    "reason": "The K-means objective defines one particular criterion for grouping unlabelled observations.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 4,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 7,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-kmeans-lloyd",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:kmeans",
+    "toNodeId": "aip304-2026-materials:lloyd",
+    "type": "prerequisite",
+    "reason": "The assignment and mean updates each optimize one side of the K-means objective.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 7,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 8,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-lloyd-kmeans-init",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:lloyd",
+    "toNodeId": "aip304-2026-materials:kmeans-init",
+    "type": "prerequisite",
+    "reason": "Different starting centroids can drive Lloyd iterations into different local minima.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 8,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 11,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-kmeans-kmedoids",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:kmeans",
+    "toNodeId": "aip304-2026-materials:kmedoids",
+    "type": "related",
+    "reason": "Both alternate around cluster representatives but medoids use observed representatives and can use another dissimilarity measure.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 7,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 15,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-gaussian-mle-mvn",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:gaussian-mle",
+    "toNodeId": "aip304-2026-materials:mvn",
+    "type": "prerequisite",
+    "reason": "The mean and variance of one normal variable motivate the vector mean and covariance for several variables.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 29,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 30,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-mvn-gmm",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:mvn",
+    "toNodeId": "aip304-2026-materials:gmm",
+    "type": "prerequisite",
+    "reason": "Each component of a Gaussian mixture can be a multivariate normal.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 30,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 42,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-gmm-responsibility",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:gmm",
+    "toNodeId": "aip304-2026-materials:responsibility",
+    "type": "prerequisite",
+    "reason": "Component densities and mixture weights determine the posterior assignment probabilities.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 42,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 65,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-responsibility-em",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:responsibility",
+    "toNodeId": "aip304-2026-materials:em",
+    "type": "prerequisite",
+    "reason": "Soft assignments from the E-step are used by the M-step to update component parameters.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 65,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 59,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-likelihood-em",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:likelihood",
+    "toNodeId": "aip304-2026-materials:em",
+    "type": "prerequisite",
+    "reason": "EM is used to optimize a likelihood when a latent assignment is missing.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 25,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 59,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-lloyd-em",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:lloyd",
+    "toNodeId": "aip304-2026-materials:em",
+    "type": "related",
+    "reason": "Both alternate assignment-related and parameter updates, but Gaussian mixture EM uses soft assignments.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 8,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l11",
+        "pageNumber": 59,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-validation-sequence-data",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:validation",
+    "toNodeId": "aip304-2026-materials:sequence-data",
+    "type": "related",
+    "reason": "The usual split purpose remains, but informative time order requires a chronological split for forecasting.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l01",
+        "pageNumber": 44,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial paraphrase checked against the cited physical page; not a teacher quotation."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 9,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-conditional-prob-markov",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:conditional-prob",
+    "toNodeId": "aip304-2026-materials:markov",
+    "type": "prerequisite",
+    "reason": "A Markov model expresses the next-token distribution with a limited conditioning history.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 13,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 17,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-bayes-classifier-markov",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:bayes-classifier",
+    "toNodeId": "aip304-2026-materials:markov",
+    "type": "related",
+    "reason": "The sequence lecture applies a generative classifier to class-conditional sequence probabilities.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l10",
+        "pageNumber": 46,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 17,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-sequence-data-markov",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:sequence-data",
+    "toNodeId": "aip304-2026-materials:markov",
+    "type": "prerequisite",
+    "reason": "The sequence ordering identifies which previous elements form a prediction history.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 9,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 17,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-sequence-data-sequence-embedding",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:sequence-data",
+    "toNodeId": "aip304-2026-materials:sequence-embedding",
+    "type": "prerequisite",
+    "reason": "Tokens in a symbolic sequence need a numeric representation for neural layers.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 9,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 35,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-conv-kernel-causal-sequence",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:conv-kernel",
+    "toNodeId": "aip304-2026-materials:causal-sequence",
+    "type": "related",
+    "reason": "The sequence lecture revisits 1D convolution and then introduces the restriction to past information.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l06",
+        "pageNumber": 16,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 47,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-causal-sequence-autoregressive",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:causal-sequence",
+    "toNodeId": "aip304-2026-materials:autoregressive",
+    "type": "prerequisite",
+    "reason": "Next-token prediction must not look at future tokens when forming its inputs.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 47,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 52,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-markov-autoregressive",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:markov",
+    "toNodeId": "aip304-2026-materials:autoregressive",
+    "type": "related",
+    "reason": "Both generate sequences through successive conditional next-token probabilities.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 17,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 52,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-feedforward-rnn",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:feedforward",
+    "toNodeId": "aip304-2026-materials:rnn",
+    "type": "prerequisite",
+    "reason": "A recurrent layer uses a repeated learned transform plus state from the previous time step.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 5,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 59,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-sequence-embedding-rnn",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:sequence-embedding",
+    "toNodeId": "aip304-2026-materials:rnn",
+    "type": "prerequisite",
+    "reason": "For symbolic inputs, a learned embedding can supply the numeric vector passed to each recurrent step.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 35,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 59,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-rnn-bptt",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:rnn",
+    "toNodeId": "aip304-2026-materials:bptt",
+    "type": "prerequisite",
+    "reason": "The recurrent structure is unrolled before applying the backward pass.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 59,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 65,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-backprop-bptt",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:backprop",
+    "toNodeId": "aip304-2026-materials:bptt",
+    "type": "prerequisite",
+    "reason": "Backpropagation through time applies the chain rule to the graph formed by unrolling.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l05",
+        "pageNumber": 45,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 65,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-bptt-vanishing-gradient",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:bptt",
+    "toNodeId": "aip304-2026-materials:vanishing-gradient",
+    "type": "prerequisite",
+    "reason": "Following many reverse-time steps exposes how repeated derivatives can diminish the gradient.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 65,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 69,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-vanishing-gradient-lstm",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:vanishing-gradient",
+    "toNodeId": "aip304-2026-materials:lstm",
+    "type": "prerequisite",
+    "reason": "The cell-state path and gates address long-range gradient and memory limitations of basic recurrent layers.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 69,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 71,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-rnn-lstm",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:rnn",
+    "toNodeId": "aip304-2026-materials:lstm",
+    "type": "prerequisite",
+    "reason": "LSTM is a recurrent layer that changes the state transition by adding gated memory.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 59,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 71,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-autoregressive-teacher-forcing",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:autoregressive",
+    "toNodeId": "aip304-2026-materials:teacher-forcing",
+    "type": "prerequisite",
+    "reason": "An autoregressive decoder's next-token feedback distinguishes teacher forcing from free-running generation.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 52,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 89,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
+  },
+  {
+    "id": "aip304-2026-materials:edge-lstm-teacher-forcing",
+    "courseVersionId": "aip304-2026-materials",
+    "fromNodeId": "aip304-2026-materials:lstm",
+    "toNodeId": "aip304-2026-materials:teacher-forcing",
+    "type": "related",
+    "reason": "The lecture discusses teacher forcing in examples of neural sequence generation.",
+    "sources": [
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 71,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      },
+      {
+        "materialId": "aip304-2026-materials:slides-l12",
+        "pageNumber": 89,
+        "printedPageLabel": null,
+        "url": null,
+        "sourceText": null,
+        "note": "Editorial explanation or study relationship checked against the cited physical page."
+      }
+    ],
+    "verificationStatus": "reviewed"
   }
 ]

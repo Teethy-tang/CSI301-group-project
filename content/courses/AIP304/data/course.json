@@ -11,11 +11,11 @@
   "scheduleEnabled": false,
   "overviewNodeIds": [
     "aip304-2026-materials:supervised",
-    "aip304-2026-materials:targets",
-    "aip304-2026-materials:features",
-    "aip304-2026-materials:linear",
     "aip304-2026-materials:binary",
-    "aip304-2026-materials:logistic"
+    "aip304-2026-materials:feedforward",
+    "aip304-2026-materials:cnn",
+    "aip304-2026-materials:decision-tree",
+    "aip304-2026-materials:rnn"
   ],
   "staff": [
     {

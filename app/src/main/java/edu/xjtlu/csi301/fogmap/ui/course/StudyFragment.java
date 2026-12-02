@@ -65,7 +65,7 @@ public final class StudyFragment extends ScreenFragment {
         boolean courseLanding = node == null && lecture == null && arg("mode") == null;
         boolean demo = "demo".equals(data.course.datasetKind);
         String title = node != null ? node.title : lecture != null
-                ? getString(R.string.lecture_format, lecture.lectureNumber, lecture.title)
+                ? getString(R.string.lecture_format, lecture.numberLabel(), lecture.title)
                 : getString(R.string.graph_detail_scope, data.course.code, data.course.name);
         int subtitle = courseLanding ? 0
                 : node != null ? R.string.style_concept_intro : R.string.discovery_course_intro;
@@ -190,7 +190,7 @@ public final class StudyFragment extends ScreenFragment {
     }
     private void searchBox(CourseData.Lecture lecture){
         TextInputEditText input=input(R.string.search_short,model.query(),false);input.setId(R.id.search_input);
-        ((com.google.android.material.textfield.TextInputLayout)input.getParent().getParent()).setHint(getString(R.string.layout_scoped_search,lecture==null?data.course.code:getString(R.string.lecture_format,lecture.lectureNumber,lecture.title)));
+        ((com.google.android.material.textfield.TextInputLayout)input.getParent().getParent()).setHint(getString(R.string.layout_scoped_search,lecture==null?data.course.code:getString(R.string.lecture_format,lecture.numberLabel(),lecture.title)));
         results=new LinearLayout(requireContext());results.setOrientation(LinearLayout.VERTICAL);content.addView(results);
         watch(input,q->{model.state.set("query",q);if(search!=null)handler.removeCallbacks(search);search=()->renderResults(q,lecture);handler.postDelayed(search,200);});renderResults(model.query(),lecture);
     }
@@ -350,13 +350,13 @@ public final class StudyFragment extends ScreenFragment {
         content=original;
     }
     private void directory(CourseData.Lecture lecture){if(lecture!=null)section(R.string.directory);
-        if(lecture==null)rows(data.lectures.stream().map(l->new Row(getString(R.string.lecture_format,l.lectureNumber,l.title),l.summary,()->go(R.id.study,scope(data.course.id,l.id,null)))).collect(Collectors.toList()));
+        if(lecture==null)rows(data.lectures.stream().map(l->new Row(getString(R.string.lecture_format,l.numberLabel(),l.title),l.summary,()->go(R.id.study,scope(data.course.id,l.id,null)))).collect(Collectors.toList()));
         else rows(data.nodes.stream().filter(n->n.lectureId.equals(lecture.id)).map(this::nodeRow).collect(Collectors.toList()));
     }
-    private Row nodeRow(CourseData.Node n){CourseData.Lecture l=data.lecture(n.lectureId);return new Row(n.title,n.summary,getString(R.string.lecture_format,l.lectureNumber,l.title),()->openNode(n.id));}
+    private Row nodeRow(CourseData.Node n){CourseData.Lecture l=data.lecture(n.lectureId);return new Row(n.title,n.summary,getString(R.string.lecture_format,l.numberLabel(),l.title),()->openNode(n.id));}
     private void openNode(String id){CourseData.Node n=data.node(id);if(n!=null)go(R.id.study,scope(data.course.id,n.lectureId,n.id));}
     private void renderNode(CourseData.Node n){
-        text(getString(R.string.lecture_format,data.lecture(n.lectureId).lectureNumber,data.lecture(n.lectureId).title),14);
+        text(getString(R.string.lecture_format,data.lecture(n.lectureId).numberLabel(),data.lecture(n.lectureId).title),14);
         List<GraphRules.Link> links=links();Set<String> neighbourhood=GraphRules.neighbours(n.id,links,model.depth());
         List<CourseData.Node> nodes=data.nodes.stream().filter(i->neighbourhood.contains(i.id)).collect(Collectors.toList());
         showNodes(nodes,n.id);

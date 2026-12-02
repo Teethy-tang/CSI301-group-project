@@ -66,14 +66,14 @@ courses/CAN201/
 | 对象 | 必要字段与可空字段 |
 | --- | --- |
 | Course | `id`、`code`、`name`、`courseVersionId`、`description`、`academicYear?`、`semester?`、`zoneId`、`datasetKind`、`scheduleEnabled`、`staff[]`、`teachingInfo[]`、`sources[]`、`overviewNodeIds[]?` |
-| Lecture | `id`、`courseId`、`courseVersionId`、`lectureNumber`、`teachingWeek?`、`title`、`summary`、`displayOrder`、`materialIds[]`、`verificationStatus`、`sources[]` |
+| Lecture | `id`、`courseId`、`courseVersionId`、`lectureNumber`、`lectureSuffix?`、`teachingWeek?`、`title`、`summary`、`displayOrder`、`materialIds[]`、`verificationStatus`、`sources[]` |
 | KnowledgeNode | `id`、`courseId`、`courseVersionId`、`lectureId`、`title`、`aliases[]`、`keywords[]`、`summary`、`explanation`、`examples[]`、`sources[]`、`displayOrder`、`verificationStatus` |
 | KnowledgeEdge | `id`、`courseVersionId`、`fromNodeId`、`toNodeId`、`type`、`reason`、`sources[]`、`verificationStatus` |
 | Material | `id`、`courseId`、`courseVersionId`、`kind`、`title`、`sourceFile`、`pdfPath?`、`pageCount`、`sha256`、`revision`、`sourceDate?`、`verificationStatus` |
 
 `Material.kind` 为 `slides`、`handbook` 或 `other`。`sourceFile` 仅作原始来源记录，`pdfPath` 才是运行时文件路径；尚未整理到 pdf 目录时允许 null，读者入口相应显示尚不可用。sha256 对应实际可引用的 PDF 文件版本；若转换或裁剪产生新 PDF，保存独立 materialId 和来源关联，不能沿用旧哈希与页码。
 
-`Lecture.lectureNumber` 与 `teachingWeek` 分开。例如 Lecture 8 可以对应 Week 9。`displayOrder` 用于排序，不参与身份识别；文件自然排序不能覆盖课件正文和核实过的元数据。
+`Lecture.lectureNumber` 与 `teachingWeek` 分开。例如 Lecture 8 可以对应 Week 9。`displayOrder` 用于排序，不参与身份识别；文件自然排序不能覆盖课件正文和核实过的元数据。课件正文编号重复且内容独立时，可选 `lectureSuffix` 使用单个大写英文字母区分展示（如 Lecture 8A／8B），同时保留原始 `lectureNumber`，字母仅为 App 的显示区分。同一课程版本的展示编号必须唯一，旧包的普通讲次可省略该字段。
 
 知识边 `type` 首版为 `prerequisite` 或 `related`。`prerequisite` 有方向，起点是前置，终点是目标，必须有理由；预设前置子图禁止自环和有向环。`related` 无方向，以端点规范顺序去重，不要求无环。Course／Lecture 从属关系通过结构字段表示，不写为 prerequisite 边。
 

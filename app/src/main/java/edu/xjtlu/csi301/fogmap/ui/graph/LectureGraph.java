@@ -9,7 +9,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -37,19 +36,19 @@ public final class LectureGraph {
                     : new GraphRules.Link(to.lectureId, from.lectureId, "related");
             connections.computeIfAbsent(pair, ignored -> new ArrayList<>())
                     .add(context.getString(R.string.lecture_connection_reason,
-                            lecturesById.get(from.lectureId).lectureNumber, from.title,
+                            lecturesById.get(from.lectureId).badgeLabel(), from.title,
                             "prerequisite".equals(edge.type) ? "→" : "↔",
-                            lecturesById.get(to.lectureId).lectureNumber, to.title, edge.reason));
+                            lecturesById.get(to.lectureId).badgeLabel(), to.title, edge.reason));
         }
     }
 
     public List<GraphView.Item> items() {
         return lectures.stream().map(lecture -> {
-            String badge = String.format(Locale.ROOT, "L%02d", lecture.lectureNumber);
+            String badge = lecture.badgeLabel();
             int separator = lecture.title.indexOf(": ");
             String topic = separator < 0 ? lecture.title : lecture.title.substring(separator + 2);
             return new GraphView.Item(lecture.id,
-                    context.getString(R.string.lecture_format, lecture.lectureNumber, lecture.title), badge, topic);
+                    context.getString(R.string.lecture_format, lecture.numberLabel(), lecture.title), badge, topic);
         }).collect(Collectors.toList());
     }
 
@@ -77,6 +76,6 @@ public final class LectureGraph {
 
     private String connectionTitle(GraphRules.Link link) {
         return context.getString(R.string.lecture_connection_title,
-                lecturesById.get(link.from()).lectureNumber, lecturesById.get(link.to()).lectureNumber);
+                lecturesById.get(link.from()).numberLabel(), lecturesById.get(link.to()).numberLabel());
     }
 }
