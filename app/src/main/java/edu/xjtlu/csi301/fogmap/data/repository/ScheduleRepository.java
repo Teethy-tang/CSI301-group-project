@@ -31,8 +31,8 @@ public final class ScheduleRepository {
         if(privateDb!=null)for(LocalRecord row:privateDb.dao().records("personalEvent")){
             ScheduleData.PersonalEvent e=app.local().gson.fromJson(row.payload,ScheduleData.PersonalEvent.class);if(!token.uid().equals(e.ownerUid))continue;
             ScheduleData.Preference p=preference(privateDb,e.id,token.uid());p.personalStatus=e.status;
-            boolean enabled=e.courseVersionId==null||bundles.stream().anyMatch(c->c.course.courseVersionId.equals(e.courseVersionId)&&c.course.scheduleEnabled);
-            items.add(new ScheduleData.Item(e.id,e.title,e.courseId,e.courseVersionId,e.startAt,null,e.startAt==null?"unknown":"confirmed","active",e.revision,enabled,false,true,e.note,null,p));
+            // The course link categorizes a private plan. Only public course dates inherit the course schedule flag.
+            items.add(new ScheduleData.Item(e.id,e.title,e.courseId,e.courseVersionId,e.startAt,null,e.startAt==null?"unknown":"confirmed","active",e.revision,true,false,true,e.note,null,p));
         }
         items.sort(Comparator.comparing((ScheduleData.Item i)->i.time()==null?Long.MAX_VALUE:i.time()).thenComparing(ScheduleData.Item::id));return items;
     }

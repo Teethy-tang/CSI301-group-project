@@ -58,6 +58,8 @@ public final class ConceptOverview {
         return nodes;
     }
 
+    public List<GraphRules.Link> links() { return links; }
+
     public List<GraphView.Item> render(GraphView view) {
         List<GraphView.Item> items = new ArrayList<>();
         Map<String,List<GraphView.Item>> groups = new LinkedHashMap<>();

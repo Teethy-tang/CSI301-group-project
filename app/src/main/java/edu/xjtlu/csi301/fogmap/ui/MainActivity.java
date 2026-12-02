@@ -65,7 +65,7 @@ public final class MainActivity extends AppCompatActivity {
             binding.campusBackground.setImageResource(image);
             campusBackdropImage = image;
         }
-        float opacity = graph ? 0.42f : destination == R.id.reader ? 0.16f : 0.29f;
+        float opacity = graph || destination == R.id.reader || destination == R.id.schedule ? 0.10f : 0.16f;
         binding.campusBackground.setAlpha(opacity);
         binding.campusBackground.setVisibility(View.VISIBLE);
     }

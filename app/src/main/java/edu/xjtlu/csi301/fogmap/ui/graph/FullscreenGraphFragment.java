@@ -41,6 +41,7 @@ public final class FullscreenGraphFragment extends Fragment {
             return true;
         });
         View listButton = view.findViewById(R.id.graph_list);
+        View connections = view.findViewById(R.id.graph_connections);
         listButton.setOnClickListener(v -> {
             List<GraphView.Item> choices = items;
             int title = requireArguments().getBoolean("conceptOverview")
@@ -74,13 +75,16 @@ public final class FullscreenGraphFragment extends Fragment {
             updateTitle();
             List<GraphRules.Link> links=data.edges.stream().map(e->new GraphRules.Link(e.fromNodeId,e.toNodeId,e.type)).collect(Collectors.toList());
             if(conceptOverview){
-                items=new ConceptOverview(data,true).render(graph);
+                ConceptOverview overview = new ConceptOverview(data, true);
+                items = overview.render(graph);
+                configureConnections(connections, overview.links());
             }else if(lecture==null&&node==null){
                 LectureGraph lectures=new LectureGraph(requireContext(),data);
                 items=lectures.items();
                 lectures.render(graph,items);
                 graph.setSelected(arg("selectedLectureId"));
-                View connections=view.findViewById(R.id.graph_connections);
+                connections.setContentDescription(getString(R.string.lecture_connections));
+                connections.setTooltipText(getString(R.string.lecture_connections));
                 connections.setVisibility(lectures.hasConnections()?View.VISIBLE:View.GONE);
                 connections.setOnClickListener(v->lectures.browseConnections());
             }else{
@@ -89,9 +93,10 @@ public final class FullscreenGraphFragment extends Fragment {
                 links=links.stream().filter(l->scope.contains(l.from())&&scope.contains(l.to())).collect(Collectors.toList());
                 graph.setGraph(items,links,false);
                 graph.setSelected(arg("nodeId"));
+                configureConnections(connections, links);
             }
             listButton.setEnabled(!items.isEmpty());
-            graph.setOnSelect(this::open);
+            GraphExploration.configure(graph, view.findViewById(R.id.graph_open_focused), this::open, false);
             Bundle viewport=model.saved.get("viewport");if(viewport==null)viewport=requireArguments().getBundle("viewport");
             GraphView current=graph;
             Bundle initial=viewport;
@@ -101,6 +106,13 @@ public final class FullscreenGraphFragment extends Fragment {
                 else current.focus();
             });
         });
+    }
+    private void configureConnections(View button, List<GraphRules.Link> links) {
+        GraphExploration.connectConcepts(graph, data);
+        button.setVisibility(links.isEmpty() ? View.GONE : View.VISIBLE);
+        button.setContentDescription(getString(R.string.relations));
+        button.setTooltipText(getString(R.string.relations));
+        button.setOnClickListener(view -> GraphExploration.browseConnections(requireContext(), data, links));
     }
     @Override public void onResume() {
         super.onResume();
@@ -112,6 +124,10 @@ public final class FullscreenGraphFragment extends Fragment {
     private void open(String id){
         if(data==null)return;
         MainActivity activity=(MainActivity)requireActivity();
+        if (id.equals(arg("nodeId"))) {
+            NavHostFragment.findNavController(this).popBackStack();
+            return;
+        }
         String previousLecture=arg("selectedLectureId");
         if(previousLecture!=null){
             NavHostFragment.findNavController(this).popBackStack();

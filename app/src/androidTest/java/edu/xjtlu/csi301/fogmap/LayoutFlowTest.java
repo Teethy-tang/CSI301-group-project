@@ -56,6 +56,10 @@ public final class LayoutFlowTest {
             shot("lecture-map");
             var firstConcept=course.node(course.course.overviewNodeIds.get(0));
             onView(withId(R.id.concept_map)).perform(scrollTo(),clickGraphPoint(55,29));
+            onView(withText(firstConcept.explanation)).check(doesNotExist());
+            onView(withText(app.getString(R.string.graph_open_focused, firstConcept.title))).check(matches(isDisplayed()));
+            shot("concept-focus");
+            onView(withId(R.id.concept_map)).perform(clickGraphPoint(55,29));
             onView(withText(firstConcept.explanation)).check(matches(withEffectiveVisibility(Visibility.VISIBLE)));
             Espresso.pressBack();
             onView(withText(R.string.fullscreen_concept_map)).perform(scrollTo(),click());
@@ -75,6 +79,15 @@ public final class LayoutFlowTest {
             });
             onView(withId(R.id.graph_focus)).check(matches(withText(R.string.fit_full_map))).perform(click());
             awaitGraphZoom(R.id.fullscreen_graph_view,value->value<1);
+            var edge = course.edges.stream().filter(candidate -> "reviewed".equals(candidate.verificationStatus)
+                    && "reviewed".equals(course.node(candidate.fromNodeId).verificationStatus)
+                    && "reviewed".equals(course.node(candidate.toNodeId).verificationStatus)).findFirst().orElseThrow();
+            String endpoints = app.getString("related".equals(edge.type) ? R.string.graph_endpoints_related
+                    : R.string.graph_endpoints_directed, course.node(edge.fromNodeId).title, course.node(edge.toNodeId).title);
+            onView(withId(R.id.graph_connections)).perform(click());
+            onData(is(endpoints)).perform(click());
+            onView(withText(containsString(edge.reason))).check(matches(isDisplayed()));
+            Espresso.pressBack();
             onView(withId(R.id.graph_list)).perform(click());
             onView(withText(R.string.browse_concepts)).check(matches(isDisplayed()));
             onView(withText(R.string.cancel)).check(matches(isDisplayed()));
@@ -103,11 +116,16 @@ public final class LayoutFlowTest {
             Espresso.pressBack();
 
             onView(withId(R.id.lecture_map)).perform(scrollTo(),clickGraphPoint(330.64f,-126.79f));
+            onView(withText(app.getString(R.string.graph_open_focused, thirdTitle))).check(matches(withEffectiveVisibility(Visibility.VISIBLE)));
+            onView(withId(R.id.lecture_map)).perform(clickGraphPoint(330.64f,-126.79f));
             onView(allOf(withText(thirdTitle),not(withId(R.id.row_meta)))).check(matches(isDisplayed()));
             onView(withText(R.string.switch_lecture)).perform(scrollTo(),click());
             assertToolbarTitle(app.getString(R.string.lecture_switch_scope, "CAN201", 3));
             shot("lecture-switch");
             assertFullscreenGraphZoom(activity, app);
+            onView(withId(R.id.fullscreen_graph_view)).perform(clickGraphPoint(371.58f,26));
+            onView(withId(R.id.graph_open_focused)).check(matches(withText(app.getString(R.string.graph_open_focused, fourthTitle))));
+            shot("lecture-focus-full");
             onView(withId(R.id.fullscreen_graph_view)).perform(clickGraphPoint(371.58f,26));
             onView(allOf(withText(fourthTitle),not(withId(R.id.row_meta)))).check(matches(isDisplayed()));
             Espresso.pressBack();
@@ -239,7 +257,19 @@ public final class LayoutFlowTest {
 
     @Test public void scheduleFiltersSurviveRotationAndReturnFromEvent()throws Exception{
         try(var activity=ActivityScenario.launch(MainActivity.class)){await("CAN201");activity.onActivity(a->a.navigate(R.id.schedule,null));FogMapApp app=(FogMapApp)InstrumentationRegistry.getInstrumentation().getTargetContext().getApplicationContext();var c=app.courses().get("aip304");await(c.events.get(0).title);shot("schedule");
+            java.time.LocalDate today = java.time.LocalDate.now(edu.xjtlu.csi301.fogmap.logic.schedule.SchedulePresentation.CALENDAR_ZONE);
+            var dayHeading = java.time.format.DateTimeFormatter.ofPattern("EEE, d MMM", java.util.Locale.ENGLISH);
+            onView(withText(today.format(dayHeading))).check(matches(withEffectiveVisibility(Visibility.VISIBLE)));
+            onView(withText(R.string.calendar_no_events)).check(matches(withEffectiveVisibility(Visibility.VISIBLE)));
+            onView(withContentDescription(R.string.calendar_next)).perform(click());
+            java.time.LocalDate next = today.plusMonths(1);
+            onView(withText(next.format(dayHeading))).check(matches(withEffectiveVisibility(Visibility.VISIBLE)));
+            var chosen = next.withDayOfMonth(next.getDayOfMonth() == 1 ? 2 : 1);
+            var dayDescription = java.time.format.DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", java.util.Locale.ENGLISH);
+            onView(withContentDescription(chosen.format(dayDescription))).perform(scrollTo(), click());
+            onView(withText(chosen.format(dayHeading))).check(matches(withEffectiveVisibility(Visibility.VISIBLE)));
             onView(withId(R.id.schedule_course_filter)).perform(scrollTo(),click());onData(allOf(is(instanceOf(String.class)),is("AIP304"))).perform(click());activity.recreate();onView(withId(R.id.schedule_course_filter)).check(matches(withSpinnerText("AIP304")));
+            onView(withText(chosen.format(dayHeading))).check(matches(withEffectiveVisibility(Visibility.VISIBLE)));
             onView(withContentDescription(R.string.all_categories)).perform(scrollTo(),click());
             onData(is(app.getString(R.string.filter_personal))).perform(click());shot("schedule-filtered");activity.onActivity(a->{var host=(androidx.navigation.fragment.NavHostFragment)a.getSupportFragmentManager().findFragmentById(R.id.nav_host);var f=host.getChildFragmentManager().getPrimaryNavigationFragment();org.junit.Assert.assertEquals("personal",new androidx.lifecycle.ViewModelProvider(f).get(edu.xjtlu.csi301.fogmap.ui.schedule.ScheduleViewModel.class).category());});onView(withText(c.events.get(0).title)).check(doesNotExist());
             onView(withContentDescription(R.string.all_categories)).perform(scrollTo(),click());

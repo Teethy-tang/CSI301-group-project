@@ -30,10 +30,8 @@
     <string name="edge_format">%1$s → %2$s\n%3$s\n%4$s</string>
     <string name="editorial">Editorial learning explanation based on the cited sources. Examples and suggested prerequisite reasons are not teacher quotations.</string>
     <string name="directory">Knowledge points</string><string name="graph_hint">Tap a node · drag background to pan · pinch to zoom. Solid arrows: prerequisites. Dashed lines: related concepts.</string>
-    <string name="structure_hint">Tap a lecture to open it. Lines connect lectures with related concepts.</string>
     <string name="course_knowledge_map">Knowledge Map</string>
     <string name="lecture_map_title">Lecture Map</string>
-    <string name="concept_map_hint">Tap a key concept to open its explanation and sources.</string>
     <string name="concept_map_accessibility">Knowledge map of key concepts. Use Browse knowledge points to open a concept.</string>
     <string name="lecture_map_scope">%1$s · Lecture Map</string>
     <string name="graph_detail_scope">%1$s · %2$s</string>
@@ -51,7 +49,7 @@
     <string name="lecture_connection_reason">%1$s · %2$s %3$s %4$s · %5$s\n%6$s</string>
     <string name="lecture_graph_accessibility">Course knowledge map. Use the lecture list and Browse lecture connections to explore.</string>
     <string name="focus">Focus graph</string><string name="expand">Expand neighbours</string><string name="collapse">One-hop view</string>
-    <string name="graph_accessibility">Knowledge graph. Use the list below for all nodes and relationships.</string>
+    <string name="graph_accessibility">Knowledge graph. Use the item list to open concepts or the relationships list to read connections.</string>
     <string name="missing_content">This content is unavailable in the installed course version.</string>
     <string name="page_format">Page %1$d of %2$d</string><string name="previous">Previous</string><string name="next">Next</string><string name="jump">Go to page</string><string name="page_number">Physical page number</string>
     <string name="invalid_page">Enter a page between 1 and %1$d.</string><string name="zoom_in">Zoom in</string><string name="zoom_out">Zoom out</string><string name="reset_zoom">Fit page</string>
@@ -74,7 +72,7 @@
     <string name="bookmarks">Bookmarks and learning states</string><string name="bookmark">Bookmark</string><string name="unbookmark">Remove bookmark</string><string name="mark_status">Set learning status</string>
     <string name="status_none">No status</string><string name="status_in_progress">In progress</string><string name="status_stuck">Stuck</string><string name="status_review_later">Review later</string><string name="status_completed">Completed (self marked)</string>
     <string name="account_format">Signed in as %1$s</string><string name="auth_success">Signed in. Private data remains local.</string><string name="reset_sent">Password reset requested. Check the account inbox if the address is registered.</string><string name="auth_invalid">Enter an email and a password of at least 6 characters.</string>
-    <string name="empty_schedule">No course events available.</string><string name="time_unknown">Time to be confirmed</string><string name="inactive_schedule">Reference schedule · reminders disabled for this course version</string><string name="source_status">Source revision %1$d · %2$s</string>
+    <string name="time_unknown">Time to be confirmed</string><string name="inactive_schedule">Reference schedule · reminders disabled for this course version</string><string name="source_status">Source revision %1$d · %2$s</string>
     <string name="preview">Preview publication</string><string name="publish">Publish snapshot</string><string name="update_post">Update public snapshot</string><string name="withdraw">Withdraw public post</string><string name="my_posts">Manage my public posts</string>
     <string name="new_event">Add personal event</string><string name="note">Personal note</string><string name="no_time">No time set</string><string name="no_course">No course</string><string name="set_time">Set date and time</string><string name="clear_time">Clear time</string><string name="complete">Mark complete</string><string name="cancel_event">Cancel event</string>
     <string name="reminder">Reminder</string><string name="reminder_off">Off</string><string name="lead_15">15 minutes before</string><string name="lead_60">1 hour before</string><string name="lead_1440">24 hours before</string>
@@ -123,7 +121,7 @@
     <string name="course_version">Course version</string>
     <string name="lectures">Lectures</string>
     <string name="graph_guide">Graph guide</string>
-    <string name="graph_gestures">Tap a node to select it.\nDrag the background to pan.\nPinch with two fingers to zoom.</string>
+    <string name="graph_gestures">Tap a node to highlight its connections, then tap it again to open. Tap a line for its relationship. Pinch to zoom.</string>
     <string name="solid_arrow">Solid arrow · prerequisite → target</string>
     <string name="dashed_line">Dashed line · related concepts</string>
     <string name="dash_dot_arrow">Dash-dot arrow · personal learning sequence</string>
@@ -135,7 +133,6 @@
     <string name="filter_assessment">Assessments</string>
     <string name="filter_teaching">Teaching</string>
     <string name="filter_personal">Personal</string>
-    <string name="filter_no_results">No events match these filters.</string>
     <string name="event_active">Active</string>
     <string name="event_cancelled">Cancelled</string>
     <string name="event_completed">Completed</string>
@@ -149,4 +146,14 @@
     <string name="event_source_personal">Personal event</string>
     <string name="schedule_help">About reminders</string>
     <string name="filter_clear">Reset filters</string>
+    <string name="schedule_reference_toggle">%1$s (%2$d)  %3$s</string>
+    <string name="calendar_today">Today</string>
+    <string name="calendar_previous">Previous month</string>
+    <string name="calendar_next">Next month</string>
+    <string name="calendar_active_day">%1$s, active events</string>
+    <string name="calendar_no_events">No events on this day.</string>
+    <string name="calendar_other_plans">Other study plans</string>
+    <string name="graph_open_focused">Open %1$s →</string>
+    <string name="graph_endpoints_related">%1$s ↔ %2$s</string>
+    <string name="graph_endpoints_directed">%1$s → %2$s</string>
 </resources>
