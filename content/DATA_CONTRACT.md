@@ -176,3 +176,10 @@ Room schema 单独版本化并导出到源码。改变字段或索引时提供�
 ## Public profile extension 2026-12-02
 
 profiles/{Firebase UID}: displayName (trimmed 1-100 characters), optional avatarId (fox, cat, panda, owl, koala, rabbit), updatedAt (server timestamp). Only the owner writes; signed-in users read. No email, private notes or learning records are uploaded. Missing legacy avatar defaults to fox. Community displays a current server-read profile after refresh, falling back to the publication author name if unavailable; immutable post payloads and revisions are unchanged. Firebase Auth displayName is a compatibility mirror; the public profile is the source of truth. Nicknames are not unique login identifiers.
+
+
+## 课程讨论
+
+`discussionCourses/{courseVersionId}/topics/{topicId}` 保存主题，下面的 `replies/{replyId}` 保存平层回复。主题字段为 `title`（最多 120 字符）、`body`（最多 4,000 字符）、`authorUid`、`authorName`、`status`、`createdAt`。回复使用相同字段，省略 `title`。正文和昵称来自用户明确提交的内容，私人文档和邮箱不写入讨论。
+
+`status` 为 `visible`、`hidden` 或 `withdrawn`。登录后按课程版本浏览，列表每页最多 20 条且只查询可见记录，父主题不可见时普通用户不能读写回复。作者可撤回自己的内容，维护者可下架或恢复内容；撤回状态不可恢复。发送前生成稳定 ID，重复发送使用相同 ID，并在服务器确认后更新界面。举报类型为 `discussion_topic` 或 `discussion_reply`，ID 为主题 ID 或 `主题ID/回复ID`。

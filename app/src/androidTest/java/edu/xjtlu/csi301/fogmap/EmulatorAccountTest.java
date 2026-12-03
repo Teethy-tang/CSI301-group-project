@@ -1,6 +1,19 @@
 package edu.xjtlu.csi301.fogmap;
 
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import androidx.test.core.app.ActivityScenario;
+import androidx.test.espresso.UiController;
+import androidx.test.espresso.ViewAction;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
+import org.hamcrest.Matcher;
+import edu.xjtlu.csi301.fogmap.ui.MainActivity;
+import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.action.ViewActions.*;
+import static androidx.test.espresso.matcher.ViewMatchers.*;
 import androidx.test.platform.app.InstrumentationRegistry;
 import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.auth.*;
@@ -34,4 +47,95 @@ public class EmulatorAccountTest {
         Tasks.await(app.session().auth().signInWithEmailAndPassword(emailA,password),20,TimeUnit.SECONDS);var a2=session(alice);assertNotEquals(a.generation(),a2.generation());assertEquals(original.id,local(a2,db->db.dao().documents("can201")).get(0).id);
         InstrumentationRegistry.getInstrumentation().runOnMainSync(()->app.session().signOut());session(null);
     }
+    @Test public void learnersCanStartAndReplyToACourseDiscussion() throws Exception {
+        String suffix = UUID.randomUUID().toString();
+        String password = suffix + "Aa9!";
+        String firstEmail = "discussion-a-" + suffix + "@example.invalid";
+        String secondEmail = "discussion-b-" + suffix + "@example.invalid";
+        String title = "DNS cache question " + suffix;
+        String question = "What happens when the cache entry expires?";
+        String reply = "The resolver requests a fresh record.";
+
+        try (var activity = ActivityScenario.launch(MainActivity.class)) {
+            createLearner(firstEmail, password);
+            openDiscussions(activity);
+            onView(withText(R.string.discussion_new)).perform(click());
+            onView(withHint(R.string.discussion_title)).perform(scrollTo(), replaceText(title), closeSoftKeyboard());
+            onView(withHint(R.string.discussion_body)).perform(scrollTo(), replaceText(question), closeSoftKeyboard());
+            onView(withText(R.string.discussion_publish_topic)).perform(scrollTo(), click());
+            awaitText(question);
+
+            createLearner(secondEmail, password);
+            openDiscussions(activity);
+            awaitText(title);
+            onView(withText(title)).perform(scrollTo(), click());
+            awaitText(question);
+            onView(withText(R.string.discussion_reply)).perform(scrollTo(), click());
+            onView(withHint(R.string.discussion_reply_body)).perform(scrollTo(), replaceText(reply), closeSoftKeyboard());
+            onView(withText(R.string.discussion_publish_reply)).perform(scrollTo(), click());
+            awaitText(reply);
+
+            var first = Tasks.await(app.session().auth().signInWithEmailAndPassword(firstEmail, password),
+                    20, TimeUnit.SECONDS).getUser();
+            session(first.getUid());
+            openDiscussions(activity);
+            awaitText(title);
+            onView(withText(title)).perform(scrollTo(), click());
+            awaitText(reply);
+            var instrumentation = InstrumentationRegistry.getInstrumentation();
+            var image = instrumentation.getUiAutomation().takeScreenshot();
+            var screenshot = new java.io.File(instrumentation.getTargetContext()
+                    .getExternalFilesDir(null), "discussion-preview.png");
+            try (var output = new java.io.FileOutputStream(screenshot)) {
+                assertTrue(image.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, output));
+            } finally {
+                image.recycle();
+            }
+        } finally {
+            InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> app.session().signOut());
+            session(null);
+        }
+    }
+
+    private void createLearner(String email, String password) throws Exception {
+        var user = Tasks.await(app.session().auth().createUserWithEmailAndPassword(email, password),
+                20, TimeUnit.SECONDS).getUser();
+        session(user.getUid());
+    }
+
+    private void openDiscussions(ActivityScenario<MainActivity> activity) {
+        activity.onActivity(main -> {
+            Bundle args = new Bundle();
+            args.putString("courseId", "can201");
+            main.navigate(R.id.community, args);
+        });
+        awaitText(app.getString(R.string.discussions));
+        onView(withText(R.string.discussions)).perform(scrollTo(), click());
+    }
+
+    private void awaitText(String value) {
+        onView(isRoot()).perform(new ViewAction() {
+            @Override public Matcher<View> getConstraints() { return isRoot(); }
+            @Override public String getDescription() { return "wait for confirmed discussion content"; }
+            @Override public void perform(UiController ui, View root) {
+                long end = SystemClock.uptimeMillis() + 15_000;
+                while (SystemClock.uptimeMillis() < end) {
+                    if (containsText(root, value)) return;
+                    ui.loopMainThreadForAtLeast(50);
+                }
+                fail("Discussion text did not arrive: " + value);
+            }
+        });
+    }
+
+    private static boolean containsText(View view, String value) {
+        if (view instanceof TextView text && value.contentEquals(text.getText().toString())) return true;
+        if (view instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                if (containsText(group.getChildAt(i), value)) return true;
+            }
+        }
+        return false;
+    }
+
 }

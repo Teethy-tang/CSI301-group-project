@@ -38,12 +38,51 @@ service cloud.firestore {
         || (maintainer() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['moderationStatus','updatedAt']) && request.resource.data.moderationStatus in ['visible','hidden'] && request.resource.data.updatedAt == request.time));
       allow delete: if false;
     }
+    function discussionCreate(d, isTopic) {
+      return signedIn()
+        && d.keys().hasOnly(isTopic
+            ? ['authorUid','authorName','title','body','status','createdAt']
+            : ['authorUid','authorName','body','status','createdAt'])
+        && d.authorUid == request.auth.uid && shortString(d.authorName,100)
+        && (!isTopic || shortString(d.title,120))
+        && shortString(d.body,4000) && d.body.matches('(?s).*[^\\s].*')
+        && d.status == 'visible' && d.createdAt == request.time;
+    }
+    function discussionUpdate() {
+      return signedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && ((request.auth.uid == resource.data.authorUid
+                && resource.data.status in ['visible','hidden'] && request.resource.data.status == 'withdrawn')
+            || (maintainer() && resource.data.status in ['visible','hidden']
+                && request.resource.data.status in ['visible','hidden']));
+    }
+    function topicVisible(version, id) {
+      return get(/databases/$(database)/documents/discussionCourses/$(version)/topics/$(id)).data.status == 'visible';
+    }
+    match /discussionCourses/{version}/topics/{topicId} {
+      allow get: if signedIn() && (!exists(/databases/$(database)/documents/discussionCourses/$(version)/topics/$(topicId))
+        || resource.data.status == 'visible' || resource.data.authorUid == request.auth.uid || maintainer());
+      allow list: if signedIn() && resource.data.status == 'visible' && request.query.limit <= 20;
+      allow create: if shortString(version,150) && discussionCreate(request.resource.data, true);
+      allow update: if discussionUpdate();
+      allow delete: if false;
+
+      match /replies/{replyId} {
+        allow get: if signedIn() && (maintainer() || (topicVisible(version,topicId)
+          && (!exists(/databases/$(database)/documents/discussionCourses/$(version)/topics/$(topicId)/replies/$(replyId))
+              || resource.data.status == 'visible' || resource.data.authorUid == request.auth.uid)));
+        allow list: if signedIn() && topicVisible(version,topicId)
+          && resource.data.status == 'visible' && request.query.limit <= 20;
+        allow create: if topicVisible(version,topicId) && discussionCreate(request.resource.data, false);
+        allow update: if discussionUpdate() && (maintainer() || topicVisible(version,topicId));
+        allow delete: if false;
+      }
+    }
     match /feedbackTickets/{id} {
       allow get: if signedIn() && (!exists(/databases/$(database)/documents/feedbackTickets/$(id)) || resource.data.reporterUid == request.auth.uid || maintainer());
       allow list: if signedIn() && (resource.data.reporterUid == request.auth.uid || maintainer());
       allow create: if signedIn() && request.resource.data.keys().hasOnly(['id','reporterUid','targetKind','targetId','courseVersionId','reason','status','resolution','createdAt','updatedAt'])
         && request.resource.data.id == id && request.resource.data.reporterUid == request.auth.uid
-        && request.resource.data.targetKind in ['preset_node','preset_edge','post','course_event']
+        && request.resource.data.targetKind in ['preset_node','preset_edge','post','course_event','discussion_topic','discussion_reply']
         && shortString(request.resource.data.targetId,200) && shortString(request.resource.data.courseVersionId,150)
         && shortString(request.resource.data.reason,4000) && request.resource.data.status == 'open'
         && request.resource.data.get('resolution',null) == null

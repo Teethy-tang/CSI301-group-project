@@ -1,0 +1,25 @@
+<resources>
+    <string name="discussions">Discussions</string>
+    <string name="discussion_course_title">%1$s · Discussions</string>
+    <string name="discussion_new">Start a discussion</string>
+    <string name="discussion_reply">Write a reply</string>
+    <string name="discussion_publish_topic">Post discussion</string>
+    <string name="discussion_publish_reply">Post reply</string>
+    <string name="discussion_title">Topic title</string>
+    <string name="discussion_body">What would you like to discuss?</string>
+    <string name="discussion_reply_body">Your reply</string>
+    <string name="discussion_public_notice">Your message and nickname are visible to signed-in learners in this course.</string>
+    <string name="discussion_empty">No discussions yet. Start with a question about this course.</string>
+    <string name="discussion_no_replies">No replies yet.</string>
+    <string name="discussion_replies">Replies</string>
+    <string name="discussion_unavailable">Could not load this discussion. Try again.</string>
+    <string name="discussion_permission">Discussions are unavailable for this account or this version of the service.</string>
+    <string name="discussion_bad_title">Enter a title of 1 to 120 characters.</string>
+    <string name="discussion_bad_body">Enter a message of 1 to 4,000 characters.</string>
+    <string name="discussion_sending">Waiting for the server to confirm your message.</string>
+    <string name="discussion_send_failed">Your message was not confirmed. Retry to check or send the same message.</string>
+    <string name="discussion_report">Report content</string>
+    <string name="discussion_withdraw">Withdraw</string>
+    <string name="discussion_withdraw_topic">Withdraw this discussion and hide its replies from other learners?</string>
+    <string name="discussion_withdraw_reply">Withdraw this reply?</string>
+</resources>

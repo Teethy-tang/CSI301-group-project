@@ -195,3 +195,10 @@ PDF 使用现有 PdfRenderer 按需后台绘制，默认适宽连续滚动，放
 - `python tools/validate_content.py` 通过，覆盖两门课的 196 个节点、PDF 哈希与物理引用页码。Gradle Debug、测试 APK、22 项单元测试与 Lint 通过，Lint 为 0 错误。
 - API 33 与 API 36 各通过 12 项访客界面、学习、PDF 恢复及存储回归。API 33 的 320 dp、1.3 倍字号另通过 3 项复验，覆盖课程入口、日历与 PDF 往返。API 36 本地 Firebase 模拟器通过 4 项设备测试，覆盖收藏、稍后复习、下拉和顶栏刷新、个人编辑与日程通知。最终版单独复跑收藏和续学路径通过。
 - 仅使用测试模拟器及本地 Firebase Auth/Firestore，生产配置与正式数据未参与测试。实体机尚未复验。
+
+
+## 课程社区讨论（2026-12-03）
+
+从 Community 选课后进入 Discussions。已登录用户可发主题、回复、撤回自己的内容和举报其他内容。主题与回复使用课程版本区分，发送只在服务器确认后显示成功。同一请求的重试复用 ID，正文保留在发起账号的页面状态中，私人笔记不进入讨论数据。
+
+Gradle Wrapper 的 assembleDebug、assembleDebugAndroidTest、testDebugUnitTest 和 lintDebug 通过。本机 Firebase Auth／Firestore 模拟器的 16 项规则测试通过。Android 模拟器用两个本地测试账号验证了发主题、跨账号回复、发起人重新进入后读到回复。正式项目未部署讨论规则和两项索引，本机 Firebase CLI 无登录会话。

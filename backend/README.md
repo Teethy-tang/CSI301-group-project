@@ -1,6 +1,6 @@
 # FogMap public backend
 
-Firebase Authentication Email/Password；Firestore Standard，Spark 免费方案。客户端只访问 `posts`、`profiles`、`courseEvents`、`feedbackTickets`。私人文档、学习记录和个人事件没有对应云端集合。
+Firebase Authentication Email/Password；Firestore Standard，Spark 免费方案。客户端访问 `posts`、`profiles`、`courseEvents`、`feedbackTickets` 和 `discussionCourses`。私人文档、学习记录和个人事件没有对应云端集合。
 
 当前生产项目 `fogmap-7f21f` 已创建 Android 应用并启用邮箱密码认证，数据库区域 `asia-east2`。2026-11-26 已通过官方 CLI 授权取得客户端配置，部署规则与索引（13 个 Ready），写入 7 条已审核课程事件。真实两设备注册登录、跨设备共享、越权拒绝、维护者下架和工单处理已通过。账号均为自动验收账号，不是用户试用记录。
 
@@ -65,3 +65,8 @@ node backend/maintain.cjs seed-events --apply
 ## Public profile avatar update (2026-12-02)
 
 The Edit profile UI requires the updated profiles rules allowing only preset avatarId values alongside displayName and updatedAt. Deploy firestore.rules with an authorized Firebase CLI session (`firebase deploy --only firestore:rules --project fogmap-7f21f`). Rule changes are not deployed by Git merge or APK installation. No new index or storage bucket is required. Until deployed, saving avatarId is denied; the UI retains input and reports failure. Community author details refresh from profiles; old post content remains unchanged.
+
+
+## Course discussions
+
+Deploy the tested Firestore rules and indexes together. The course-scoped topic and reply queries each need a collection index on `status ASC, createdAt DESC`; wait for both indexes to become ready. Moderators can change a topic or reply status between `visible` and `hidden` using the controlled console. A topic that is hidden or withdrawn also blocks normal access to its replies. Reports refer to the course version plus the topic ID or topic/reply ID.

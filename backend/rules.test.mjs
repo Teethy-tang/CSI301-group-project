@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { before, beforeEach, after, test } from 'node:test';
 import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
-import { doc, setDoc, getDoc, updateDoc, deleteDoc, getDocs, collection, query, where, serverTimestamp } from 'firebase/firestore';
+import { doc, setDoc, getDoc, updateDoc, deleteDoc, getDocs, collection, query, where, orderBy, limit, serverTimestamp } from 'firebase/firestore';
 
 let env;
 before(async()=>{env=await initializeTestEnvironment({projectId:'demo-fogmap',firestore:{host:'127.0.0.1',port:8080,rules:await readFile(new URL('./firestore.rules',import.meta.url),'utf8')}});});
@@ -23,3 +23,66 @@ test('tickets are private to reporter and maintainer; reporter cannot resolve',a
 test('normal users cannot write course sources or arbitrary private collections',async()=>{await assertFails(setDoc(doc(db('alice'),'courseEvents/e'),{title:'Fake exam'}));await assertFails(setDoc(doc(db('alice'),'users/alice'),{notes:'private'}));});
 
 test('public profiles allow only owner nickname and preset avatar',async()=>{const ref=doc(db('alice'),'profiles/alice');await assertSucceeds(setDoc(ref,{displayName:'Alice',avatarId:'owl',updatedAt:serverTimestamp()}));await assertSucceeds(getDoc(doc(db('bob'),'profiles/alice')));await assertFails(getDoc(doc(db(),'profiles/alice')));await assertFails(setDoc(doc(db('bob'),'profiles/alice'),{displayName:'Bob',avatarId:'fox',updatedAt:serverTimestamp()}));await assertFails(updateDoc(ref,{avatarId:'https://example.com/avatar.png',updatedAt:serverTimestamp()}));await assertFails(updateDoc(ref,{email:'private@example.com',updatedAt:serverTimestamp()}));});
+
+const discussion = 'discussionCourses/can201-2025-26-s1/topics';
+const topicFields = (authorUid = 'alice') => ({
+  title: 'How does DNS caching work?', body: 'What happens after the TTL expires?',
+  authorUid, authorName: 'Test learner', status: 'visible', createdAt: serverTimestamp()
+});
+const replyFields = (authorUid = 'bob') => ({
+  body: 'The resolver can fetch a fresh record.', authorUid, authorName: 'Test learner',
+  status: 'visible', createdAt: serverTimestamp()
+});
+const addTopic = () => setDoc(doc(db('alice'), discussion, 'dns'), topicFields());
+const replies = discussion + '/dns/replies';
+const visiblePage = (database, path) => query(collection(database, path),
+    where('status', '==', 'visible'), orderBy('createdAt', 'desc'), limit(20));
+
+test('two signed-in learners can create and read a discussion and its replies', async () => {
+  await assertSucceeds(addTopic());
+  await assertSucceeds(getDocs(visiblePage(db('bob'), discussion)));
+  const reply = doc(db('bob'), replies, 'first');
+  await assertSucceeds(getDoc(reply)); // reconcile a request ID before its first send
+  await assertSucceeds(setDoc(reply, replyFields()));
+  await assertSucceeds(getDocs(visiblePage(db('alice'), replies)));
+  await assertFails(getDocs(visiblePage(db(), discussion)));
+  await assertFails(getDocs(visiblePage(db(), replies)));
+  await assertFails(getDocs(collection(db('alice'), discussion)));
+  await assertFails(getDocs(query(collection(db('alice'), replies), where('status', '==', 'visible'), limit(21))));
+});
+
+test('discussion rejects author impersonation, empty messages and data outside the public fields', async () => {
+  await assertSucceeds(addTopic());
+  const target = doc(db('bob'), replies, 'bad');
+  await assertFails(setDoc(target, replyFields('alice')));
+  await assertFails(setDoc(target, {...replyFields(), body: '  '}));
+  await assertFails(setDoc(target, {...replyFields(), body: 'a'.repeat(4001)}));
+  await assertFails(setDoc(target, {...replyFields(), email: 'private@example.test'}));
+  await assertFails(setDoc(doc(db('bob'), discussion, 'spoof'), topicFields()));
+  await assertFails(setDoc(doc(db('bob'), discussion, 'missing', 'replies', 'r'), replyFields()));
+});
+
+test('authors can withdraw, moderators can hide, and withdrawn threads block replies', async () => {
+  await addTopic();
+  await setDoc(doc(db('bob'), replies, 'first'), replyFields());
+  await assertFails(updateDoc(doc(db('alice'), replies, 'first'), {status:'withdrawn'}));
+  await assertSucceeds(updateDoc(doc(db('bob'), replies, 'first'), {status:'withdrawn'}));
+  await assertFails(getDoc(doc(db('alice'), replies, 'first')));
+  const mod = db('mod', {maintainer:true});
+  await assertSucceeds(updateDoc(doc(mod, discussion, 'dns'), {status:'hidden'}));
+  await assertFails(getDocs(visiblePage(db('bob'), replies)));
+  await assertFails(setDoc(doc(db('bob'), replies, 'new'), replyFields()));
+  await assertFails(updateDoc(doc(db('alice'), discussion, 'dns'), {status:'visible'}));
+  await assertSucceeds(updateDoc(doc(db('alice'), discussion, 'dns'), {status:'withdrawn'}));
+  await assertFails(updateDoc(doc(mod, discussion, 'dns'), {status:'visible'}));
+});
+
+test('a reported discussion stays private to its reporter and moderators', async () => {
+  await addTopic();
+  const report = {id:'topic-report',reporterUid:'bob',targetKind:'discussion_topic',targetId:'dns',
+    courseVersionId:'can201-2025-26-s1',reason:'Please review this topic',status:'open',resolution:null,
+    createdAt:serverTimestamp(),updatedAt:serverTimestamp()};
+  await assertSucceeds(setDoc(doc(db('bob'),'feedbackTickets/topic-report'),report));
+  await assertFails(getDoc(doc(db('alice'),'feedbackTickets/topic-report')));
+  await assertSucceeds(getDoc(doc(db('mod',{maintainer:true}),'feedbackTickets/topic-report')));
+});
