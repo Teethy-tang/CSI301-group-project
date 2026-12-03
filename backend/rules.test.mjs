@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
 import { before, beforeEach, after, test } from 'node:test';
 import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
 import { doc, setDoc, getDoc, updateDoc, deleteDoc, getDocs, collection, query, where, orderBy, limit, serverTimestamp } from 'firebase/firestore';
@@ -85,4 +86,77 @@ test('a reported discussion stays private to its reporter and moderators', async
   await assertSucceeds(setDoc(doc(db('bob'),'feedbackTickets/topic-report'),report));
   await assertFails(getDoc(doc(db('alice'),'feedbackTickets/topic-report')));
   await assertSucceeds(getDoc(doc(db('mod',{maintainer:true}),'feedbackTickets/topic-report')));
+});
+
+const comments = 'posts/p/comments';
+const commentReplies = comments + '/first/replies';
+
+test('learners can comment on a shared note and reply to a particular comment', async () => {
+  await publish();
+  await setDoc(doc(db('alice'), 'posts', 'another'), post('another'));
+  const comment = doc(db('bob'), comments, 'first');
+  await assertSucceeds(getDoc(comment));
+  await assertSucceeds(setDoc(comment, replyFields()));
+  const reply = doc(db('alice'), commentReplies, 'answer');
+  await assertSucceeds(getDoc(reply));
+  await assertSucceeds(setDoc(reply, replyFields('alice')));
+  const page = await assertSucceeds(getDocs(visiblePage(db('bob'), comments)));
+  assert.equal(page.size, 1);
+  const repliesPage = await assertSucceeds(getDocs(visiblePage(db('bob'), commentReplies)));
+  assert.equal(repliesPage.size, 1);
+  const otherPost = await assertSucceeds(getDocs(visiblePage(db('bob'), 'posts/another/comments')));
+  assert.equal(otherPost.size, 0);
+  await assertFails(getDocs(visiblePage(db(), comments)));
+  await assertFails(getDocs(visiblePage(db(), commentReplies)));
+  await assertFails(getDocs(collection(db('alice'), comments)));
+  await assertFails(getDocs(query(collection(db('alice'), comments), where('status', '==', 'visible'), limit(21))));
+});
+
+test('comments and replies enforce identity, public fields and existing targets', async () => {
+  await publish();
+  const comment = doc(db('bob'), comments, 'first');
+  await assertFails(setDoc(comment, replyFields('alice')));
+  await assertFails(setDoc(comment, {...replyFields(), body: '  '}));
+  await assertFails(setDoc(comment, {...replyFields(), body: 'a'.repeat(4001)}));
+  await assertFails(setDoc(comment, {...replyFields(), email: 'private@example.test'}));
+  await assertFails(setDoc(doc(db('bob'), 'posts/missing/comments/first'), replyFields()));
+  await assertFails(setDoc(doc(db('bob'), commentReplies, 'missing-parent'), replyFields()));
+  await setDoc(comment, replyFields());
+  await assertFails(updateDoc(doc(db('alice'), comments, 'first'), {status:'withdrawn'}));
+  await assertFails(updateDoc(comment, {body:'edited'}));
+  await assertFails(setDoc(doc(db('bob'), commentReplies, 'impersonation'), replyFields('alice')));
+});
+
+test('hiding or withdrawing a note or comment blocks access to its replies', async () => {
+  await publish();
+  const comment = doc(db('bob'), comments, 'first');
+  const reply = doc(db('alice'), commentReplies, 'answer');
+  const mod = db('mod', {maintainer:true});
+  await setDoc(comment, replyFields());
+  await setDoc(reply, replyFields('alice'));
+  await assertFails(updateDoc(doc(db('bob'), commentReplies, 'answer'), {status:'withdrawn'}));
+  await assertSucceeds(updateDoc(doc(mod, comments, 'first'), {status:'hidden'}));
+  await assertFails(getDoc(reply));
+  await assertFails(getDocs(visiblePage(db('alice'), commentReplies)));
+  await assertFails(setDoc(doc(db('alice'), commentReplies, 'new'), replyFields('alice')));
+  await assertSucceeds(updateDoc(doc(mod, comments, 'first'), {status:'visible'}));
+  await assertSucceeds(updateDoc(reply, {status:'withdrawn'}));
+  await assertFails(getDoc(doc(db('bob'), commentReplies, 'answer')));
+  await assertSucceeds(updateDoc(comment, {status:'withdrawn'}));
+  await assertFails(updateDoc(doc(mod, comments, 'first'), {status:'visible'}));
+  await assertSucceeds(updateDoc(doc(db('alice'), 'posts/p'), {publicationStatus:'withdrawn',revision:2,updatedAt:serverTimestamp()}));
+  await assertFails(getDocs(visiblePage(db('alice'), comments)));
+  await assertFails(setDoc(doc(db('alice'), comments, 'new'), replyFields('alice')));
+});
+
+test('comment reports stay private to the reporter and moderator', async () => {
+  await publish();
+  await setDoc(doc(db('bob'), comments, 'first'), replyFields());
+  for (const [targetKind, targetId] of [['post_comment', 'p/first'], ['post_reply', 'p/first/answer']]) {
+    const report = {id:targetKind,reporterUid:'bob',targetKind,targetId,courseVersionId:'can201-2025-26-s1',
+      reason:'Please review this message',status:'open',resolution:null,createdAt:serverTimestamp(),updatedAt:serverTimestamp()};
+    await assertSucceeds(setDoc(doc(db('bob'),'feedbackTickets',targetKind),report));
+    await assertFails(getDoc(doc(db('alice'),'feedbackTickets',targetKind)));
+    await assertSucceeds(getDoc(doc(db('mod',{maintainer:true}),'feedbackTickets',targetKind)));
+  }
 });

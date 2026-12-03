@@ -14,14 +14,47 @@ public final class DocumentRules {
         for(PersonalDocument.Edge e:d.edges){e.id=UUID.randomUUID().toString();e.fromNodeId=ids.get(e.fromNodeId);e.toNodeId=ids.get(e.toNodeId);}validate(d);return d;
     }
     public static PersonalDocument fromPreset(CourseData data,String nodeId,String uid){
-        PersonalDocument d=new PersonalDocument();d.ownerUid=uid;d.courseId=data.course.id;d.courseVersionId=data.course.courseVersionId;
         CourseData.Node selected=data.node(nodeId);if(selected==null)throw new IllegalArgumentException("Missing source node");
-        d.title=selected.title;d.linkedNodeIds.add(nodeId);d.origin=origin("preset",nodeId,data.manifest.datasetVersion,null);
         List<GraphRules.Link> links=data.edges.stream().map(e->new GraphRules.Link(e.fromNodeId,e.toNodeId,e.type)).collect(Collectors.toList());
-        Set<String> selectedIds=GraphRules.neighbours(nodeId,links,1);Map<String,String> ids=new HashMap<>();
-        for(CourseData.Node src:data.nodes)if(selectedIds.contains(src.id)){PersonalDocument.Node n=new PersonalDocument.Node();n.sourceNodeId=src.id;n.title=src.title;n.explanation=src.explanation;n.examples=new ArrayList<>(src.examples);n.origin=origin("preset",src.id,data.manifest.datasetVersion,null);n.position=new PersonalDocument.Position((d.nodes.size()%2)*200,(d.nodes.size()/2)*125);ids.put(src.id,n.id);d.nodes.add(n);}
-        for(CourseData.Edge src:data.edges)if(ids.containsKey(src.fromNodeId)&&ids.containsKey(src.toNodeId)){PersonalDocument.Edge e=new PersonalDocument.Edge();e.fromNodeId=ids.get(src.fromNodeId);e.toNodeId=ids.get(src.toNodeId);e.type=src.type;e.reason=src.reason;d.edges.add(e);}
+        PersonalDocument d = fromSaved(data, GraphRules.neighbours(nodeId, links, 1), List.of(), selected.title, uid);
+        d.linkedNodeIds = new ArrayList<>(List.of(nodeId));
+        d.origin = origin("preset", nodeId, data.manifest.datasetVersion, null);
         return d;
+    }
+
+    public static PersonalDocument fromSaved(CourseData data, Set<String> nodeIds,
+                                             List<PersonalDocument.ReferenceNote> references, String title, String uid) {
+        PersonalDocument document = new PersonalDocument();
+        document.ownerUid = uid;
+        document.courseId = data.course.id;
+        document.courseVersionId = data.course.courseVersionId;
+        document.title = title;
+        document.referenceNotes.addAll(references);
+        Map<String, String> ids = new HashMap<>();
+        for (CourseData.Node source : data.nodes) {
+            if (!nodeIds.contains(source.id)) continue;
+            PersonalDocument.Node node = new PersonalDocument.Node();
+            node.sourceNodeId = source.id;
+            node.title = source.title;
+            node.explanation = source.explanation;
+            node.examples.addAll(source.examples);
+            node.origin = origin("preset", source.id, data.manifest.datasetVersion, null);
+            int index = document.nodes.size();
+            node.position = new PersonalDocument.Position((index % 2) * 200, (index / 2) * 125);
+            ids.put(source.id, node.id);
+            document.nodes.add(node);
+            document.linkedNodeIds.add(source.id);
+        }
+        for (CourseData.Edge source : data.edges) {
+            if (!ids.containsKey(source.fromNodeId) || !ids.containsKey(source.toNodeId)) continue;
+            PersonalDocument.Edge edge = new PersonalDocument.Edge();
+            edge.fromNodeId = ids.get(source.fromNodeId);
+            edge.toNodeId = ids.get(source.toNodeId);
+            edge.type = source.type;
+            edge.reason = source.reason;
+            document.edges.add(edge);
+        }
+        return document;
     }
     public static PersonalDocument.Origin origin(String kind,String id,int revision,String author){PersonalDocument.Origin o=new PersonalDocument.Origin();o.kind=kind;o.sourceId=id;o.sourceRevision=revision;o.authorName=author;o.copiedAt=Instant.now().toString();return o;}
     public static void validate(PersonalDocument d){

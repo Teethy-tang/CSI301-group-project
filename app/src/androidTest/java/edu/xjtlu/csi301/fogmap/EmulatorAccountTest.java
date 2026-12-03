@@ -3,8 +3,6 @@ package edu.xjtlu.csi301.fogmap;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.UiController;
 import androidx.test.espresso.ViewAction;
@@ -13,7 +11,9 @@ import org.hamcrest.Matcher;
 import edu.xjtlu.csi301.fogmap.ui.MainActivity;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.*;
+import static androidx.test.espresso.matcher.RootMatchers.isDialog;
 import static androidx.test.espresso.matcher.ViewMatchers.*;
+import static org.hamcrest.Matchers.allOf;
 import androidx.test.platform.app.InstrumentationRegistry;
 import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.auth.*;
@@ -47,95 +47,229 @@ public class EmulatorAccountTest {
         Tasks.await(app.session().auth().signInWithEmailAndPassword(emailA,password),20,TimeUnit.SECONDS);var a2=session(alice);assertNotEquals(a.generation(),a2.generation());assertEquals(original.id,local(a2,db->db.dao().documents("can201")).get(0).id);
         InstrumentationRegistry.getInstrumentation().runOnMainSync(()->app.session().signOut());session(null);
     }
-    @Test public void learnersCanStartAndReplyToACourseDiscussion() throws Exception {
+    @Test public void learnersCanCommentOnAPublishedNoteAndReplyToTheComment() throws Exception {
         String suffix = UUID.randomUUID().toString();
         String password = suffix + "Aa9!";
-        String firstEmail = "discussion-a-" + suffix + "@example.invalid";
-        String secondEmail = "discussion-b-" + suffix + "@example.invalid";
+        String firstEmail = "notes-a-" + suffix + "@example.invalid";
+        String secondEmail = "notes-b-" + suffix + "@example.invalid";
         String title = "DNS cache question " + suffix;
-        String question = "What happens when the cache entry expires?";
+        String note = "A DNS resolver can keep a response until its TTL expires.";
+        String comment = "What happens when the cache entry expires?";
         String reply = "The resolver requests a fresh record.";
 
         try (var activity = ActivityScenario.launch(MainActivity.class)) {
-            createLearner(firstEmail, password);
-            openDiscussions(activity);
-            onView(withText(R.string.discussion_new)).perform(click());
-            onView(withHint(R.string.discussion_title)).perform(scrollTo(), replaceText(title), closeSoftKeyboard());
-            onView(withHint(R.string.discussion_body)).perform(scrollTo(), replaceText(question), closeSoftKeyboard());
-            onView(withText(R.string.discussion_publish_topic)).perform(scrollTo(), click());
-            awaitText(question);
+            var author = createLearner(firstEmail, password);
+            var original = new PersonalDocument();
+            original.ownerUid = author.uid();
+            original.courseId = "can201";
+            original.courseVersionId = "can201-2025-26-s1";
+            original.title = title;
+            original.overallExplanation = note;
+            var request = new Publication.Request();
+            request.postId = UUID.randomUUID().toString();
+            request.snapshot = Publication.snapshot(original, Set.of(), true, "Test author", "explanation",
+                    "reference", List.of(), request.postId, 0);
+            CompletableFuture<String> published = new CompletableFuture<>();
+            app.community().publish(author, request, published::complete, published::completeExceptionally);
+            assertEquals("confirmed", published.get(20, TimeUnit.SECONDS));
 
             createLearner(secondEmail, password);
-            openDiscussions(activity);
+            openCommunity(activity);
             awaitText(title);
             onView(withText(title)).perform(scrollTo(), click());
-            awaitText(question);
-            onView(withText(R.string.discussion_reply)).perform(scrollTo(), click());
-            onView(withHint(R.string.discussion_reply_body)).perform(scrollTo(), replaceText(reply), closeSoftKeyboard());
-            onView(withText(R.string.discussion_publish_reply)).perform(scrollTo(), click());
-            awaitText(reply);
+            awaitText(note);
+            onView(withText(R.string.post_comment_add)).perform(scrollTo(), click());
+            onView(withHint(R.string.post_comment_hint)).perform(scrollTo(), replaceText(comment), closeSoftKeyboard());
+            onView(withText(R.string.post_comment_send)).perform(scrollTo(), click());
+            awaitText(comment);
 
             var first = Tasks.await(app.session().auth().signInWithEmailAndPassword(firstEmail, password),
                     20, TimeUnit.SECONDS).getUser();
             session(first.getUid());
-            openDiscussions(activity);
+            openCommunity(activity);
             awaitText(title);
             onView(withText(title)).perform(scrollTo(), click());
+            awaitText(comment);
+            onView(withText(R.string.post_comment_reply)).perform(scrollTo(), click());
+            onView(withHint(R.string.post_reply_hint)).perform(scrollTo(), replaceText(reply), closeSoftKeyboard());
+            onView(withText(R.string.post_reply_send)).perform(scrollTo(), click());
             awaitText(reply);
-            var instrumentation = InstrumentationRegistry.getInstrumentation();
-            var image = instrumentation.getUiAutomation().takeScreenshot();
-            var screenshot = new java.io.File(instrumentation.getTargetContext()
-                    .getExternalFilesDir(null), "discussion-preview.png");
-            try (var output = new java.io.FileOutputStream(screenshot)) {
-                assertTrue(image.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, output));
-            } finally {
-                image.recycle();
-            }
+
+            var reader = Tasks.await(app.session().auth().signInWithEmailAndPassword(secondEmail, password),
+                    20, TimeUnit.SECONDS).getUser();
+            session(reader.getUid());
+            openCommunity(activity);
+            awaitText(title);
+            onView(withText(title)).perform(scrollTo(), click());
+            awaitText(comment);
+            onView(withText(R.string.post_replies_show)).perform(scrollTo(), click());
+            awaitText(reply);
         } finally {
             InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> app.session().signOut());
             session(null);
         }
     }
 
-    private void createLearner(String email, String password) throws Exception {
-        var user = Tasks.await(app.session().auth().createUserWithEmailAndPassword(email, password),
-                20, TimeUnit.SECONDS).getUser();
-        session(user.getUid());
+    @Test public void savedMaterialsBecomeAShareableMapThatAnotherLearnerCanRemix() throws Exception {
+        String suffix = UUID.randomUUID().toString();
+        String password = suffix + "Aa9!";
+        String sourceEmail = "workspace-source-" + suffix + "@example.invalid";
+        String mapEmail = "workspace-map-" + suffix + "@example.invalid";
+        String noteTitle = "TTL example " + suffix;
+        String mapTitle = "My DNS map " + suffix;
+        String remixTitle = "DNS map with a student example " + suffix;
+        String version = "can201-2025-26-s1";
+
+        try (var activity = ActivityScenario.launch(MainActivity.class)) {
+            var sourceAuthor = createLearner(sourceEmail, password);
+            var note = new PersonalDocument();
+            note.ownerUid = sourceAuthor.uid();
+            note.courseId = "can201";
+            note.courseVersionId = version;
+            note.title = noteTitle;
+            String sourceExplanation = "A cached DNS answer expires after its TTL.";
+            note.overallExplanation = sourceExplanation;
+            var original = new Publication.Request();
+            original.postId = UUID.randomUUID().toString();
+            original.snapshot = Publication.snapshot(note, Set.of(), true, "Test author",
+                    "explanation", "reference", List.of(), original.postId, 0);
+            CompletableFuture<String> posted = new CompletableFuture<>();
+            app.community().publish(sourceAuthor, original, posted::complete, posted::completeExceptionally);
+            assertEquals("confirmed", posted.get(20, TimeUnit.SECONDS));
+
+            var mapAuthor = createLearner(mapEmail, password);
+            for (String node : List.of("dns", "dns-cache")) {
+                activity.onActivity(main -> {
+                    Bundle args = new Bundle();
+                    args.putString("courseId", "can201");
+                    args.putString("lectureId", app.courses().get("can201").node(version + ":" + node).lectureId);
+                    args.putString("nodeId", version + ":" + node);
+                    main.navigate(R.id.study, args);
+                });
+                awaitMatch(withId(R.id.study_bookmark));
+                onView(withId(R.id.study_bookmark)).perform(click());
+                awaitMatch(allOf(withId(R.id.study_bookmark), withContentDescription(R.string.remove_bookmark)));
+            }
+            openCommunity(activity);
+            awaitText(noteTitle);
+            onView(withText(noteTitle)).perform(scrollTo(), click());
+            awaitText(app.getString(R.string.bookmark));
+            onView(withText(R.string.bookmark)).perform(scrollTo(), click());
+            awaitText(app.getString(R.string.remove_bookmark));
+
+            activity.onActivity(main -> {
+                Bundle args = new Bundle();
+                args.putString("courseId", "can201");
+                main.navigate(R.id.personal, args);
+            });
+            onView(withText(R.string.saved_materials)).perform(click());
+            awaitText(noteTitle);
+            onView(withText(R.string.choose_map_materials)).perform(scrollTo(), click());
+            awaitText(app.getString(R.string.map_material_hint));
+            for (String material : List.of("Domain Name System", "DNS caching", noteTitle)) {
+                onView(allOf(withText(material), isAssignableFrom(android.widget.CheckBox.class))).perform(scrollTo(), click());
+            }
+            onView(withText(R.string.create_map_from_saved)).perform(scrollTo(), click());
+            awaitText(app.getString(R.string.map_reference_notes));
+            onView(withText(noteTitle)).perform(scrollTo(), click());
+            awaitText(sourceExplanation);
+            onView(withText(R.string.close)).inRoot(isDialog()).perform(click());
+            onView(withText(R.string.start_node_from_note)).perform(scrollTo(), click());
+            onView(withHint(R.string.node_title)).inRoot(isDialog()).check(
+                    androidx.test.espresso.assertion.ViewAssertions.matches(withText(noteTitle)));
+            onView(withHint(R.string.node_title)).inRoot(isDialog()).perform(replaceText("TTL"));
+            onView(withText(R.string.save)).inRoot(isDialog()).perform(click());
+            onView(withHint(R.string.title)).perform(scrollTo(), replaceText(mapTitle));
+            shareOpenMap();
+
+            Publication.Post map = confirmedPost(mapAuthor, mapTitle);
+            assertEquals(3, map.payload.nodes.size());
+            assertTrue(map.payload.nodes.stream().anyMatch(node -> "TTL".equals(node.title) && node.explanation.isEmpty()));
+            assertEquals(1, map.payload.edges.size());
+            assertEquals(Set.of(version + ":dns", version + ":dns-cache"), Set.copyOf(map.linkedNodeIds));
+            assertEquals(1, local(mapAuthor, db -> db.dao().documents("can201").stream()
+                    .map(row -> app.local().gson.fromJson(row.payload, PersonalDocument.class))
+                    .filter(document -> document.title.equals(mapTitle)).findFirst().orElseThrow()).referenceNotes.size());
+            assertFalse(Publication.GSON.toJson(map).contains(original.postId));
+
+            var user = Tasks.await(app.session().auth().signInWithEmailAndPassword(sourceEmail, password),
+                    20, TimeUnit.SECONDS).getUser();
+            var remixer = session(user.getUid());
+            openCommunity(activity);
+            awaitText(mapTitle);
+            onView(withText(mapTitle)).perform(scrollTo(), click());
+            awaitText(app.getString(R.string.post_comments));
+            onView(withText(R.string.post_comment_add)).perform(scrollTo(), click());
+            onView(withHint(R.string.post_comment_hint)).perform(scrollTo(),
+                    replaceText("I added a TTL example to my copy."));
+            onView(withText(R.string.post_comment_send)).perform(scrollTo(), click());
+            awaitText("I added a TTL example to my copy.");
+            onView(withText(R.string.copy_post)).perform(scrollTo(), click());
+            awaitText(app.getString(R.string.open_original_note));
+            onView(withHint(R.string.title)).perform(scrollTo(), replaceText(remixTitle));
+            onView(withHint(R.string.overall)).perform(scrollTo(),
+                    replaceText("For a TTL of 300 seconds, the answer can be cached for five minutes."));
+            shareOpenMap();
+            var remix = confirmedPost(remixer, remixTitle);
+            assertEquals(map.id, remix.origin.sourceId);
+            assertEquals(map.revision, remix.origin.sourceRevision);
+            assertNotEquals(map.payload.nodes.get(0).id, remix.payload.nodes.get(0).id);
+        } finally {
+            InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> app.session().signOut());
+            session(null);
+        }
     }
 
-    private void openDiscussions(ActivityScenario<MainActivity> activity) {
+    private void shareOpenMap() {
+        onView(withText(R.string.share_map_community)).perform(scrollTo(), click());
+        awaitText(app.getString(R.string.publication_scope));
+        onView(allOf(withText(R.string.preview), isAssignableFrom(android.widget.Button.class))).perform(scrollTo(), click());
+        awaitText(app.getString(R.string.public_notice));
+        onView(withText(R.string.publish)).perform(scrollTo(), click());
+        awaitText(app.getString(R.string.open_shared_map));
+    }
+
+    private Publication.Post confirmedPost(AccountSession.Token account, String title) throws Exception {
+        return local(account, db -> db.dao().records("publication").stream().map(row ->
+                        Publication.GSON.fromJson(row.payload, Publication.Request.class))
+                .filter(request -> "confirmed".equals(request.status))
+                .map(request -> Publication.GSON.fromJson(request.snapshot, Publication.Post.class))
+                .filter(post -> title.equals(post.title)).findFirst().orElseThrow());
+    }
+
+    private AccountSession.Token createLearner(String email, String password) throws Exception {
+        var user = Tasks.await(app.session().auth().createUserWithEmailAndPassword(email, password),
+                20, TimeUnit.SECONDS).getUser();
+        return session(user.getUid());
+    }
+
+    private void openCommunity(ActivityScenario<MainActivity> activity) {
         activity.onActivity(main -> {
             Bundle args = new Bundle();
             args.putString("courseId", "can201");
             main.navigate(R.id.community, args);
         });
-        awaitText(app.getString(R.string.discussions));
-        onView(withText(R.string.discussions)).perform(scrollTo(), click());
     }
 
     private void awaitText(String value) {
+        awaitMatch(withText(value));
+    }
+
+    private void awaitMatch(Matcher<View> matcher) {
         onView(isRoot()).perform(new ViewAction() {
             @Override public Matcher<View> getConstraints() { return isRoot(); }
-            @Override public String getDescription() { return "wait for confirmed discussion content"; }
+            @Override public String getDescription() { return "wait for " + matcher; }
             @Override public void perform(UiController ui, View root) {
                 long end = SystemClock.uptimeMillis() + 15_000;
                 while (SystemClock.uptimeMillis() < end) {
-                    if (containsText(root, value)) return;
+                    for (View view : androidx.test.espresso.util.TreeIterables.breadthFirstViewTraversal(root)) {
+                        if (matcher.matches(view)) return;
+                    }
                     ui.loopMainThreadForAtLeast(50);
                 }
-                fail("Discussion text did not arrive: " + value);
+                fail("View did not appear: " + matcher);
             }
         });
-    }
-
-    private static boolean containsText(View view, String value) {
-        if (view instanceof TextView text && value.contentEquals(text.getText().toString())) return true;
-        if (view instanceof ViewGroup group) {
-            for (int i = 0; i < group.getChildCount(); i++) {
-                if (containsText(group.getChildAt(i), value)) return true;
-            }
-        }
-        return false;
     }
 
 }

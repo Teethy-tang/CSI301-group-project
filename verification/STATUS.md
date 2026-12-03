@@ -202,3 +202,19 @@ PDF 使用现有 PdfRenderer 按需后台绘制，默认适宽连续滚动，放
 从 Community 选课后进入 Discussions。已登录用户可发主题、回复、撤回自己的内容和举报其他内容。主题与回复使用课程版本区分，发送只在服务器确认后显示成功。同一请求的重试复用 ID，正文保留在发起账号的页面状态中，私人笔记不进入讨论数据。
 
 Gradle Wrapper 的 assembleDebug、assembleDebugAndroidTest、testDebugUnitTest 和 lintDebug 通过。本机 Firebase Auth／Firestore 模拟器的 16 项规则测试通过。Android 模拟器用两个本地测试账号验证了发主题、跨账号回复、发起人重新进入后读到回复。正式项目未部署讨论规则和两项索引，本机 Firebase CLI 无登录会话。
+
+## 公开笔记评论（2026-12-03）
+
+新版入口在 Community 的公开笔记详情下方。评论关联笔记 ID，回复关联具体评论。撤下笔记或评论后，规则拒绝普通用户访问对应下级消息。
+
+- `gradlew.bat assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug --offline` 通过。
+- 本机 Firestore 模拟器运行 `node --test backend/rules.test.mjs`，20 项规则测试通过。
+- Android API 37 模拟器连接本机 Firebase Auth／Firestore，`learnersCanCommentOnAPublishedNoteAndReplyToTheComment` 通过。两账号完成查看分享、发评论、回复具体评论和重新打开后读取回复。
+- 正式 Firebase 的规则和索引尚未部署。未在生产项目和实体设备验收。
+
+## My Notes 收藏建图与二创（2026-12-03）
+
+- My Notes 课程页将本机收藏和个人图谱放入 Saved、My Maps。选择收藏可以带入课程节点及已有关系，并添加可在编辑器中预览的私人参考笔记。也可从参考笔记的标题开始创建自定义节点。
+- `gradlew.bat assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug --offline` 通过。
+- Android API 37 模拟器连接本机 Firebase Auth／Firestore，收藏、建图、预览参考、发布、评论、独立复制及保留来源重新发布的流程通过。评论与回复回归测试通过。测试同时检查公开快照不包含私人参考笔记，且副本拥有独立的节点 ID。
+- 正式 Firebase 与实体设备未参与本轮验证。

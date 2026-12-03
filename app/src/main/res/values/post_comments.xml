@@ -1,0 +1,24 @@
+<resources>
+    <string name="post_comments">Comments</string>
+    <string name="post_comment_add">Write a comment</string>
+    <string name="post_comment_empty">No comments yet.</string>
+    <string name="post_comment_hint">Your comment</string>
+    <string name="post_comment_send">Post comment</string>
+    <string name="post_comment_refresh">Refresh comments</string>
+    <string name="post_comment_reply">Reply</string>
+    <string name="post_comment_reply_to">Replying to %1$s</string>
+    <string name="post_reply_hint">Your reply</string>
+    <string name="post_reply_send">Post reply</string>
+    <string name="post_replies_show">View replies</string>
+    <string name="post_replies_empty">No replies yet.</string>
+    <string name="post_comment_public">Your message and nickname will be visible to signed-in learners who can see this note.</string>
+    <string name="post_comment_body_error">Enter a message of 1 to 4,000 characters.</string>
+    <string name="post_comment_loading_error">Could not load messages. Try again.</string>
+    <string name="post_comment_unavailable">Comments are unavailable for this note or service version.</string>
+    <string name="post_comment_sending">Waiting for the server to confirm your message.</string>
+    <string name="post_comment_send_unknown">Your message was not confirmed. Retry to check or send the same message.</string>
+    <string name="post_comment_send_failed">Could not post your message. The note or comment may no longer be available.</string>
+    <string name="post_comment_report">Report message</string>
+    <string name="post_comment_withdraw">Withdraw this comment and hide its replies?</string>
+    <string name="post_reply_withdraw">Withdraw this reply?</string>
+</resources>

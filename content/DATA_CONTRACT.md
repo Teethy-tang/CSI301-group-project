@@ -89,7 +89,7 @@ courses/CAN201/
 
 | 对象 | 字段 |
 | --- | --- |
-| PersonalDocument | `id`、`ownerUid`、`courseId`、`courseVersionId`、`title`、`overallExplanation`、`nodes[]`、`edges[]`、`linkedNodeIds[]`、`origin?`、`revision`、`createdAt`、`updatedAt`、`schemaVersion` |
+| PersonalDocument | `id`、`ownerUid`、`courseId`、`courseVersionId`、`title`、`overallExplanation`、`nodes[]`、`edges[]`、`linkedNodeIds[]`、`referenceNotes[]?`、`origin?`、`revision`、`createdAt`、`updatedAt`、`schemaVersion` |
 | PersonalNode | 本机 `id`、`sourceNodeId?`、`title`、`explanation`、`examples[]`、`links[]`、`position`（图谱逻辑坐标 x／y）、`origin?` |
 | PersonalEdge | 本机 `id`、`fromNodeId`、`toNodeId`、`type`、`reason`；type 增加 `learning_order` |
 | Origin | `kind`（preset／shared）、`sourceId`、`sourceRevision`、`authorName?`、`copiedAt` |
@@ -100,7 +100,9 @@ courses/CAN201/
 
 `LearningState.status` 为 `none`、`in_progress`、`stuck`、`review_later`、`completed`，全部是用户主动标记，不产生计算掌握率。收藏可针对预设知识点、个人路径或共享内容，通过 targetType 明确区分。
 
-实现中的文档／分享收藏作为本账号 Room `records.kind=bookmark` 保存，含 `targetType=document|post`、`targetId`、`courseVersionId` 和可选显示标题 `title`。文档记录 ID 使用 `document:` 前缀，分享沿用 postId；显示标题只是本机缓存，不改变原对象或公开快照。预设节点收藏仍在 LearningState 中。
+实现中的文档／分享收藏作为本账号 Room `records.kind=bookmark` 保存，含 `targetType=document|post`、`targetId`、`courseVersionId` 和可选显示标题 `title`。新收藏的分享同时缓存作者昵称 `authorName` 与版本 `revision`。文档记录 ID 使用 `document:` 前缀，分享沿用 postId。预设节点收藏仍在 LearningState 中。
+
+从同一课程版本的收藏创建图谱时，只导入勾选的预设知识点，以及两端都已勾选的预设关系。社区收藏以 `referenceNotes[]` 保存为本机参考，字段为 `postId`、`title`、可选 `authorName` 与 `revision`。旧收藏可能缺少昵称和版本。建图只从本机收藏取引用，打开引用时读取分享当前的公开版本。用户可从参考笔记打开预填标题的节点编辑器，正文和关系由用户填写。发布快照不包含 `referenceNotes`。用户主动复制一份公开分享时，沿用 `origin` 记录原帖 ID、版本和作者，发布时可以看到这个来源。
 
 首版图谱结构以带 schemaVersion 的 JSON 存在 PersonalDocument 的 Room 字段中；可查询的标题、课程、更新时间等保持单独列。保存文档和递增 revision 使用事务。草稿恢复必须检查账号和 baseRevision，不覆盖已被更新的正式文档。
 
@@ -178,8 +180,10 @@ Room schema 单独版本化并导出到源码。改变字段或索引时提供�
 profiles/{Firebase UID}: displayName (trimmed 1-100 characters), optional avatarId (fox, cat, panda, owl, koala, rabbit), updatedAt (server timestamp). Only the owner writes; signed-in users read. No email, private notes or learning records are uploaded. Missing legacy avatar defaults to fox. Community displays a current server-read profile after refresh, falling back to the publication author name if unavailable; immutable post payloads and revisions are unchanged. Firebase Auth displayName is a compatibility mirror; the public profile is the source of truth. Nicknames are not unique login identifiers.
 
 
-## 课程讨论
+## 公开笔记评论
 
-`discussionCourses/{courseVersionId}/topics/{topicId}` 保存主题，下面的 `replies/{replyId}` 保存平层回复。主题字段为 `title`（最多 120 字符）、`body`（最多 4,000 字符）、`authorUid`、`authorName`、`status`、`createdAt`。回复使用相同字段，省略 `title`。正文和昵称来自用户明确提交的内容，私人文档和邮箱不写入讨论。
+`posts/{postId}/comments/{commentId}` 保存公开笔记的评论，下面的 `replies/{replyId}` 保存对该条评论的一层回复。评论和回复均含 `body`（最多 4,000 字符）、`authorUid`、`authorName`、`status` 和服务端时间戳 `createdAt`。公开的正文和昵称随发送提交。笔记作者更新同一 `postId` 的版本后，评论仍关联这条分享。
 
-`status` 为 `visible`、`hidden` 或 `withdrawn`。登录后按课程版本浏览，列表每页最多 20 条且只查询可见记录，父主题不可见时普通用户不能读写回复。作者可撤回自己的内容，维护者可下架或恢复内容；撤回状态不可恢复。发送前生成稳定 ID，重复发送使用相同 ID，并在服务器确认后更新界面。举报类型为 `discussion_topic` 或 `discussion_reply`，ID 为主题 ID 或 `主题ID/回复ID`。
+`status` 为 `visible`、`hidden` 或 `withdrawn`。正常客户端只读取公开且可见的笔记下的可见评论。父评论不可见时普通用户不能读写回复。列表按创建时间倒序，每页最多 20 条。作者可撤回自己的内容，维护者可下架或恢复内容。已撤回的消息不能恢复。发送重试复用同一 ID，由服务器确认后刷新。举报类型为 `post_comment` 或 `post_reply`，目标 ID 为 `postId/commentId` 或 `postId/commentId/replyId`。
+
+旧版课程讨论数据保留在 `discussionCourses`，供旧客户端访问。课程主题没有对应的笔记 ID，因此不迁移到笔记评论。

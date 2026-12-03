@@ -675,7 +675,7 @@ public final class StudyFragment extends ScreenFragment {
             if (binding == null || !app().session().current(request)) return;
             learningState = next;
             updateToolbar();
-            if (bookmark && next.bookmarked) message(R.string.bookmark_review_saved);
+            if (bookmark && next.bookmarked) message(R.string.saved_to_my_notes);
             else if ("review_later".equals(status)) message(R.string.review_later_saved);
         }, error -> {
             savingLearning = false;

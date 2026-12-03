@@ -3,6 +3,8 @@ import android.os.Bundle;
 import android.view.View;
 import androidx.annotation.NonNull;
 import edu.xjtlu.csi301.fogmap.R;
+import edu.xjtlu.csi301.fogmap.data.local.LocalRecord;
+import edu.xjtlu.csi301.fogmap.data.model.Bookmark;
 import edu.xjtlu.csi301.fogmap.data.remote.AccountSession;
 import edu.xjtlu.csi301.fogmap.ui.ScreenFragment;
 
@@ -18,9 +20,35 @@ public abstract class AuthenticatedFragment extends ScreenFragment {
     }
     protected abstract void renderAccount();
     protected void bookmarkButton(String type,String id,String version,String title){
-        String key=type.equals("post")?id:type+":"+id;
-        var button=button(R.string.bookmark,()->{});button.setEnabled(false);
-        app().local().run(token,db->db.dao().record("bookmark",key)!=null,marked->{if(!alive())return;boolean[] checked={marked};button.setText(marked?R.string.remove_bookmark:R.string.bookmark);button.setEnabled(true);button.setOnClickListener(v->{button.setEnabled(false);boolean next=!checked[0];app().local().run(token,db->{if(next)db.dao().putRecord(new edu.xjtlu.csi301.fogmap.data.local.LocalRecord("bookmark",key,app().local().gson.toJson(java.util.Map.of("targetType",type,"targetId",id,"courseVersionId",version,"title",title))));else db.dao().deleteRecord("bookmark",key);return next;},saved->{if(!alive())return;checked[0]=saved;button.setText(saved?R.string.remove_bookmark:R.string.bookmark);button.setEnabled(true);},e->{if(alive()){button.setEnabled(true);error(e);}});});},e->{if(alive())error(e);});
+        bookmarkButton(new Bookmark(type, id, version, title, null, 0));
+    }
+    protected void bookmarkButton(Bookmark bookmark) {
+        String key = bookmark.sharedPost() ? bookmark.targetId() : bookmark.targetType() + ":" + bookmark.targetId();
+        var button = button(R.string.bookmark, () -> {});
+        button.setEnabled(false);
+        var account = token;
+        var local = app().local();
+        local.run(account, db -> db.dao().record("bookmark", key) != null, marked -> {
+            if (!alive()) return;
+            button.setText(marked ? R.string.remove_bookmark : R.string.bookmark);
+            button.setTag(marked);
+            button.setEnabled(true);
+            button.setOnClickListener(v -> {
+                button.setEnabled(false);
+                boolean next = !Boolean.TRUE.equals(button.getTag());
+                local.run(account, db -> {
+                    if (next) db.dao().putRecord(new LocalRecord("bookmark", key, local.gson.toJson(bookmark)));
+                    else db.dao().deleteRecord("bookmark", key);
+                    return next;
+                }, saved -> {
+                    if (!alive()) return;
+                    button.setTag(saved);
+                    button.setText(saved ? R.string.remove_bookmark : R.string.bookmark);
+                    button.setEnabled(true);
+                    if (saved) message(R.string.saved_to_my_notes);
+                }, e -> { if (alive()) { button.setEnabled(true); error(e); } });
+            });
+        }, e -> { if (alive()) error(e); });
     }
     protected boolean alive(){return binding!=null&&app().session().current(token);}
 }

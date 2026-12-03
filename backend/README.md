@@ -67,6 +67,12 @@ node backend/maintain.cjs seed-events --apply
 The Edit profile UI requires the updated profiles rules allowing only preset avatarId values alongside displayName and updatedAt. Deploy firestore.rules with an authorized Firebase CLI session (`firebase deploy --only firestore:rules --project fogmap-7f21f`). Rule changes are not deployed by Git merge or APK installation. No new index or storage bucket is required. Until deployed, saving avatarId is denied; the UI retains input and reports failure. Community author details refresh from profiles; old post content remains unchanged.
 
 
-## Course discussions
+## Shared-note comments
 
-Deploy the tested Firestore rules and indexes together. The course-scoped topic and reply queries each need a collection index on `status ASC, createdAt DESC`; wait for both indexes to become ready. Moderators can change a topic or reply status between `visible` and `hidden` using the controlled console. A topic that is hidden or withdrawn also blocks normal access to its replies. Reports refer to the course version plus the topic ID or topic/reply ID.
+Deploy the rules and indexes together from an authorized Firebase CLI session.
+
+```powershell
+firebase deploy --only 'firestore:rules,firestore:indexes' --project fogmap-7f21f
+```
+
+Wait for the `comments` and `replies` collection indexes on `status ASC, createdAt DESC` to become ready. A hidden or withdrawn note blocks normal access to its comments and replies. A hidden or withdrawn comment also blocks access to its replies. Moderators can resolve reports using the note, comment and optional reply IDs stored in the ticket. The legacy course-discussion rules and index remain for compatibility with existing builds.

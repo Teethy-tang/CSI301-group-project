@@ -4,6 +4,13 @@ service cloud.firestore {
     function signedIn() { return request.auth != null; }
     function maintainer() { return signedIn() && request.auth.token.get('maintainer', false) == true; }
     function shortString(s, limit) { return s is string && s.size() > 0 && s.size() <= limit; }
+    function viewablePost(id) {
+      let post = get(/databases/$(database)/documents/posts/$(id)).data;
+      return post.publicationStatus == 'published' && post.moderationStatus == 'visible';
+    }
+    function visibleComment(postId, commentId) {
+      return get(/databases/$(database)/documents/posts/$(postId)/comments/$(commentId)).data.status == 'visible';
+    }
     function post(d, id) {
       return d.keys().hasOnly(['id','authorUid','authorDisplayName','courseId','courseVersionId','category','title','linkedLectureIds','linkedNodeIds','payload','origin','revision','publicationStatus','moderationStatus','createdAt','updatedAt','schemaVersion','datasetKind'])
         && d.keys().hasAll(['id','authorUid','authorDisplayName','courseId','courseVersionId','category','title','linkedLectureIds','linkedNodeIds','payload','revision','publicationStatus','moderationStatus','createdAt','updatedAt','schemaVersion','datasetKind'])
@@ -37,6 +44,29 @@ service cloud.firestore {
           && request.resource.data.revision == resource.data.revision + 1)
         || (maintainer() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['moderationStatus','updatedAt']) && request.resource.data.moderationStatus in ['visible','hidden'] && request.resource.data.updatedAt == request.time));
       allow delete: if false;
+
+      match /comments/{commentId} {
+        allow get: if signedIn() && (maintainer() || (viewablePost(id)
+          && (!exists(/databases/$(database)/documents/posts/$(id)/comments/$(commentId))
+              || resource.data.status == 'visible' || resource.data.authorUid == request.auth.uid)));
+        allow list: if signedIn() && viewablePost(id) && resource.data.status == 'visible'
+          && request.query.limit <= 20;
+        allow create: if signedIn() && viewablePost(id) && discussionCreate(request.resource.data, false);
+        allow update: if discussionUpdate() && (maintainer() || viewablePost(id));
+        allow delete: if false;
+
+        match /replies/{replyId} {
+          allow get: if signedIn() && (maintainer() || (viewablePost(id) && visibleComment(id,commentId)
+            && (!exists(/databases/$(database)/documents/posts/$(id)/comments/$(commentId)/replies/$(replyId))
+                || resource.data.status == 'visible' || resource.data.authorUid == request.auth.uid)));
+          allow list: if signedIn() && viewablePost(id) && visibleComment(id,commentId)
+            && resource.data.status == 'visible' && request.query.limit <= 20;
+          allow create: if signedIn() && viewablePost(id) && visibleComment(id,commentId)
+            && discussionCreate(request.resource.data, false);
+          allow update: if discussionUpdate() && (maintainer() || (viewablePost(id) && visibleComment(id,commentId)));
+          allow delete: if false;
+        }
+      }
     }
     function discussionCreate(d, isTopic) {
       return signedIn()
@@ -82,7 +112,7 @@ service cloud.firestore {
       allow list: if signedIn() && (resource.data.reporterUid == request.auth.uid || maintainer());
       allow create: if signedIn() && request.resource.data.keys().hasOnly(['id','reporterUid','targetKind','targetId','courseVersionId','reason','status','resolution','createdAt','updatedAt'])
         && request.resource.data.id == id && request.resource.data.reporterUid == request.auth.uid
-        && request.resource.data.targetKind in ['preset_node','preset_edge','post','course_event','discussion_topic','discussion_reply']
+        && request.resource.data.targetKind in ['preset_node','preset_edge','post','course_event','discussion_topic','discussion_reply','post_comment','post_reply']
         && shortString(request.resource.data.targetId,200) && shortString(request.resource.data.courseVersionId,150)
         && shortString(request.resource.data.reason,4000) && request.resource.data.status == 'open'
         && request.resource.data.get('resolution',null) == null
