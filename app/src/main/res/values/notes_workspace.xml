@@ -1,0 +1,23 @@
+<resources>
+    <string name="my_maps">My Maps</string>
+    <string name="saved_materials">Saved</string>
+    <string name="saved_to_my_notes">Saved to My Notes</string>
+    <string name="empty_saved_materials">Bookmark course concepts or shared notes to find them here.</string>
+    <string name="saved_course_concepts">Course concepts</string>
+    <string name="saved_community_notes">Community notes</string>
+    <string name="saved_personal_maps">Bookmarked maps</string>
+    <string name="choose_map_materials">Select materials</string>
+    <string name="create_map_from_saved">Create map from selected</string>
+    <string name="map_material_hint">Select concepts for the graph and notes to keep as references.</string>
+    <string name="map_from_saved_title">%1$s study map</string>
+    <string name="map_reference_notes">Reference notes</string>
+    <string name="map_reference_author">%1$s · Saved revision %2$d</string>
+    <string name="map_reference_private">These references stay in My Notes when you share the map.</string>
+    <string name="start_node_from_note">Start a node from this note</string>
+    <string name="remove_map_reference">Remove reference</string>
+    <string name="remix_source">Based on a shared note</string>
+    <string name="remix_source_author">Based on a note by %1$s · Revision %2$d</string>
+    <string name="open_original_note">Open original note</string>
+    <string name="share_map_community">Share to Community</string>
+    <string name="open_shared_map">View in Community</string>
+</resources>

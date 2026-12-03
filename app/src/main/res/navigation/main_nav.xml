@@ -5,7 +5,6 @@
     <fragment android:id="@+id/reader" android:name="edu.xjtlu.csi301.fogmap.ui.reader.ReaderFragment" android:label="@string/sources" />
     <fragment android:id="@+id/personal" android:name="edu.xjtlu.csi301.fogmap.ui.personal.PersonalFragment" android:label="@string/personal" />
     <fragment android:id="@+id/community" android:name="edu.xjtlu.csi301.fogmap.ui.community.CommunityFragment" android:label="@string/community" />
-    <fragment android:id="@+id/discussion" android:name="edu.xjtlu.csi301.fogmap.ui.community.DiscussionFragment" android:label="@string/discussions" />
     <fragment android:id="@+id/schedule" android:name="edu.xjtlu.csi301.fogmap.ui.schedule.ScheduleFragment" android:label="@string/schedule" />
     <fragment android:id="@+id/auth" android:name="edu.xjtlu.csi301.fogmap.ui.account.AuthFragment" android:label="@string/sign_in" />
     <fragment android:id="@+id/settings" android:name="edu.xjtlu.csi301.fogmap.ui.account.SettingsFragment" android:label="@string/settings" />

@@ -13,7 +13,6 @@
     <string name="learning_status_named">Status · %1$s</string>
     <string name="notes_for_concept">Notes for this concept</string>
     <string name="posts_for_concept">Related community posts</string>
-    <string name="bookmark_review_saved">Bookmarked in Review</string>
     <string name="review_later_saved">Added to Review</string>
     <string name="map_actions">Map options</string>
     <string name="relation_actions">Connection options</string>

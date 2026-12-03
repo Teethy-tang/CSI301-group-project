@@ -59,7 +59,7 @@ public final class MainActivity extends AppCompatActivity {
             if(home)b.toolbar.setNavigationIcon((android.graphics.drawable.Drawable)null);else b.toolbar.setNavigationIcon(R.drawable.ic_back);
             b.toolbar.setNavigationContentDescription(home ? 0 : R.string.back);
             b.bottomNav.setVisibility(destination.getId()==R.id.reader||fullscreenGraph?View.GONE:View.VISIBLE);
-            int selected=destination.getId();if(selected==R.id.study||selected==R.id.reader)selected=R.id.courses;else if(selected==R.id.review)selected=R.id.personal;else if(selected==R.id.discussion)selected=R.id.community;
+            int selected=destination.getId();if(selected==R.id.study||selected==R.id.reader)selected=R.id.courses;else if(selected==R.id.review)selected=R.id.personal;
             if(b.bottomNav.getMenu().findItem(selected)!=null)b.bottomNav.getMenu().findItem(selected).setChecked(true);
         });
         var app=(edu.xjtlu.csi301.fogmap.FogMapApp)getApplication();app.courses().state().observe(this,s->{if(!s.loading())app.alarms().reconcile();});app.session().state().observe(this,t->{app.alarms().reconcile();refreshProfileAvatar();});
