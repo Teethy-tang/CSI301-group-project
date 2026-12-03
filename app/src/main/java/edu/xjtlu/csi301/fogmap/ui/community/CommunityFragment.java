@@ -67,6 +67,9 @@ public final class CommunityFragment extends AuthenticatedFragment {
         featureHeader(data == null ? getString(R.string.my_posts) : data.course.code + " · " + getString(R.string.community),
                 0, true);
         if (arg("nodeId") != null && data.node(arg("nodeId")) != null) text(data.node(arg("nodeId")).title, 16);
+        if (data != null && !mine) {
+            button(R.string.discussions, () -> go(R.id.discussion, scope(data.course.id, null, null)));
+        }
         Spinner filter = new Spinner(requireContext());
         filter.setMinimumHeight(dp(48));
         filter.setContentDescription(getString(R.string.all_categories));

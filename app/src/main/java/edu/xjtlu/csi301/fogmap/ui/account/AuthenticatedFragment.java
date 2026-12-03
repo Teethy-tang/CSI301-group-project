@@ -10,7 +10,12 @@ public abstract class AuthenticatedFragment extends ScreenFragment {
     protected AccountSession.Token token;
     protected AuthenticatedFragment() {}
     protected AuthenticatedFragment(int layout) { super(layout); }
-    @Override public void onViewCreated(@NonNull View view,Bundle state){super.onViewCreated(view,state);app().session().state().observe(getViewLifecycleOwner(),t->{token=t;clear();if(t.uid()==null){heading(getString(this instanceof edu.xjtlu.csi301.fogmap.ui.personal.PersonalFragment?R.string.personal:this instanceof edu.xjtlu.csi301.fogmap.ui.community.CommunityFragment?R.string.community:R.string.settings));card(()->label(R.string.auth_needed));if(!app().session().configured())label(R.string.cloud_missing);else button(R.string.sign_in,()->go(R.id.auth,null));}else renderAccount();});}
+    @Override public void onViewCreated(@NonNull View view,Bundle state){super.onViewCreated(view,state);app().session().state().observe(getViewLifecycleOwner(),t->{token=t;clear();if(t.uid()==null){heading(getString(signInHeading()));card(()->label(R.string.auth_needed));if(!app().session().configured())label(R.string.cloud_missing);else button(R.string.sign_in,()->go(R.id.auth,null));}else renderAccount();});}
+    protected int signInHeading() {
+        if (this instanceof edu.xjtlu.csi301.fogmap.ui.personal.PersonalFragment) return R.string.personal;
+        if (this instanceof edu.xjtlu.csi301.fogmap.ui.community.CommunityFragment) return R.string.community;
+        return R.string.settings;
+    }
     protected abstract void renderAccount();
     protected void bookmarkButton(String type,String id,String version,String title){
         String key=type.equals("post")?id:type+":"+id;
