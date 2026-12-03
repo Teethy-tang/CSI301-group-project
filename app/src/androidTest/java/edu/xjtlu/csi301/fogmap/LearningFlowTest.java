@@ -32,15 +32,46 @@ public class LearningFlowTest {
             org.junit.Assert.assertTrue(loaded.await(15,TimeUnit.SECONDS));var course=app.courses().get("can201");org.junit.Assert.assertNotNull(course);String courseTitle=course.course.name;awaitText(courseTitle);shot("courses");onView(withText(courseTitle)).perform(scrollTo(),click());
             onView(withId(R.id.search_input)).perform(replaceText("DNS"),closeSoftKeyboard());awaitText("Domain Name System");
             var node=course.nodes.stream().filter(n->n.aliases.contains("DNS")||n.title.contains("Domain Name System")).findFirst().orElseThrow();onView(allOf(withText(node.title),isDescendantOfA(isAssignableFrom(androidx.recyclerview.widget.RecyclerView.class)))).perform(scrollTo(),click());awaitText(node.explanation);shot("knowledge-point");
-            onView(withText(R.string.view_source)).perform(scrollTo(),click());var src=node.sources.get(0);String page="Page "+src.pageNumber+" of "+course.material(src.materialId).pageCount;awaitText(page);onView(withId(R.id.pdf_view)).check(matches(isDisplayed()));shot("pdf");activity.recreate();awaitText(page);Espresso.pressBack();awaitText(node.explanation);Espresso.pressBack();onView(withId(R.id.search_input)).check(matches(withText("DNS")));shot("search-restored");
+            onView(withText(R.string.view_source)).perform(scrollTo(), click());
+            var src = node.sources.get(0);
+            int count = course.material(src.materialId).pageCount;
+            String page = app.getString(R.string.reader_page_indicator, src.pageNumber, count);
+            awaitText(page);
+            onView(withId(R.id.account_avatar)).check(doesNotExist());
+            awaitRenderedPage(app.getString(R.string.page_format, src.pageNumber, count));
+            shot("pdf");
+            onView(withId(R.id.reader_page_nodes)).perform(click());
+            awaitText(app.getString(R.string.reader_sheet_title, src.pageNumber));
+            onView(withText(node.title)).check(matches(isDisplayed()));
+            shot("pdf-concepts");
+            onView(withContentDescription(R.string.close)).perform(click());
+            awaitRenderedPage(app.getString(R.string.page_format, src.pageNumber, count));
+            onView(withId(R.id.pdf_view)).check(matches(isDisplayed()));
+            activity.recreate();
+            awaitText(page);
+
+            onView(withId(R.id.pdf_view)).perform(swipeUp());
+            awaitDifferentPage(count, src.pageNumber);
+            onView(withId(R.id.page_label)).perform(click());
+            onView(withClassName(endsWith("EditText"))).perform(replaceText(Integer.toString(count)), closeSoftKeyboard());
+            onView(withId(android.R.id.button1)).perform(click());
+            awaitText(app.getString(R.string.reader_page_indicator, count, count));
+            Espresso.pressBack();
+            awaitText(node.explanation);
+            Espresso.pressBack();
+            onView(withId(R.id.search_input)).check(matches(withText("DNS")));
+            shot("search-restored");
         }
     }
     @Test public void secondCourseLectureSearchAndLandscapeKeepContext()throws Exception{
         try(ActivityScenario<MainActivity> activity=ActivityScenario.launch(MainActivity.class)){
             awaitText("AIP304");FogMapApp app=(FogMapApp)InstrumentationRegistry.getInstrumentation().getTargetContext().getApplicationContext();var course=app.courses().get("aip304");
             onView(withText(course.course.name)).perform(scrollTo(),click());onView(withText(R.string.enter_learning)).perform(scrollTo(),click());
-            onView(withText(app.getString(R.string.lectures)+"  +")).perform(scrollTo(),click());
+            onView(withContentDescription(R.string.lectures)).perform(scrollTo(),click());
             var lecture=course.lectures.get(0);onView(withText(app.getString(R.string.lecture_format,lecture.lectureNumber,lecture.title))).perform(scrollTo(),click());
+            onView(withText(R.string.search_scope_lecture)).perform(scrollTo(), click());
+            onView(withText(R.string.search_scope_course)).perform(click());
+            onView(withText(R.string.search_scope_course)).check(matches(isDisplayed()));
             String unmatched="unmatched_894612_query";onView(withId(R.id.search_input)).perform(replaceText(unmatched),closeSoftKeyboard());awaitText(app.getString(R.string.no_results));
             activity.onActivity(a->a.setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE));awaitText(app.getString(R.string.no_results));onView(withId(R.id.search_input)).check(matches(withText(unmatched)));onView(withText(R.string.no_results)).perform(scrollTo()).check(matches(isDisplayed()));shot("aip304-landscape-no-results");
             onView(withId(R.id.search_input)).perform(scrollTo(),replaceText(""),closeSoftKeyboard());var node=course.nodes.stream().filter(n->lecture.id.equals(n.lectureId)).findFirst().orElseThrow();onView(allOf(withText(node.title),isDescendantOfA(isAssignableFrom(androidx.recyclerview.widget.RecyclerView.class)))).perform(scrollTo(),click());awaitText(node.explanation);shot("aip304-landscape-node");
@@ -56,7 +87,7 @@ public class LearningFlowTest {
             onView(withText(course.course.name)).perform(scrollTo(), click());
             onView(withText(R.string.enter_learning)).perform(scrollTo(), click());
 
-            onView(withText(R.string.fullscreen_graph)).perform(scrollTo(), click());
+            onView(withContentDescription(R.string.fullscreen_graph)).perform(scrollTo(), click());
             awaitText(app.getString(R.string.lecture_map_scope, "AIP304"));
             shot("aip304-lecture-map");
             onView(withId(R.id.graph_connections)).perform(click());
@@ -72,7 +103,7 @@ public class LearningFlowTest {
             Espresso.pressBack();
             Espresso.pressBack();
 
-            onView(withText(R.string.fullscreen_concept_map)).perform(scrollTo(), click());
+            onView(withContentDescription(R.string.fullscreen_concept_map)).perform(scrollTo(), click());
             awaitText(app.getString(R.string.concept_map_scope, "AIP304"));
             onView(withId(R.id.graph_focus)).perform(click());
             shot("aip304-knowledge-map");
@@ -87,10 +118,45 @@ public class LearningFlowTest {
             onView(withText(R.string.view_source)).perform(scrollTo(), click());
             onData(is(app.getString(R.string.source_format, material.title, source.pageNumber)))
                     .perform(click());
-            awaitText(app.getString(R.string.page_format, source.pageNumber, material.pageCount));
+            awaitText(app.getString(R.string.reader_page_indicator, source.pageNumber, material.pageCount));
+            awaitRenderedPage(app.getString(R.string.page_format, source.pageNumber, material.pageCount));
             onView(withId(R.id.pdf_view)).check(matches(isDisplayed()));
             shot("aip304-lstm-pdf");
         }
     }
 
+    private void awaitRenderedPage(String description) {
+        onView(withId(R.id.pdf_view)).perform(new ViewAction() {
+            public Matcher<View> getConstraints() { return isDisplayed(); }
+            public String getDescription() { return "wait for the cited page bitmap"; }
+            public void perform(UiController ui, View list) {
+                long deadline = android.os.SystemClock.uptimeMillis() + 10000;
+                while (android.os.SystemClock.uptimeMillis() < deadline) {
+                    for (View child : androidx.test.espresso.util.TreeIterables.breadthFirstViewTraversal(list)) {
+                        if (description.contentEquals(child.getContentDescription() == null ? "" : child.getContentDescription())) return;
+                    }
+                    ui.loopMainThreadForAtLeast(50);
+                }
+                throw new AssertionError("The cited PDF page did not render");
+            }
+        });
+    }
+    private void awaitDifferentPage(int total, int initial) {
+        onView(withId(R.id.toolbar)).perform(new ViewAction() {
+            public Matcher<View> getConstraints() { return isDisplayed(); }
+            public String getDescription() { return "wait for a physical PDF page after scrolling"; }
+            public void perform(UiController ui, View toolbar) {
+                long deadline = android.os.SystemClock.uptimeMillis() + 5000;
+                while (android.os.SystemClock.uptimeMillis() < deadline) {
+                    View action = toolbar.findViewById(R.id.page_label);
+                    if (action instanceof TextView label) {
+                        String text = label.getText().toString();
+                        if (text.endsWith("/ " + total) && Integer.parseInt(text.split(" / ")[0]) > initial) return;
+                    }
+                    ui.loopMainThreadForAtLeast(50);
+                }
+                throw new AssertionError("Physical page did not advance after vertical reading scroll");
+            }
+        });
+    }
 }

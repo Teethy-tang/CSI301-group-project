@@ -32,7 +32,7 @@ public final class PersonalFragment extends AuthenticatedFragment {
     }
     @Override protected void renderAccount(){
         if(!Objects.equals(model.uid,token.uid())){model.document=null;model.loaded=false;model.dirty=false;model.uid=token.uid();}
-        if(arg("courseId")==null){featureHeader(getString(R.string.personal),R.string.style_personal_intro,false);section(R.string.choose_course);courseChoices(R.id.personal);return;}
+        if(arg("courseId")==null){featureHeader(getString(R.string.personal),R.string.style_personal_intro,false);button(R.string.review_short,()->go(R.id.review,null)).setIconResource(R.drawable.ic_duo_arrow_counter_clockwise);section(R.string.choose_course);courseChoices(R.id.personal);return;}
         data=app().courses().get(arg("courseId"));if(data==null){label(R.string.loading);return;}
         if(arg("documentId")!=null){if(model.loaded){editor();return;}loadDocument();return;}
         clear();featureHeader(data.course.code+" · "+getString(R.string.personal),R.string.notes_course_intro,false);caption(getString(R.string.local_short));

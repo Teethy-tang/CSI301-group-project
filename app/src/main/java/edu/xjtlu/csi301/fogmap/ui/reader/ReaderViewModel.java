@@ -1,51 +1,130 @@
 package edu.xjtlu.csi301.fogmap.ui.reader;
 
 import android.app.Application;
-import android.graphics.*;
+import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.graphics.pdf.PdfRenderer;
-import android.os.ParcelFileDescriptor;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.ParcelFileDescriptor;
+import android.util.LruCache;
 import androidx.annotation.NonNull;
-import androidx.lifecycle.*;
+import androidx.lifecycle.AndroidViewModel;
+import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.SavedStateHandle;
 import edu.xjtlu.csi301.fogmap.data.model.CourseData;
-import java.io.*;
+import java.io.File;
+import java.io.IOException;
 import java.nio.file.Files;
-import java.util.concurrent.*;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.nio.file.StandardCopyOption;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.function.Consumer;
 
 public final class ReaderViewModel extends AndroidViewModel {
-    public record Page(Bitmap bitmap,int number,int count,String error){}
-    public final SavedStateHandle saved;
-    public final MutableLiveData<Page> page=new MutableLiveData<>();
-    private final ExecutorService executor=Executors.newSingleThreadExecutor();private final AtomicInteger request=new AtomicInteger();
-    private PdfRenderer renderer;private ParcelFileDescriptor descriptor;private String material;private boolean opening;
-    private final Handler main=new Handler(Looper.getMainLooper());
-    public ReaderViewModel(@NonNull Application app,SavedStateHandle saved){super(app);this.saved=saved;}
-    public void open(CourseData data,CourseData.Material m,int initial){
-        if(opening||(material!=null&&material.equals(m.id)&&page.getValue()!=null&&page.getValue().error()==null))return;material=m.id;opening=true;
-        Integer last=saved.get("page");int target=last==null?initial:last;
-        executor.execute(()->{File file=null;try{
-            closeRenderer();
-            File dir=new File(getApplication().getCacheDir(),"pdf");if(!dir.exists()&&!dir.mkdirs())throw new IOException("Cannot prepare PDF cache");
-            file=new File(dir,m.sha256+".pdf");
-            if(!file.exists()){File temp=new File(dir,m.sha256+".part");try(InputStream in=getApplication().getAssets().open(data.assetBase+"/"+m.pdfPath);OutputStream out=new FileOutputStream(temp)){byte[] bytes=new byte[16384];int read;while((read=in.read(bytes))!=-1)out.write(bytes,0,read);}Files.move(temp.toPath(),file.toPath(),java.nio.file.StandardCopyOption.REPLACE_EXISTING);}
-            descriptor=ParcelFileDescriptor.open(file,ParcelFileDescriptor.MODE_READ_ONLY);renderer=new PdfRenderer(descriptor);
-            int number=Math.max(1,Math.min(target,renderer.getPageCount()));main.post(()->{opening=false;if(!executor.isShutdown())render(number);});
-        }catch(Exception e){closeRenderer();if(file!=null&&file.exists())file.delete();main.post(()->{opening=false;if(!executor.isShutdown())page.setValue(new Page(null,target,0,e.getMessage()));});}});
+    record Document(float[] ratios, boolean failed) {
+        int count() { return ratios.length; }
     }
-    public void render(int number){int version=request.incrementAndGet();saved.set("page",number);
-        executor.execute(()->{if(renderer==null)return;try{
-            if(number<1||number>renderer.getPageCount())return;
-            Bitmap bitmap;
-            // Conversion from one-based content pages occurs only at this rendering boundary.
-            try(PdfRenderer.Page p=renderer.openPage(number-1)){
-                float scale=Math.min(2.5f,1800f/Math.max(p.getWidth(),p.getHeight()));
-                bitmap=Bitmap.createBitmap(Math.max(1,(int)(p.getWidth()*scale)),Math.max(1,(int)(p.getHeight()*scale)),Bitmap.Config.ARGB_8888);bitmap.eraseColor(Color.WHITE);p.render(bitmap,null,null,PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
+
+    final SavedStateHandle saved;
+    final MutableLiveData<Document> document = new MutableLiveData<>();
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final LruCache<Integer, Bitmap> bitmaps = new LruCache<>(18 * 1024 * 1024) {
+        @Override protected int sizeOf(Integer page, Bitmap bitmap) { return bitmap.getAllocationByteCount(); }
+    };
+    private PdfRenderer renderer;
+    private boolean opening;
+
+    public ReaderViewModel(@NonNull Application app, SavedStateHandle saved) {
+        super(app);
+        this.saved = saved;
+    }
+
+    void open(CourseData course, CourseData.Material material) {
+        Document current = document.getValue();
+        if (opening || (current != null && !current.failed())) return;
+        opening = true;
+        executor.execute(() -> {
+            Document result;
+            try {
+                closeRenderer();
+                File file = prepare(course, material);
+                ParcelFileDescriptor descriptor = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY);
+                try {
+                    renderer = new PdfRenderer(descriptor);
+                } catch (Exception error) {
+                    descriptor.close();
+                    // A failed open can leave a damaged cached copy. Retry will extract the asset again.
+                    file.delete();
+                    throw error;
+                }
+                float[] ratios = new float[renderer.getPageCount()];
+                if (ratios.length == 0) throw new IOException("PDF contains no pages");
+                for (int i = 0; i < ratios.length; i++) {
+                    try (PdfRenderer.Page page = renderer.openPage(i)) {
+                        ratios[i] = (float)page.getHeight() / page.getWidth();
+                    }
+                }
+                result = new Document(ratios, false);
+            } catch (Exception error) {
+                closeRenderer();
+                result = new Document(new float[0], true);
             }
-            if(version==request.get())page.postValue(new Page(bitmap,number,renderer.getPageCount(),null));else bitmap.recycle();
-        }catch(Exception e){page.postValue(new Page(null,number,0,e.getMessage()));}});
+            Document opened = result;
+            main.post(() -> {
+                opening = false;
+                if (!executor.isShutdown()) document.setValue(opened);
+            });
+        });
     }
-    private void closeRenderer(){if(renderer!=null){renderer.close();renderer=null;}try{if(descriptor!=null)descriptor.close();}catch(IOException ignored){}finally{descriptor=null;}}
-    @Override protected void onCleared(){request.incrementAndGet();executor.execute(this::closeRenderer);executor.shutdown();}
+
+    private File prepare(CourseData course, CourseData.Material material) throws IOException {
+        File dir = new File(getApplication().getCacheDir(), "pdf");
+        if (!dir.isDirectory() && !dir.mkdirs() && !dir.isDirectory()) throw new IOException("PDF cache unavailable");
+        File file = new File(dir, material.sha256 + ".pdf");
+        if (file.exists()) return file;
+        File temp = File.createTempFile("extract-", ".part", dir);
+        try (var source = getApplication().getAssets().open(course.assetBase + "/" + material.pdfPath)) {
+            Files.copy(source, temp.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            Files.move(temp.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING);
+        } finally {
+            temp.delete();
+        }
+        return file;
+    }
+
+    Future<?> render(int number, Consumer<Bitmap> ready) {
+        return executor.submit(() -> {
+            Bitmap bitmap = bitmaps.get(number);
+            if (bitmap == null && renderer != null) {
+                // Course references are one-based. PdfRenderer pages are zero-based.
+                try (PdfRenderer.Page page = renderer.openPage(number - 1)) {
+                    float scale = Math.min(2.5f, 1800f / Math.max(page.getWidth(), page.getHeight()));
+                    bitmap = Bitmap.createBitmap(Math.max(1, Math.round(page.getWidth() * scale)),
+                            Math.max(1, Math.round(page.getHeight() * scale)), Bitmap.Config.ARGB_8888);
+                    bitmap.eraseColor(Color.WHITE);
+                    page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
+                    bitmaps.put(number, bitmap);
+                } catch (Exception error) {
+                    bitmap = null;
+                }
+            }
+            Bitmap result = bitmap;
+            main.post(() -> { if (!executor.isShutdown()) ready.accept(result); });
+        });
+    }
+
+    private void closeRenderer() {
+        if (renderer == null) return;
+        renderer.close();
+        renderer = null;
+    }
+
+    @Override protected void onCleared() {
+        executor.execute(this::closeRenderer);
+        executor.shutdown();
+        bitmaps.evictAll();
+    }
 }

@@ -109,12 +109,13 @@ public final class ScheduleFragment extends ScreenFragment {
                 body.setOrientation(LinearLayout.VERTICAL);
                 boolean expanded = Boolean.TRUE.equals(model.state.get("referenceExpanded"));
                 String title = getString(R.string.schedule_reference_dates);
-                var toggle = button(getString(R.string.schedule_reference_toggle, title, reference.size(), expanded ? "−" : "+"), () -> {});
+                var toggle = disclosureHeader(getString(R.string.schedule_reference_toggle, title, reference.size()));
+                setExpanded(toggle, expanded);
                 toggle.setOnClickListener(view -> {
                     boolean open = body.getVisibility() != View.VISIBLE;
                     body.setVisibility(open ? View.VISIBLE : View.GONE);
                     model.state.set("referenceExpanded", open);
-                    toggle.setText(getString(R.string.schedule_reference_toggle, title, reference.size(), open ? "−" : "+"));
+                    setExpanded(toggle, open);
                 });
                 plans.addView(body);
                 content = body;

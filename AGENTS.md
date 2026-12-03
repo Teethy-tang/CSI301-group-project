@@ -30,7 +30,7 @@
 | 导航与状态 | 一个 MainActivity、Fragment 页面、Navigation Component；复杂页面使用 ViewModel、LiveData 和 SavedStateHandle；PDF 作为独立全屏 Fragment |
 | 图谱 | 自定义 `GraphView` 与 Canvas；浏览／编辑共享绘制与命中检测；预设确定性分层布局，个人图谱保存节点坐标 |
 | 本机存储 | Room 2.8.5，纯 Java `annotationProcessor`；少量开关使用按账号分区的 SharedPreferences |
-| PDF | Android `PdfRenderer`；单页阅读、翻页、缩放、页码跳转；按需后台渲染，限制位图缓存 |
+| PDF | Android `PdfRenderer`；连续滚动、缩放、物理页码跳转与位置恢复；按需后台渲染，限制位图缓存 |
 | 认证与公共数据 | Firebase Authentication 邮箱密码账号；Cloud Firestore Standard 保存公开分享、公开课程事件源和纠错举报；Firebase Android BoM 34.19.0、Google Services 插件 4.6.0 |
 | 私人数据边界 | 私人图谱、笔记、收藏、学习记录、提醒偏好和个人事项只在本机；不添加 Analytics、私人云同步或行为上传 |
 | 异步任务 | Java ExecutorService 与 SDK 异步接口；界面更新回主线程；不引入 RxJava、Hilt 或自建任务框架 |

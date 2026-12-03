@@ -33,7 +33,7 @@ public final class GraphExploration {
                 index -> show(context, data, links.get(index)));
     }
 
-    private static void show(Context context, CourseData data, GraphRules.Link link) {
+    public static void show(Context context, CourseData data, GraphRules.Link link) {
         String reasons = data.edges.stream().filter(edge -> edge.fromNodeId.equals(link.from())
                 && edge.toNodeId.equals(link.to()) && edge.type.equals(link.type()))
                 .map(edge -> edge.reason).filter(reason -> reason != null && !reason.isBlank())

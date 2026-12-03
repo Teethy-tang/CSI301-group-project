@@ -62,7 +62,7 @@ public final class LayoutFlowTest {
             onView(withId(R.id.concept_map)).perform(clickGraphPoint(55,29));
             onView(withText(firstConcept.explanation)).check(matches(withEffectiveVisibility(Visibility.VISIBLE)));
             Espresso.pressBack();
-            onView(withText(R.string.fullscreen_concept_map)).perform(scrollTo(),click());
+            onView(withContentDescription(R.string.fullscreen_concept_map)).perform(scrollTo(),click());
             assertToolbarTitle(app.getString(R.string.concept_map_scope, "CAN201"));
             activity.onActivity(a->org.junit.Assert.assertTrue(((GraphView)a.findViewById(R.id.fullscreen_graph_view)).viewport().getFloat("zoom")>=1f));
             shot("can201-full-knowledge");
@@ -77,7 +77,7 @@ public final class LayoutFlowTest {
                 GraphView graph = a.findViewById(R.id.fullscreen_graph_view);
                 org.junit.Assert.assertTrue(graph.viewport().getFloat("x") < originalX[0]);
             });
-            onView(withId(R.id.graph_focus)).check(matches(withText(R.string.fit_full_map))).perform(click());
+            onView(withId(R.id.graph_focus)).check(matches(withContentDescription(R.string.fit_full_map))).perform(click());
             awaitGraphZoom(R.id.fullscreen_graph_view,value->value<1);
             var edge = course.edges.stream().filter(candidate -> "reviewed".equals(candidate.verificationStatus)
                     && "reviewed".equals(course.node(candidate.fromNodeId).verificationStatus)
@@ -100,7 +100,7 @@ public final class LayoutFlowTest {
                     .check(matches(withEffectiveVisibility(Visibility.VISIBLE)));
             var page=lastNode.sources.get(0);
             onView(withText(R.string.view_source)).perform(scrollTo(),click());
-            await(app.getString(R.string.page_format,page.pageNumber,course.material(page.materialId).pageCount));
+            await(app.getString(R.string.reader_page_indicator,page.pageNumber,course.material(page.materialId).pageCount));
             Espresso.pressBack();
             Espresso.pressBack();
             Espresso.pressBack();
@@ -119,7 +119,8 @@ public final class LayoutFlowTest {
             onView(withText(app.getString(R.string.graph_open_focused, thirdTitle))).check(matches(withEffectiveVisibility(Visibility.VISIBLE)));
             onView(withId(R.id.lecture_map)).perform(clickGraphPoint(330.64f,-126.79f));
             onView(allOf(withText(thirdTitle),not(withId(R.id.row_meta)))).check(matches(isDisplayed()));
-            onView(withText(R.string.switch_lecture)).perform(scrollTo(),click());
+            openActionBarOverflowOrOptionsMenu(InstrumentationRegistry.getInstrumentation().getTargetContext());
+            onView(withText(R.string.switch_lecture_in_map)).perform(click());
             assertToolbarTitle(app.getString(R.string.lecture_switch_scope, "CAN201", 3));
             shot("lecture-switch");
             assertFullscreenGraphZoom(activity, app);
@@ -132,6 +133,42 @@ public final class LayoutFlowTest {
             onView(allOf(withText(thirdTitle),not(withId(R.id.row_meta)))).check(matches(isDisplayed()));
         }
     }
+    @Test public void compactRelationOpensTargetAndReportsTheExactEdge() throws Exception {
+        try (var activity = ActivityScenario.launch(MainActivity.class)) {
+            await("CAN201");
+            var app = (FogMapApp)InstrumentationRegistry.getInstrumentation().getTargetContext().getApplicationContext();
+            var course = app.courses().get("can201");
+            var node = course.nodes.stream().filter(entry -> entry.title.equals("IPv4 subnets and interfaces")).findFirst().orElseThrow();
+            var edge = course.edges.stream().filter(entry -> entry.fromNodeId.equals(node.id)
+                    && course.node(entry.toNodeId).title.equals("DHCP host configuration")).findFirst().orElseThrow();
+            var target = course.node(edge.toNodeId);
+            activity.onActivity(screen -> screen.navigate(R.id.study, nodeArguments(course.course.id, node.lectureId, node.id)));
+            await(node.explanation);
+            var relationTitle = allOf(withText(target.title), withEffectiveVisibility(Visibility.VISIBLE));
+            onView(relationTitle).perform(scrollTo());
+            shot("compact-relation");
+            onView(allOf(withContentDescription(R.string.relation_actions), hasSibling(hasDescendant(relationTitle))))
+                    .perform(scrollTo(), click());
+            onView(withText(R.string.report_connection)).perform(click());
+            activity.onActivity(screen -> {
+                var host = (androidx.navigation.fragment.NavHostFragment)screen.getSupportFragmentManager().findFragmentById(R.id.nav_host);
+                org.junit.Assert.assertEquals(edge.id, host.getChildFragmentManager().getPrimaryNavigationFragment()
+                        .requireArguments().getString("targetId"));
+            });
+            Espresso.pressBack();
+            onView(relationTitle).perform(scrollTo(), click());
+            await(target.explanation);
+        }
+    }
+
+    private Bundle nodeArguments(String course, String lecture, String node) {
+        Bundle args = new Bundle();
+        args.putString("courseId", course);
+        args.putString("lectureId", lecture);
+        args.putString("nodeId", node);
+        return args;
+    }
+
     private void assertToolbarTitle(String title) {
         onView(allOf(withText(title), isDescendantOfA(withId(R.id.toolbar))))
                 .check(matches(isDisplayed()));
@@ -206,11 +243,17 @@ public final class LayoutFlowTest {
             onView(withId(R.id.account_avatar)).check(matches(withContentDescription(R.string.settings))).perform(click());
             onView(allOf(withText(R.string.settings),isDescendantOfA(withId(R.id.toolbar)))).check(matches(isDisplayed()));
             shot("account-avatar");
-            onView(withId(R.id.account_avatar)).perform(click());
+            onView(withId(R.id.account_avatar)).check(doesNotExist());
             Espresso.pressBack();
             await("CAN201");
-            FogMapApp app=(FogMapApp)InstrumentationRegistry.getInstrumentation().getTargetContext().getApplicationContext();var c=app.courses().get("can201");onView(withText(c.course.name)).perform(click());await(app.getString(R.string.course_info));shot("course-info");
+            FogMapApp app=(FogMapApp)InstrumentationRegistry.getInstrumentation().getTargetContext().getApplicationContext();var c=app.courses().get("can201");onView(withText(c.course.name)).perform(scrollTo(),click());await(app.getString(R.string.course_info));shot("course-info");
             onView(withText(R.string.academic_period)).check(matches(withEffectiveVisibility(Visibility.VISIBLE)));
+            onView(withId(R.id.account_avatar)).check(doesNotExist());
+            onView(withContentDescription(R.string.course_info)).perform(scrollTo(), click());
+            onView(withText(R.string.materials_and_version)).perform(scrollTo(), click());
+            onView(withText(containsString(c.course.courseVersionId))).check(matches(isDisplayed()));
+            Espresso.pressBack();
+            onView(withContentDescription(R.string.course_info)).perform(scrollTo(), click());
             onView(withText(R.string.discovery_course_intro)).check(doesNotExist());
             onView(withText("CAN201 · " + app.getString(R.string.reference))).check(doesNotExist());
             String date = app.getString(R.string.course_schedule_date_tile, 17, "Nov 2025");
@@ -291,13 +334,13 @@ public final class LayoutFlowTest {
     @Test public void fullscreenKeepsViewportAndSupportsLectureAndNodeNavigation()throws Exception{
         try(var activity=ActivityScenario.launch(MainActivity.class)){await("CAN201");FogMapApp app=(FogMapApp)InstrumentationRegistry.getInstrumentation().getTargetContext().getApplicationContext();var c=app.courses().get("can201");
             activity.onActivity(a->{Bundle b=new Bundle();b.putString("courseId",c.course.id);b.putString("mode","overview");a.navigate(R.id.study,b);});
-            onView(withText(R.string.fullscreen_graph)).perform(scrollTo(),click());onView(withId(R.id.bottom_nav)).check(matches(withEffectiveVisibility(Visibility.GONE)));
+            onView(withContentDescription(R.string.fullscreen_graph)).perform(scrollTo(),click());onView(withId(R.id.bottom_nav)).check(matches(withEffectiveVisibility(Visibility.GONE)));
             activity.onActivity(a->{var graph=(edu.xjtlu.csi301.fogmap.ui.graph.GraphView)a.findViewById(R.id.fullscreen_graph_view);Bundle b=new Bundle();b.putFloat("zoom",1.6f);b.putFloat("x",42);b.putFloat("y",27);graph.viewport(b);});activity.recreate();
             assertToolbarTitle(app.getString(R.string.lecture_map_scope, "CAN201"));activity.onActivity(a->{var graph=(edu.xjtlu.csi301.fogmap.ui.graph.GraphView)a.findViewById(R.id.fullscreen_graph_view);org.junit.Assert.assertEquals(1.6f,graph.viewport().getFloat("zoom"),.001f);});shot("graph-fullscreen");
             onView(allOf(withContentDescription(R.string.back), isDescendantOfA(withId(R.id.toolbar)))).perform(click());onView(withId(R.id.bottom_nav)).check(matches(isDisplayed()));
             activity.onActivity(a->{var host=(androidx.navigation.fragment.NavHostFragment)a.getSupportFragmentManager().findFragmentById(R.id.nav_host);var f=host.getChildFragmentManager().getPrimaryNavigationFragment();var vm=new androidx.lifecycle.ViewModelProvider(f).get(edu.xjtlu.csi301.fogmap.ui.course.StudyViewModel.class);Bundle b=vm.state.get("viewport");org.junit.Assert.assertEquals(1.6f,b.getFloat("zoom"),.001f);});
-            onView(withText(R.string.fullscreen_graph)).perform(scrollTo(),click());onView(withId(R.id.graph_list)).perform(click());onView(withText(app.getString(R.string.lecture_format,c.lectures.get(0).lectureNumber,c.lectures.get(0).title))).perform(click());
-            onView(withText(R.string.fullscreen_graph)).perform(scrollTo(),click());assertToolbarTitle(app.getString(R.string.graph_detail_scope, "CAN201", c.lectures.get(0).title));shot("lecture-fullscreen");
+            onView(withContentDescription(R.string.fullscreen_graph)).perform(scrollTo(),click());onView(withId(R.id.graph_list)).perform(click());onView(withText(app.getString(R.string.lecture_format,c.lectures.get(0).lectureNumber,c.lectures.get(0).title))).perform(click());
+            onView(withContentDescription(R.string.fullscreen_graph)).perform(scrollTo(),click());assertToolbarTitle(app.getString(R.string.graph_detail_scope, "CAN201", c.lectures.get(0).title));shot("lecture-fullscreen");
             onView(withId(R.id.graph_list)).perform(click());onView(withText(c.nodes.get(0).title)).perform(click());await(app.getString(R.string.explanation));Espresso.pressBack();onView(withId(R.id.fullscreen_graph_view)).check(matches(isDisplayed()));Espresso.pressBack();onView(withId(R.id.bottom_nav)).check(matches(isDisplayed()));
         }
     }

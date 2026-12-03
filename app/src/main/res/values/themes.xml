@@ -15,6 +15,7 @@
     </style>
     <style name="Widget.FogMap.OutlinedButton" parent="Widget.Material3.Button.OutlinedButton">
         <item name="cornerRadius">@dimen/fogmap_corner_radius</item>
+        <item name="backgroundTint">@color/fogmap_secondary_action</item>
         <item name="android:textSize">@dimen/fogmap_button_text_size</item><item name="android:textAllCaps">false</item>
         <item name="strokeColor">#D9DFEB</item><item name="android:textColor">#365898</item>
     </style>
