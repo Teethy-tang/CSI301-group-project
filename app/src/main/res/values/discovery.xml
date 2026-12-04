@@ -11,7 +11,7 @@
     <color name="fogmap_warm_accent">#7B4D38</color>
     <color name="fogmap_divider">#E8E3DC</color>
     <string name="study_course_and_lecture">%1$s · Lecture %2$s</string>
-    <string name="private_note_context">%1$s · Private note</string>
+    <string name="private_note_context">%1$s · Private note on this device</string>
     <string name="related_study_actions">Related notes and posts</string>
     <string name="discovery_title">Make sense of your courses.</string>
     <string name="discovery_subtitle">Connect concepts and find the original slides.</string>

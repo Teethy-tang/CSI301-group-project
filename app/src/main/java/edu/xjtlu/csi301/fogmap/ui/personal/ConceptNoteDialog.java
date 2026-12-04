@@ -3,20 +3,23 @@ package edu.xjtlu.csi301.fogmap.ui.personal;
 import android.app.Dialog;
 import android.os.Bundle;
 import android.text.InputFilter;
+import android.view.View;
 import android.view.WindowManager;
-import com.google.android.material.textfield.TextInputEditText;
-import edu.xjtlu.csi301.fogmap.ui.FogMapField;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.FragmentManager;
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.textfield.TextInputEditText;
 import edu.xjtlu.csi301.fogmap.FogMapApp;
 import edu.xjtlu.csi301.fogmap.R;
 import edu.xjtlu.csi301.fogmap.data.local.LocalRecord;
 import edu.xjtlu.csi301.fogmap.data.model.CourseData;
 import edu.xjtlu.csi301.fogmap.data.model.ScheduleData.LearningState;
+import edu.xjtlu.csi301.fogmap.ui.FogMapField;
 import java.util.Objects;
 
 public final class ConceptNoteDialog extends DialogFragment {
@@ -59,18 +62,27 @@ public final class ConceptNoteDialog extends DialogFragment {
         input.setId(R.id.concept_note_input);
         input.setMaxLines(5);
         input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(MAX_CHARS)});
-        var builder = new MaterialAlertDialogBuilder(requireContext()).setTitle(requireArguments().getString("title"))
-                .setView(form).setPositiveButton(R.string.save, null).setNegativeButton(R.string.cancel, null);
         boolean canShare = requireArguments().getBoolean("canShare");
-        if (canShare) builder.setNeutralButton(R.string.annotation_share, null);
-        var dialog = builder.create();
+        var share = new MaterialButton(requireContext(), null, android.R.attr.borderlessButtonStyle);
+        share.setText(R.string.annotation_share);
+        share.setAllCaps(false);
+        share.setTextColor(requireContext().getColor(R.color.fogmap_primary));
+        share.setMinHeight(padding * 2);
+        share.setVisibility(View.GONE);
+        if (canShare) form.addView(share, new LinearLayout.LayoutParams(-2, -2));
+
+        var scroll = new ScrollView(requireContext());
+        scroll.addView(form);
+        form.setFocusableInTouchMode(true);
+        form.requestFocus();
+        var dialog = new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(requireArguments().getString("title")).setView(scroll)
+                .setPositiveButton(R.string.save, null).setNegativeButton(R.string.cancel, null).create();
         dialog.setOnShowListener(view -> {
             if (dialog.getWindow() != null) {
                 dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
             }
             var save = dialog.getButton(Dialog.BUTTON_POSITIVE);
-            var share = canShare ? dialog.getButton(Dialog.BUTTON_NEUTRAL) : null;
-            if (share != null) share.setVisibility(android.view.View.GONE);
             save.setEnabled(false);
             input.setEnabled(false);
             FogMapApp app = (FogMapApp)requireActivity().getApplication();
@@ -92,9 +104,9 @@ public final class ConceptNoteDialog extends DialogFragment {
                 input.setText(state != null && state.containsKey("draft") ? state.getString("draft") : note);
                 input.setEnabled(true);
                 loaded = true;
-                input.requestFocus();
-                input.setSelection(input.length());
-                if (dialog.getWindow() != null) {
+                if ((!canShare || note.isBlank()) && dialog.getWindow() != null) {
+                    input.requestFocus();
+                    input.setSelection(input.length());
                     input.post(() -> {
                         if (input != null && dialog.isShowing()) {
                             androidx.core.view.WindowCompat.getInsetsController(dialog.getWindow(), input)
@@ -103,8 +115,8 @@ public final class ConceptNoteDialog extends DialogFragment {
                     });
                 }
                 save.setEnabled(true);
-                if (share != null && !note.isBlank()) {
-                    share.setVisibility(android.view.View.VISIBLE);
+                if (canShare && !note.isBlank()) {
+                    share.setVisibility(View.VISIBLE);
                     share.setOnClickListener(clicked -> {
                         if (!note.equals(input.getText().toString().trim())) {
                             input.setError(getString(R.string.save_note_before_sharing));
@@ -124,6 +136,7 @@ public final class ConceptNoteDialog extends DialogFragment {
                 if (note.length() > MAX_CHARS) { input.setError(getString(R.string.annotation_limit)); return; }
                 save.setEnabled(false);
                 input.setEnabled(false);
+                share.setEnabled(false);
                 app.local().run(account, db -> {
                     var row = db.dao().record("learningState", id);
                     var mark = row == null ? new LearningState() : local.gson.fromJson(row.payload, LearningState.class);
@@ -143,6 +156,7 @@ public final class ConceptNoteDialog extends DialogFragment {
                     if (!dialog.isShowing()) return;
                     input.setEnabled(true);
                     save.setEnabled(true);
+                    share.setEnabled(true);
                     input.setError(getString(R.string.annotation_save_failed));
                 });
             });

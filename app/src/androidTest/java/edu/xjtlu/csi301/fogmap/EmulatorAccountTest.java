@@ -336,6 +336,68 @@ public class EmulatorAccountTest {
         }
     }
 
+    @Test public void publicGraphOffersListNavigationWithoutEditing() throws Exception {
+        String suffix = UUID.randomUUID().toString();
+        String password = suffix + "Aa9!";
+        var author = createLearner("visual-author-" + suffix + "@example.invalid", password);
+        var document = new PersonalDocument();
+        document.ownerUid = author.uid();
+        document.courseId = "can201";
+        document.courseVersionId = "can201-2025-26-s1";
+        document.title = "How DNS cache expiry works";
+        document.overallExplanation = "A resolver can reuse a cached answer until its time to live expires.";
+        var entry = new PersonalDocument.Node();
+        entry.title = "Cached answer";
+        entry.explanation = "The resolver keeps a recent result.";
+        var expiry = new PersonalDocument.Node();
+        expiry.title = "TTL expiry";
+        expiry.explanation = "After expiry the resolver requests a fresh answer.";
+        expiry.position = new PersonalDocument.Position(100, 96);
+        document.nodes.addAll(List.of(entry, expiry));
+        var edge = new PersonalDocument.Edge();
+        edge.fromNodeId = entry.id;
+        edge.toNodeId = expiry.id;
+        edge.type = "prerequisite";
+        edge.reason = "An answer must first be cached before its TTL can expire.";
+        document.edges.add(edge);
+
+        var request = new Publication.Request();
+        request.postId = UUID.randomUUID().toString();
+        request.snapshot = Publication.snapshot(document, Set.of(entry.id, expiry.id), true, "Sample learner",
+                "explanation", "reference", List.of(), request.postId, 0);
+        var published = new CompletableFuture<String>();
+        app.community().publish(author, request, published::complete, published::completeExceptionally);
+        assertEquals("confirmed", published.get(20, TimeUnit.SECONDS));
+        createLearner("visual-reader-" + suffix + "@example.invalid", password);
+
+        try (var activity = ActivityScenario.launch(MainActivity.class)) {
+            awaitText("CAN201");
+            activity.onActivity(screen -> {
+                var args = new Bundle();
+                args.putString("courseId", document.courseId);
+                args.putString("postId", request.postId);
+                // Resolve the destination against the installed APK for baseline comparison.
+                int community = screen.getResources().getIdentifier("community", "id", screen.getPackageName());
+                screen.navigate(community, args);
+            });
+            awaitText(document.overallExplanation);
+            if ("true".equals(InstrumentationRegistry.getArguments().getString("captureDesign"))) {
+                VerificationScreenshot.save("public-graph-post");
+            }
+            // The baseline comparison captures the same content before list navigation was added.
+            if ("true".equals(InstrumentationRegistry.getArguments().getString("captureBaseline"))) return;
+            onView(withContentDescription(R.string.edit_map))
+                    .check(androidx.test.espresso.assertion.ViewAssertions.doesNotExist());
+            onView(withContentDescription(R.string.graph_items)).perform(scrollTo(), click());
+            onView(withText(expiry.title)).inRoot(isDialog()).perform(click());
+            onView(withText(expiry.explanation)).inRoot(isDialog())
+                    .check(androidx.test.espresso.assertion.ViewAssertions.matches(isDisplayed()));
+        } finally {
+            InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> app.session().signOut());
+            session(null);
+        }
+    }
+
     @Test public void restoredUpdateKeepsItsPostIdAndConfirmationKeepsSharedNotesUsable() throws Exception {
         String suffix = UUID.randomUUID().toString();
         var account = createLearner("update-" + suffix + "@example.invalid", suffix + "Aa9!");

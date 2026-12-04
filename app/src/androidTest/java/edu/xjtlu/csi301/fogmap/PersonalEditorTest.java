@@ -63,6 +63,7 @@ public class PersonalEditorTest {
             app.local().run(app.session().token(), db -> db.dao().drafts("can201").size(),
                     drafts::complete, drafts::completeExceptionally);
             assertEquals(Integer.valueOf(1), drafts.get(10, TimeUnit.SECONDS));
+            onView(withText(R.string.map_details)).perform(scrollTo(), click());
             onView(withHint(R.string.title)).perform(scrollTo(), replaceText(title), closeSoftKeyboard());
             onView(withHint(R.string.overall)).perform(scrollTo(), replaceText("A text-only explanation is valid."), closeSoftKeyboard());onView(withContentDescription(R.string.graph_add_items)).check(doesNotExist());
             onView(withContentDescription(R.string.edit_map)).perform(scrollTo(), click());
