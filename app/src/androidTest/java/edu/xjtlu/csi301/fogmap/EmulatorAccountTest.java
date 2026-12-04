@@ -217,6 +217,7 @@ public class EmulatorAccountTest {
             onView(withContentDescription(R.string.shared_note_actions)).perform(scrollTo(), click());
             onView(withText(R.string.copy_post)).perform(click());
             awaitText(app.getString(R.string.open_original_note));
+            onView(withText(R.string.map_details)).perform(scrollTo(), click());
             onView(withHint(R.string.title)).perform(scrollTo(), replaceText(remixTitle));
             onView(withHint(R.string.overall)).perform(scrollTo(),
                     replaceText("For a TTL of 300 seconds, the answer can be cached for five minutes."));

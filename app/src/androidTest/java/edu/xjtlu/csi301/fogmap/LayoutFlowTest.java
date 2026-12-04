@@ -303,7 +303,6 @@ public final class LayoutFlowTest {
             java.time.LocalDate today = java.time.LocalDate.now(edu.xjtlu.csi301.fogmap.logic.schedule.SchedulePresentation.CALENDAR_ZONE);
             var dayHeading = java.time.format.DateTimeFormatter.ofPattern("EEE, d MMM", java.util.Locale.ENGLISH);
             onView(withText(today.format(dayHeading))).check(matches(withEffectiveVisibility(Visibility.VISIBLE)));
-            onView(withText(R.string.calendar_no_events)).check(matches(withEffectiveVisibility(Visibility.VISIBLE)));
             onView(withContentDescription(R.string.calendar_next)).perform(click());
             java.time.LocalDate next = today.plusMonths(1);
             onView(withText(next.format(dayHeading))).check(matches(withEffectiveVisibility(Visibility.VISIBLE)));

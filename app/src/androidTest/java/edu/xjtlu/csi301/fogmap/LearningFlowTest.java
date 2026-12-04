@@ -20,8 +20,27 @@ import java.util.concurrent.*;
 
 @RunWith(AndroidJUnit4.class)
 public class LearningFlowTest {
-    private void awaitText(String text){onView(isRoot()).perform(new ViewAction(){public Matcher<View> getConstraints(){return isRoot();}public String getDescription(){return "wait for rendered text: "+text;}public void perform(UiController c,View root){long end=android.os.SystemClock.uptimeMillis()+15000;while(android.os.SystemClock.uptimeMillis()<end){if(hasText(root,text))return;c.loopMainThreadForAtLeast(50);}throw new AssertionError("Timed out: "+text);}});}
-    private static boolean hasText(View v,String text){if(v instanceof TextView t&&t.getText().toString().contains(text))return true;if(v instanceof ViewGroup group)for(int i=0;i<group.getChildCount();i++)if(hasText(group.getChildAt(i),text))return true;return false;}
+    private void awaitText(String text) {
+        awaitView(withText(containsString(text)));
+    }
+
+    private void awaitView(Matcher<View> matcher) {
+        onView(isRoot()).perform(new ViewAction() {
+            public Matcher<View> getConstraints() { return isRoot(); }
+            public String getDescription() { return "Wait for " + matcher; }
+            public void perform(UiController controller, View root) {
+                long deadline = android.os.SystemClock.uptimeMillis() + 15_000;
+                while (android.os.SystemClock.uptimeMillis() < deadline) {
+                    for (View view : androidx.test.espresso.util.TreeIterables.breadthFirstViewTraversal(root)) {
+                        if (matcher.matches(view)) return;
+                    }
+                    controller.loopMainThreadForAtLeast(50);
+                }
+                throw new AssertionError("Timed out waiting for " + matcher);
+            }
+        });
+    }
+
     private void shot(String name) throws Exception {
         VerificationScreenshot.save(name + "-api" + android.os.Build.VERSION.SDK_INT);
     }
@@ -136,7 +155,9 @@ public class LearningFlowTest {
             var gradient = course.node(course.course.courseVersionId + ":gradient");
             onView(withText(course.course.name)).perform(scrollTo(), click());
             onView(withId(R.id.search_input)).perform(replaceText(logistic.title), closeSoftKeyboard());
-            onView(allOf(withText(logistic.title), withId(R.id.row_title))).perform(scrollTo(), click());
+            var result = allOf(withText(logistic.title), withId(R.id.row_title));
+            awaitView(result);
+            onView(result).perform(scrollTo(), click());
             awaitText(logistic.explanation);
             onView(allOf(withText(gradient.title), not(withId(R.id.row_title)))).perform(scrollTo(), click());
             awaitText(gradient.explanation);

@@ -26,6 +26,8 @@
         <item name="android:color">#E3EAF9</item>
     </style>
     <style name="ThemeOverlay.FogMap.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
-        <item name="colorSurface">@color/fogmap_surface</item><item name="colorPrimary">@color/fogmap_primary</item>
+        <item name="colorSurface">@color/fogmap_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/fogmap_surface</item>
+        <item name="colorPrimary">@color/fogmap_primary</item>
     </style>
 </resources>
