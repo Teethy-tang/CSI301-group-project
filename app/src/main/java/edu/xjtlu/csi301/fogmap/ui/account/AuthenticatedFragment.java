@@ -23,14 +23,29 @@ public abstract class AuthenticatedFragment extends ScreenFragment {
         bookmarkButton(new Bookmark(type, id, version, title, null, 0));
     }
     protected void bookmarkButton(Bookmark bookmark) {
-        String key = bookmark.sharedPost() ? bookmark.targetId() : bookmark.targetType() + ":" + bookmark.targetId();
         var button = button(R.string.bookmark, () -> {});
+        bindBookmark(button, bookmark, marked -> button.setText(marked ? R.string.remove_bookmark : R.string.bookmark));
+    }
+
+    protected android.widget.ImageButton bookmarkIcon(Bookmark bookmark) {
+        var button = toolIcon(R.drawable.ic_learning_bookmark, R.string.bookmark, () -> {});
+        bindBookmark(button, bookmark, marked -> {
+            int label = marked ? R.string.remove_bookmark : R.string.bookmark;
+            button.setImageResource(marked ? R.drawable.ic_learning_bookmark_saved : R.drawable.ic_learning_bookmark);
+            button.setContentDescription(getString(label));
+            button.setTooltipText(getString(label));
+        });
+        return button;
+    }
+
+    private void bindBookmark(View button, Bookmark bookmark, java.util.function.Consumer<Boolean> update) {
+        String key = bookmark.sharedPost() ? bookmark.targetId() : bookmark.targetType() + ":" + bookmark.targetId();
         button.setEnabled(false);
         var account = token;
         var local = app().local();
         local.run(account, db -> db.dao().record("bookmark", key) != null, marked -> {
             if (!alive()) return;
-            button.setText(marked ? R.string.remove_bookmark : R.string.bookmark);
+            update.accept(marked);
             button.setTag(marked);
             button.setEnabled(true);
             button.setOnClickListener(v -> {
@@ -43,7 +58,7 @@ public abstract class AuthenticatedFragment extends ScreenFragment {
                 }, saved -> {
                     if (!alive()) return;
                     button.setTag(saved);
-                    button.setText(saved ? R.string.remove_bookmark : R.string.bookmark);
+                    update.accept(saved);
                     button.setEnabled(true);
                     if (saved) message(R.string.saved_to_my_notes);
                 }, e -> { if (alive()) { button.setEnabled(true); error(e); } });

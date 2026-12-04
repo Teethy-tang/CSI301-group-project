@@ -1,0 +1,148 @@
+package edu.xjtlu.csi301.fogmap.ui.personal;
+
+import android.app.Dialog;
+import android.os.Bundle;
+import android.text.InputFilter;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import androidx.annotation.NonNull;
+import androidx.fragment.app.DialogFragment;
+import androidx.fragment.app.FragmentManager;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import edu.xjtlu.csi301.fogmap.FogMapApp;
+import edu.xjtlu.csi301.fogmap.R;
+import edu.xjtlu.csi301.fogmap.data.local.LocalRecord;
+import edu.xjtlu.csi301.fogmap.data.model.CourseData;
+import edu.xjtlu.csi301.fogmap.data.model.ScheduleData.LearningState;
+import java.util.Objects;
+
+public final class ConceptNoteDialog extends DialogFragment {
+    public static final String SAVED = "conceptNoteSaved";
+    static final String SHARE = "shareConceptNote";
+    private static final int MAX_CHARS = 4000;
+    private EditText input;
+    private boolean loaded;
+
+    public static void show(FragmentManager manager, String owner, CourseData course, CourseData.Node node) {
+        show(manager, owner, course, node, false);
+    }
+
+    static void show(FragmentManager manager, String owner, CourseData course, CourseData.Node node, boolean canShare) {
+        if (manager.findFragmentByTag(SAVED) != null || manager.isStateSaved()) return;
+        Bundle args = new Bundle();
+        args.putString("owner", owner);
+        args.putString("version", course.course.courseVersionId);
+        args.putString("concept", node.id);
+        args.putString("title", node.title);
+        args.putBoolean("canShare", canShare);
+        var dialog = new ConceptNoteDialog();
+        dialog.setArguments(args);
+        dialog.show(manager, SAVED);
+    }
+
+    @NonNull @Override public Dialog onCreateDialog(Bundle state) {
+        LinearLayout form = new LinearLayout(requireContext());
+        form.setOrientation(LinearLayout.VERTICAL);
+        int padding = Math.round(24 * getResources().getDisplayMetrics().density);
+        form.setPadding(padding, 0, padding, 0);
+        TextView helper = new TextView(requireContext());
+        helper.setText(R.string.annotation_local);
+        form.addView(helper);
+        input = new EditText(requireContext());
+        input.setId(R.id.concept_note_input);
+        input.setHint(R.string.annotation_hint);
+        input.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE);
+        input.setGravity(android.view.Gravity.TOP);
+        input.setMinLines(4);
+        input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(MAX_CHARS)});
+        form.addView(input, new LinearLayout.LayoutParams(-1, -2));
+        var builder = new MaterialAlertDialogBuilder(requireContext()).setTitle(requireArguments().getString("title"))
+                .setView(form).setPositiveButton(R.string.save, null).setNegativeButton(R.string.cancel, null);
+        boolean canShare = requireArguments().getBoolean("canShare");
+        if (canShare) builder.setNeutralButton(R.string.annotation_share, null);
+        var dialog = builder.create();
+        dialog.setOnShowListener(view -> {
+            var save = dialog.getButton(Dialog.BUTTON_POSITIVE);
+            var share = canShare ? dialog.getButton(Dialog.BUTTON_NEUTRAL) : null;
+            if (share != null) share.setVisibility(android.view.View.GONE);
+            save.setEnabled(false);
+            input.setEnabled(false);
+            FogMapApp app = (FogMapApp)requireActivity().getApplication();
+            var account = app.session().token();
+            if (account.uid() == null || !Objects.equals(requireArguments().getString("owner"), account.uid())) {
+                dismissAllowingStateLoss();
+                return;
+            }
+            String id = requireArguments().getString("concept");
+            String version = requireArguments().getString("version");
+            var local = app.local();
+            app.local().run(account, db -> {
+                var row = db.dao().record("learningState", id);
+                if (row == null) return "";
+                var saved = local.gson.fromJson(row.payload, LearningState.class);
+                return saved.annotation == null ? "" : saved.annotation;
+            }, note -> {
+                if (!dialog.isShowing()) return;
+                input.setText(state != null && state.containsKey("draft") ? state.getString("draft") : note);
+                input.setEnabled(true);
+                loaded = true;
+                save.setEnabled(true);
+                if (share != null && !note.isBlank()) {
+                    share.setVisibility(android.view.View.VISIBLE);
+                    share.setOnClickListener(clicked -> {
+                        if (!note.equals(input.getText().toString().trim())) {
+                            input.setError(getString(R.string.save_note_before_sharing));
+                            return;
+                        }
+                        Bundle shareData = new Bundle();
+                        shareData.putString("concept", id);
+                        shareData.putString("note", note);
+                        var manager = getParentFragmentManager();
+                        dismiss();
+                        manager.setFragmentResult(SHARE, shareData);
+                    });
+                }
+            }, error -> { if (dialog.isShowing()) input.setError(getString(R.string.annotation_save_failed)); });
+            save.setOnClickListener(clicked -> {
+                String note = input.getText().toString().trim();
+                if (note.length() > MAX_CHARS) { input.setError(getString(R.string.annotation_limit)); return; }
+                save.setEnabled(false);
+                input.setEnabled(false);
+                app.local().run(account, db -> {
+                    var row = db.dao().record("learningState", id);
+                    var mark = row == null ? new LearningState() : local.gson.fromJson(row.payload, LearningState.class);
+                    mark.ownerUid = account.uid();
+                    mark.targetId = id;
+                    mark.courseVersionId = version;
+                    mark.annotation = note.isEmpty() ? null : note;
+                    if (!note.isEmpty()) mark.bookmarked = true;
+                    mark.updatedAt = System.currentTimeMillis();
+                    db.dao().putRecord(new LocalRecord("learningState", id, local.gson.toJson(mark)));
+                    return true;
+                }, done -> {
+                    if (!isAdded() || !app.session().current(account)) return;
+                    getParentFragmentManager().setFragmentResult(SAVED, Bundle.EMPTY);
+                    dismissAllowingStateLoss();
+                }, error -> {
+                    if (!dialog.isShowing()) return;
+                    input.setEnabled(true);
+                    save.setEnabled(true);
+                    input.setError(getString(R.string.annotation_save_failed));
+                });
+            });
+        });
+        return dialog;
+    }
+
+    @Override public void onSaveInstanceState(@NonNull Bundle out) {
+        if (loaded && input != null) out.putString("draft", input.getText().toString());
+        super.onSaveInstanceState(out);
+    }
+
+    @Override public void onDestroyView() {
+        input = null;
+        loaded = false;
+        super.onDestroyView();
+    }
+}

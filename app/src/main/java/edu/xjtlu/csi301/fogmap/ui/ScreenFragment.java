@@ -172,6 +172,57 @@ public abstract class ScreenFragment extends Fragment {
         return view;
     }
 
+    protected LinearLayout actionRow(int title) {
+        return actionRow(getString(title), 17);
+    }
+
+    protected LinearLayout actionRow(CharSequence title, int textSize) {
+        LinearLayout row = new LinearLayout(requireContext());
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        content.addView(row, new LinearLayout.LayoutParams(-1, -2));
+        TextView heading = new TextView(requireContext());
+        heading.setText(title);
+        heading.setTextColor(requireContext().getColor(R.color.course_info_title));
+        heading.setTextSize(textSize);
+        heading.setTypeface(null, android.graphics.Typeface.BOLD);
+        androidx.core.view.ViewCompat.setAccessibilityHeading(heading, true);
+        row.addView(heading, new LinearLayout.LayoutParams(0, -2, 1));
+        return row;
+    }
+
+    protected ImageButton menuIcon(LinearLayout row, int description,
+                                   java.util.function.Consumer<android.view.Menu> configure) {
+        return menuIcon(row, R.drawable.ic_learning_more, description, configure);
+    }
+
+    protected ImageButton menuIcon(LinearLayout row, int icon, int description,
+                                   Consumer<Menu> configure) {
+        ImageButton anchor = toolIcon(icon, description, () -> {});
+        anchor.setOnClickListener(view -> {
+            var menu = new androidx.appcompat.widget.PopupMenu(requireContext(), anchor);
+            configure.accept(menu.getMenu());
+            menu.show();
+        });
+        row.addView(anchor);
+        return anchor;
+    }
+
+    protected android.view.MenuItem menuAction(android.view.Menu menu, int label, Runnable action) {
+        return menu.add(label).setOnMenuItemClickListener(item -> { action.run(); return true; });
+    }
+
+    protected MaterialButton textAction(int label, Runnable action) {
+        MaterialButton button = new MaterialButton(requireContext(), null,
+                android.R.attr.borderlessButtonStyle);
+        button.setText(label);
+        button.setAllCaps(false);
+        button.setTextColor(requireContext().getColor(R.color.fogmap_primary));
+        button.setMinHeight(dp(48));
+        button.setMinWidth(dp(48));
+        button.setOnClickListener(view -> action.run());
+        return button;
+    }
+
     protected void actions(int[] labels, Runnable... actions) {
         LinearLayout row = new LinearLayout(requireContext());
         row.setOrientation(LinearLayout.HORIZONTAL);

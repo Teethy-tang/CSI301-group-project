@@ -78,7 +78,7 @@ public class EmulatorAccountTest {
             awaitText(title);
             onView(withText(title)).perform(scrollTo(), click());
             awaitText(note);
-            onView(withText(R.string.post_comment_add)).perform(scrollTo(), click());
+            onView(withContentDescription(R.string.post_comment_add)).perform(scrollTo(), click());
             onView(withHint(R.string.post_comment_hint)).perform(scrollTo(), replaceText(comment), closeSoftKeyboard());
             onView(withText(R.string.post_comment_send)).perform(scrollTo(), click());
             awaitText(comment);
@@ -153,9 +153,9 @@ public class EmulatorAccountTest {
             openCommunity(activity);
             awaitText(noteTitle);
             onView(withText(noteTitle)).perform(scrollTo(), click());
-            awaitText(app.getString(R.string.bookmark));
-            onView(withText(R.string.bookmark)).perform(scrollTo(), click());
-            awaitText(app.getString(R.string.remove_bookmark));
+            awaitMatch(allOf(withContentDescription(R.string.bookmark), isEnabled()));
+            onView(withContentDescription(R.string.bookmark)).perform(scrollTo(), click());
+            awaitMatch(withContentDescription(R.string.remove_bookmark));
 
             activity.onActivity(main -> {
                 Bundle args = new Bundle();
@@ -171,10 +171,14 @@ public class EmulatorAccountTest {
             }
             onView(withText(R.string.create_map_from_saved)).perform(scrollTo(), click());
             awaitText(app.getString(R.string.map_reference_notes));
+            onView(withText(R.string.map_reference_notes)).perform(scrollTo(), click());
             onView(withText(noteTitle)).perform(scrollTo(), click());
             awaitText(sourceExplanation);
             onView(withText(R.string.close)).inRoot(isDialog()).perform(click());
-            onView(withText(R.string.start_node_from_note)).perform(scrollTo(), click());
+            onView(withContentDescription(R.string.edit_map)).perform(scrollTo(), click());
+            onView(withText(R.string.map_reference_notes)).perform(scrollTo(), click());
+            onView(withContentDescription(R.string.reference_note_tools)).perform(scrollTo(), click());
+            onView(withText(R.string.start_node_from_note)).perform(click());
             onView(withHint(R.string.node_title)).inRoot(isDialog()).check(
                     androidx.test.espresso.assertion.ViewAssertions.matches(withText(noteTitle)));
             onView(withHint(R.string.node_title)).inRoot(isDialog()).perform(replaceText("TTL"));
@@ -199,12 +203,13 @@ public class EmulatorAccountTest {
             awaitText(mapTitle);
             onView(withText(mapTitle)).perform(scrollTo(), click());
             awaitText(app.getString(R.string.post_comments));
-            onView(withText(R.string.post_comment_add)).perform(scrollTo(), click());
+            onView(withContentDescription(R.string.post_comment_add)).perform(scrollTo(), click());
             onView(withHint(R.string.post_comment_hint)).perform(scrollTo(),
                     replaceText("I added a TTL example to my copy."));
             onView(withText(R.string.post_comment_send)).perform(scrollTo(), click());
             awaitText("I added a TTL example to my copy.");
-            onView(withText(R.string.copy_post)).perform(scrollTo(), click());
+            onView(withContentDescription(R.string.shared_note_actions)).perform(scrollTo(), click());
+            onView(withText(R.string.copy_post)).perform(click());
             awaitText(app.getString(R.string.open_original_note));
             onView(withHint(R.string.title)).perform(scrollTo(), replaceText(remixTitle));
             onView(withHint(R.string.overall)).perform(scrollTo(),
@@ -220,8 +225,72 @@ public class EmulatorAccountTest {
         }
     }
 
+    @Test public void privateConceptNoteStaysLocalUntilExplicitlyCopiedIntoSharingPreview() throws Exception {
+        String suffix = UUID.randomUUID().toString();
+        var account = createLearner("annotation-" + suffix + "@example.invalid", suffix + "Aa9!");
+        String conceptId = "can201-2025-26-s1:dns";
+        String note = "Private DNS question " + suffix.substring(0, 8);
+        try (var activity = ActivityScenario.launch(MainActivity.class)) {
+            awaitText("CAN201");
+            activity.onActivity(screen -> {
+                Bundle args = new Bundle();
+                args.putString("courseId", "can201");
+                args.putString("nodeId", conceptId);
+                args.putString("lectureId", app.courses().get("can201").node(conceptId).lectureId);
+                screen.navigate(R.id.study, args);
+            });
+            awaitText(app.getString(R.string.private_annotation));
+            onView(withText(R.string.private_annotation)).perform(scrollTo(), click());
+            waitForInDialog(allOf(withId(R.id.concept_note_input), isEnabled()));
+            onView(withId(R.id.concept_note_input)).inRoot(isDialog()).perform(replaceText(note), closeSoftKeyboard());
+            onView(withText(R.string.save)).inRoot(isDialog()).perform(click());
+            awaitMatch(allOf(withId(R.id.study_bookmark), withContentDescription(R.string.remove_bookmark)));
+            onView(withId(R.id.study_bookmark)).perform(click());
+            awaitMatch(allOf(withId(R.id.study_bookmark), withContentDescription(R.string.bookmark)));
+
+            activity.onActivity(screen -> {
+                Bundle args = new Bundle();
+                args.putString("courseId", "can201");
+                screen.navigate(R.id.personal, args);
+            });
+            awaitText(note);
+            assertTrue(local(account, db -> db.dao().records("publication")).isEmpty());
+            assertTrue(local(account, db -> db.dao().documents("can201")).isEmpty());
+            onView(withContentDescription(R.string.edit_annotation)).perform(scrollTo(), click());
+            waitForInDialog(allOf(withId(R.id.concept_note_input), isEnabled()));
+            onView(withId(R.id.concept_note_input)).inRoot(isDialog())
+                    .check(androidx.test.espresso.assertion.ViewAssertions.matches(withText(note)));
+            onView(withText(R.string.annotation_share)).inRoot(isDialog()).perform(click());
+            onView(withText(R.string.preview)).inRoot(isDialog()).perform(click());
+            awaitText(app.getString(R.string.publication_scope));
+            onView(allOf(withText(R.string.preview), isAssignableFrom(android.widget.Button.class)))
+                    .perform(scrollTo(), click());
+            awaitText(app.getString(R.string.public_notice));
+            awaitText(note);
+            var requests = local(account, db -> db.dao().records("publication"));
+            assertEquals(1, requests.size());
+            String draftButton = app.getString(R.string.review_unpublished_note, app.courses().get("can201").node(conceptId).title);
+            activity.onActivity(screen -> {
+                Bundle args = new Bundle();
+                args.putString("courseId", "can201");
+                args.putBoolean("mine", true);
+                screen.navigate(R.id.community, args);
+            });
+            awaitText(draftButton);
+            onView(withText(draftButton)).perform(scrollTo(), click());
+            awaitText(app.getString(R.string.public_notice));
+            awaitText(note);
+            var draft = local(account, db -> db.dao().record("publication", requests.get(0).id));
+            assertEquals("prepared", Publication.GSON.fromJson(draft.payload, Publication.Request.class).status);
+        } finally {
+            InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> app.session().signOut());
+            session(null);
+        }
+    }
+
     private void shareOpenMap() {
-        onView(withText(R.string.share_map_community)).perform(scrollTo(), click());
+        onView(withContentDescription(androidx.appcompat.R.string.abc_action_menu_overflow_description)).perform(click());
+        onView(withText(R.string.share_map_community)).perform(click());
         awaitText(app.getString(R.string.publication_scope));
         onView(allOf(withText(R.string.preview), isAssignableFrom(android.widget.Button.class))).perform(scrollTo(), click());
         awaitText(app.getString(R.string.public_notice));
@@ -255,8 +324,16 @@ public class EmulatorAccountTest {
         awaitMatch(withText(value));
     }
 
+    private void waitForInDialog(Matcher<View> matcher) {
+        onView(isRoot()).inRoot(isDialog()).perform(awaitView(matcher));
+    }
+
     private void awaitMatch(Matcher<View> matcher) {
-        onView(isRoot()).perform(new ViewAction() {
+        onView(isRoot()).perform(awaitView(matcher));
+    }
+
+    private ViewAction awaitView(Matcher<View> matcher) {
+        return new ViewAction() {
             @Override public Matcher<View> getConstraints() { return isRoot(); }
             @Override public String getDescription() { return "wait for " + matcher; }
             @Override public void perform(UiController ui, View root) {
@@ -269,7 +346,7 @@ public class EmulatorAccountTest {
                 }
                 fail("View did not appear: " + matcher);
             }
-        });
+        };
     }
 
 }

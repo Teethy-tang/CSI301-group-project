@@ -100,6 +100,8 @@ courses/CAN201/
 
 `LearningState.status` 为 `none`、`in_progress`、`stuck`、`review_later`、`completed`，全部是用户主动标记，不产生计算掌握率。收藏可针对预设知识点、个人路径或共享内容，通过 targetType 明确区分。
 
+课程概念的私人批注使用同一账号的 `LearningState.annotation` 可选字段保存，旧记录缺少该字段时视为空。保存非空批注也会将概念收藏到 Saved，清空批注保留当前收藏状态。取消收藏不会删除批注，仍可从 Saved 或课程查看。发布不会读取该字段。用户可以显式把批注复制到新图谱，再从发布预览选择是否共享正文。
+
 实现中的文档／分享收藏作为本账号 Room `records.kind=bookmark` 保存，含 `targetType=document|post`、`targetId`、`courseVersionId` 和可选显示标题 `title`。新收藏的分享同时缓存作者昵称 `authorName` 与版本 `revision`。文档记录 ID 使用 `document:` 前缀，分享沿用 postId。预设节点收藏仍在 LearningState 中。
 
 从同一课程版本的收藏创建图谱时，只导入勾选的预设知识点，以及两端都已勾选的预设关系。社区收藏以 `referenceNotes[]` 保存为本机参考，字段为 `postId`、`title`、可选 `authorName` 与 `revision`。旧收藏可能缺少昵称和版本。建图只从本机收藏取引用，打开引用时读取分享当前的公开版本。用户可从参考笔记打开预填标题的节点编辑器，正文和关系由用户填写。发布快照不包含 `referenceNotes`。用户主动复制一份公开分享时，沿用 `origin` 记录原帖 ID、版本和作者，发布时可以看到这个来源。
