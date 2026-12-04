@@ -54,7 +54,41 @@ public final class SettingsFragment extends AuthenticatedFragment {
         button(R.string.review_learning,()->go(R.id.review,null));button(R.string.my_feedback,()->go(R.id.feedback,null));
         section(R.string.style_data_controls);
         button(R.string.clear_local,()->new MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.clear_local).setMessage(R.string.clear_local_body).setNegativeButton(R.string.cancel,null).setPositiveButton(R.string.delete,(d,w)->app().local().run(token,db->{db.clearAllTables();return true;},v->{app().alarms().cancelAll();prefs.edit().clear().apply();if(alive())message(R.string.saved);},this::error)).show());
-        button(R.string.clear_feature,()->new MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.clear_feature).setItems(new String[]{getString(R.string.clear_positions),getString(R.string.clear_marks),getString(R.string.clear_documents),getString(R.string.clear_events)},(dialog,index)->new MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.delete).setMessage(R.string.clear_local_body).setNegativeButton(R.string.cancel,null).setPositiveButton(R.string.delete,(d,w)->app().local().run(token,db->{db.runInTransaction(()->{switch(index){case 0:db.dao().clearKind("recent");db.dao().clearKind("reading");break;case 1:db.dao().clearKind("learningState");db.dao().clearKind("bookmark");break;case 2:db.dao().clearDocuments();db.dao().clearDrafts();break;case 3:db.dao().clearKind("personalEvent");db.dao().clearKind("eventPreference");break;}});return true;},v->{app().alarms().cancelAll();if(alive())message(R.string.saved);},this::error)).show()).show());
+        button(R.string.clear_feature, () -> new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.clear_feature)
+                .setItems(new String[]{getString(R.string.clear_positions), getString(R.string.clear_marks),
+                                getString(R.string.clear_documents), getString(R.string.clear_events)},
+                        (dialog, index) -> confirmFeatureClear(index)).show());
         button(R.string.sign_out,()->app().session().signOut());
+    }
+
+    private void confirmFeatureClear(int index) {
+        new MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.delete)
+                .setMessage(index == 1 ? R.string.clear_marks_body : R.string.clear_local_body)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.delete, (dialog, which) -> clearFeature(index)).show();
+    }
+
+    private void clearFeature(int index) {
+        if (index == 1) {
+            app().local().clearLearningMarks(token, this::finishFeatureClear, this::error);
+            return;
+        }
+        app().local().run(token, db -> {
+            db.runInTransaction(() -> {
+                var dao = db.dao();
+                switch (index) {
+                    case 0 -> { dao.clearKind("recent"); dao.clearKind("reading"); }
+                    case 2 -> { dao.clearDocuments(); dao.clearDrafts(); }
+                    case 3 -> { dao.clearKind("personalEvent"); dao.clearKind("eventPreference"); }
+                }
+            });
+            return true;
+        }, ignored -> finishFeatureClear(), this::error);
+    }
+
+    private void finishFeatureClear() {
+        app().alarms().cancelAll();
+        if (alive()) message(R.string.saved);
     }
 }

@@ -20,6 +20,7 @@
     <string name="open_original_note">Open original note</string>
     <string name="share_map_community">Share to Community</string>
     <string name="open_shared_map">View in Community</string>
+    <string name="clear_marks_body">Clear bookmarks and learning marks for this account? Private concept notes stay in My Notes.</string>
     <string name="private_annotation">Private note</string>
     <string name="add_annotation">Add note</string>
     <string name="edit_annotation">Edit note</string>

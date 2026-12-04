@@ -8,6 +8,12 @@
 - 空个人图谱进入页面即显示蓝色画布。画布内按查看和编辑状态给出简短提示，编辑中的加号在进入编辑后出现。
 - Debug 构建、22 项单元测试和 Lint（0 错误）通过。隔离的 API 36 模拟器通过 3 项回归，验证新建连点、空画布与草稿编辑、同页列表圆角、收藏建图、发布预览与私人批注。320 dp 窄屏和 1.3 倍字号下的图谱编辑回归通过。设备验证使用本地 Firebase 模拟器。
 
+## 私人批注与发布草稿回归修复（2026-12-04）
+
+- 按类型清除收藏和学习标记后，私人批注仍可从 Saved 打开。恢复更新草稿并调整公开范围后仍更新同一帖子。确认待处理发布后重新加载当前分享列表，保留刷新入口。
+- JDK 17 执行 \`gradlew.bat assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug --offline\` 通过。22 项单元测试通过，Lint 0 错误。\`python tools/validate_content.py\` 通过两门课 196 个节点与 PDF 引用校验。
+- 本机 Firebase Auth／Firestore 下，\`node --test backend/rules.test.mjs\` 的 20 项规则测试通过。使用 \`emulatorBackend=true\` 在 API 33 跑 2 项针对性设备测试，在独立 API 36 模拟器跑 18 项相关回归，全部通过。设备验收使用本地 Firebase，覆盖批注保留、同帖更新、管理列表刷新、双账号评论及收藏建图和二次分享。此轮没有修改云端配置。
+
 ## My Notes 与 Community 按钮精简（2026-12-04）
 
 - Saved 由概念标题打开课程，右侧铅笔进入批注，分享副本从批注窗口进入。图谱铅笔开启编辑，添加节点和连线合并到 `＋`，图谱分享及说明放进页面菜单。参考笔记折叠，衍生节点和移除仅在图谱编辑时显示。
