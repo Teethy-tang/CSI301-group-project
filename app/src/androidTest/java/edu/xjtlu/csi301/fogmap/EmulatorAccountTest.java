@@ -164,6 +164,8 @@ public class EmulatorAccountTest {
             });
             onView(withText(R.string.saved_materials)).perform(click());
             awaitText(noteTitle);
+            assertCardRadius(withText("Domain Name System"));
+            assertCardRadius(withText(noteTitle));
             onView(withText(R.string.choose_map_materials)).perform(scrollTo(), click());
             awaitText(app.getString(R.string.map_material_hint));
             for (String material : List.of("Domain Name System", "DNS caching", noteTitle)) {
@@ -318,6 +320,15 @@ public class EmulatorAccountTest {
             args.putString("courseId", "can201");
             main.navigate(R.id.community, args);
         });
+    }
+
+    private void assertCardRadius(Matcher<View> title) {
+        onView(allOf(isAssignableFrom(com.google.android.material.card.MaterialCardView.class), hasDescendant(title)))
+                .check((view, missing) -> {
+                    if (missing != null) throw missing;
+                    var card = (com.google.android.material.card.MaterialCardView) view;
+                    assertEquals(app.getResources().getDimension(R.dimen.fogmap_corner_radius), card.getRadius(), 0.1f);
+                });
     }
 
     private void awaitText(String value) {

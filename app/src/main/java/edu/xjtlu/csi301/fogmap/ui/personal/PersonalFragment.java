@@ -109,6 +109,7 @@ public final class PersonalFragment extends AuthenticatedFragment {
             openNew(draft);
         });
         create.setIconResource(R.drawable.ic_learning_add);
+        create.setIconGravity(com.google.android.material.button.MaterialButton.ICON_GRAVITY_TEXT_START);
         content.addView(create, new LinearLayout.LayoutParams(-2, -2));
         var course = data;
         var local = app().local();
@@ -127,7 +128,7 @@ public final class PersonalFragment extends AuthenticatedFragment {
             if (!currentWorkspace(request)) return;
             List<Row> maps = documents.stream()
                     .filter(d -> arg("nodeId") == null || d.linkedNodeIds.contains(arg("nodeId")))
-                    .map(d -> new Row(d.title.isBlank() ? getString(R.string.new_document) : d.title,
+                    .map(d -> new Row(d.title.isBlank() ? getString(R.string.untitled_map) : d.title,
                             d.overallExplanation, () -> openId(d.id))).toList();
             inWorkspace(() -> { if (maps.isEmpty()) label(R.string.empty_maps_workspace); else rows(maps); });
         }, e -> { if (currentWorkspace(request)) inWorkspace(() -> error(e)); });
@@ -308,7 +309,20 @@ public final class PersonalFragment extends AuthenticatedFragment {
         args.putString("postId", postId);
         go(R.id.community, args);
     }
-    private void openNew(PersonalDocument d){app().local().draft(token,d,ok->{if(alive())openId(d.id);},this::error);}
+    private void openNew(PersonalDocument draft) {
+        if (creatingMap) return;
+        creatingMap = true;
+        var page = binding;
+        app().local().draft(token, draft, saved -> {
+            if (!alive() || binding != page) return;
+            creatingMap = false;
+            if (isResumed()) openId(draft.id);
+        }, error -> {
+            if (!alive() || binding != page) return;
+            creatingMap = false;
+            error(error);
+        });
+    }
     private void openId(String id){Bundle b=scope(data.course.id,arg("lectureId"),arg("nodeId"));b.putString("documentId",id);go(R.id.personal,b);}
     private record Loaded(DocumentEntity document,DraftEntity draft){}
     private void loadDocument(){label(R.string.loading);app().local().run(token,db->new Loaded(db.dao().document(arg("documentId")),db.dao().draft(arg("documentId"))),loaded->{
@@ -359,28 +373,7 @@ public final class PersonalFragment extends AuthenticatedFragment {
         } else {
             header.addView(toolIcon(R.drawable.ic_learning_edit, R.string.edit_map, this::toggleGraphEditing));
         }
-        graph = null;
-        if (document.nodes.isEmpty()) label(R.string.map_canvas_empty);
-        else {
-            GraphView canvas = new GraphView(requireContext());
-            graph = canvas;
-            canvas.setGraph(document.nodes.stream().map(node -> new GraphView.Item(node.id, node.title,
-                    node.position.x, node.position.y)).toList(), document.edges.stream()
-                    .map(edge -> new GraphRules.Link(edge.fromNodeId, edge.toNodeId, edge.type)).toList(), true);
-            canvas.setEditing(model.editingGraph(), (id, x, y) -> {
-                for (PersonalDocument.Node node : document.nodes) if (node.id.equals(id)) {
-                    node.position.x = x;
-                    node.position.y = y;
-                    changed();
-                    break;
-                }
-            });
-            canvas.explore(id -> document.nodes.stream().filter(node -> node.id.equals(id)).findFirst()
-                    .ifPresent(node -> { if (model.editingGraph()) editNode(node); else previewNode(node); }),
-                    null, !model.editingGraph());
-            content.addView(canvas, new LinearLayout.LayoutParams(-1, dp(250)));
-            canvas.post(canvas::focus);
-        }
+        renderMapCanvas(document);
 
         if (!document.nodes.isEmpty()) {
             disclosure(R.string.directory, () -> rows(document.nodes.stream().map(node -> new Row(node.title,
@@ -398,6 +391,41 @@ public final class PersonalFragment extends AuthenticatedFragment {
         showReferenceNotes(document);
         updateEditorToolbar();
         if (backCallback != null) backCallback.setEnabled(model.dirty);
+    }
+
+    private void renderMapCanvas(PersonalDocument document) {
+        GraphView canvas = new GraphView(requireContext());
+        graph = canvas;
+        canvas.setGraph(document.nodes.stream().map(node -> new GraphView.Item(node.id, node.title,
+                node.position.x, node.position.y)).toList(), document.edges.stream()
+                .map(edge -> new GraphRules.Link(edge.fromNodeId, edge.toNodeId, edge.type)).toList(), true);
+        canvas.setEditing(model.editingGraph(), (id, x, y) -> {
+            for (PersonalDocument.Node node : document.nodes) if (node.id.equals(id)) {
+                node.position.x = x;
+                node.position.y = y;
+                changed();
+                break;
+            }
+        });
+        canvas.explore(id -> document.nodes.stream().filter(node -> node.id.equals(id)).findFirst()
+                .ifPresent(node -> { if (model.editingGraph()) editNode(node); else previewNode(node); }),
+                null, !model.editingGraph());
+
+        FrameLayout panel = new FrameLayout(requireContext());
+        panel.addView(canvas, new FrameLayout.LayoutParams(-1, -1));
+        content.addView(panel, new LinearLayout.LayoutParams(-1, dp(250)));
+        if (document.nodes.isEmpty()) {
+            canvas.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            TextView hint = new TextView(requireContext());
+            hint.setText(model.editingGraph() ? R.string.map_canvas_empty : R.string.map_canvas_view_empty);
+            hint.setTextColor(requireContext().getColor(R.color.course_info_title));
+            hint.setTextSize(15);
+            hint.setGravity(android.view.Gravity.CENTER);
+            hint.setPadding(dp(24), dp(12), dp(24), dp(12));
+            panel.addView(hint, new FrameLayout.LayoutParams(-1, -1));
+        } else {
+            canvas.post(canvas::focus);
+        }
     }
 
     private void shareMap() {

@@ -1,6 +1,9 @@
 package edu.xjtlu.csi301.fogmap;
 
 import android.os.SystemClock;
+import android.graphics.Color;
+import com.google.android.material.button.MaterialButton;
+import edu.xjtlu.csi301.fogmap.ui.graph.GraphView;
 import android.view.*;
 import android.widget.TextView;
 import androidx.test.core.app.ActivityScenario;
@@ -17,6 +20,9 @@ import static androidx.test.espresso.matcher.ViewMatchers.*;
 import static androidx.test.espresso.matcher.RootMatchers.isDialog;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 import java.util.*;
 import java.util.concurrent.*;
 import edu.xjtlu.csi301.fogmap.ui.MainActivity;
@@ -30,13 +36,37 @@ public class PersonalEditorTest {
         onView(withText(action)).perform(click());
     }
 
+    private static ViewAction tapNewMapTwice() {
+        return new ViewAction() {
+            @Override public Matcher<View> getConstraints() { return isAssignableFrom(MaterialButton.class); }
+            @Override public String getDescription() { return "check the creation icon and tap twice before the draft is written"; }
+            @Override public void perform(UiController ui, View view) {
+                MaterialButton button = (MaterialButton) view;
+                assertNotNull(button.getIcon());
+                assertNotNull(button.getIconTint());
+                assertEquals(Color.WHITE, button.getIconTint().getDefaultColor());
+                assertTrue(button.performClick());
+                assertTrue(button.performClick());
+            }
+        };
+    }
+
     @Test public void editNodeRecoverDraftSaveAndDiscard()throws Exception{
         Assume.assumeTrue("true".equals(InstrumentationRegistry.getArguments().getString("emulatorBackend")));var inst=InstrumentationRegistry.getInstrumentation();FogMapApp app=(FogMapApp)inst.getTargetContext().getApplicationContext();Tasks.await(app.session().auth().createUserWithEmailAndPassword("editor-"+UUID.randomUUID()+"@example.invalid",UUID.randomUUID()+"Aa9!"),20,TimeUnit.SECONDS);
         String title="My draft "+UUID.randomUUID().toString().substring(0,8);
         try(var activity=ActivityScenario.launch(MainActivity.class)){
-            onView(withId(R.id.personal)).perform(click());waitText("CAN201");onView(withText("CAN201")).perform(scrollTo(),click());onView(withText(R.string.my_maps)).perform(click());waitText(app.getString(R.string.empty_maps_workspace));onView(withText(R.string.new_map)).perform(scrollTo(),click());waitText(app.getString(R.string.overall));
-            onView(withHint(R.string.title)).perform(replaceText(title),closeSoftKeyboard());onView(withHint(R.string.overall)).perform(replaceText("A text-only explanation is valid."),closeSoftKeyboard());onView(withContentDescription(R.string.graph_add_items)).check(doesNotExist());
+            onView(withId(R.id.personal)).perform(click());waitText("CAN201");onView(withText("CAN201")).perform(scrollTo(),click());onView(withText(R.string.my_maps)).perform(click());waitText(app.getString(R.string.empty_maps_workspace));onView(withText(R.string.new_map)).perform(scrollTo(), tapNewMapTwice());
+            waitText(app.getString(R.string.overall));
+            onView(isAssignableFrom(GraphView.class)).perform(scrollTo()).check(matches(isDisplayed()));
+            onView(withText(R.string.map_canvas_view_empty)).check(matches(isDisplayed()));
+            CompletableFuture<Integer> drafts = new CompletableFuture<>();
+            app.local().run(app.session().token(), db -> db.dao().drafts("can201").size(),
+                    drafts::complete, drafts::completeExceptionally);
+            assertEquals(Integer.valueOf(1), drafts.get(10, TimeUnit.SECONDS));
+            onView(withHint(R.string.title)).perform(scrollTo(), replaceText(title), closeSoftKeyboard());
+            onView(withHint(R.string.overall)).perform(scrollTo(), replaceText("A text-only explanation is valid."), closeSoftKeyboard());onView(withContentDescription(R.string.graph_add_items)).check(doesNotExist());
             onView(withContentDescription(R.string.edit_map)).perform(scrollTo(), click());
+            onView(withText(R.string.map_canvas_empty)).check(matches(isDisplayed()));
             addToMap(R.string.add_node);onView(withHint(R.string.node_title)).inRoot(isDialog()).perform(replaceText("My own concept"),closeSoftKeyboard());onView(withHint(R.string.node_explanation)).inRoot(isDialog()).perform(replaceText("I can edit this node."),closeSoftKeyboard());onView(withText(R.string.save)).inRoot(isDialog()).perform(click());waitText(app.getString(R.string.draft_saved));
             addToMap(R.string.add_node);
             onView(withHint(R.string.node_title)).inRoot(isDialog()).perform(replaceText("Related concept"), closeSoftKeyboard());

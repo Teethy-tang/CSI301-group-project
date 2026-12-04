@@ -151,6 +151,7 @@ public abstract class ScreenFragment extends Fragment {
         if (primary) {
             view.setBackgroundTintList(android.content.res.ColorStateList.valueOf(requireContext().getColor(R.color.fogmap_primary)));
             view.setTextColor(android.graphics.Color.WHITE);
+            view.setIconTint(android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE));
             view.setStrokeWidth(0);
         }
         view.setOnClickListener(clicked -> action.run());
@@ -237,7 +238,13 @@ public abstract class ScreenFragment extends Fragment {
         }
     }
     protected TextInputEditText input(int hint,String value,boolean multiline){
-        TextInputLayout box=new TextInputLayout(requireContext());box.setHint(getString(hint));box.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);box.setBoxCornerRadii(dp(14),dp(14),dp(14),dp(14));box.setBoxBackgroundColor(0xffffffff);box.setBoxStrokeColor(0xff4568ab);
+        TextInputLayout box = new TextInputLayout(requireContext());
+        box.setHint(getString(hint));
+        box.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);
+        float radius = getResources().getDimension(R.dimen.fogmap_input_corner_radius);
+        box.setBoxCornerRadii(radius, radius, radius, radius);
+        box.setBoxBackgroundColor(0xffffffff);
+        box.setBoxStrokeColor(0xff4568ab);
         TextInputEditText e=new TextInputEditText(box.getContext());e.setText(value);e.setTextSize(16);e.setMinHeight(dp(56));
         e.setInputType(multiline?android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE:android.text.InputType.TYPE_CLASS_TEXT);
         if(multiline){e.setMinLines(3);e.setGravity(Gravity.TOP);}else e.setSingleLine(true);

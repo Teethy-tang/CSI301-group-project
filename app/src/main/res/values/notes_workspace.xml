@@ -31,7 +31,9 @@
     <string name="annotation_share_notice">Copy this note into a new map and open the sharing preview. You choose what to publish.</string>
     <string name="new_map">New map</string>
     <string name="edit_map">Edit map</string>
-    <string name="map_canvas_empty">Start with a node, then connect it to another idea.</string>
+    <string name="untitled_map">Untitled map</string>
+    <string name="map_canvas_view_empty">No nodes yet. Tap the pencil to edit.</string>
+    <string name="map_canvas_empty">Tap + to add your first node.</string>
     <string name="done_editing_map">Done</string>
     <string name="empty_maps_workspace">Your study maps and drafts will appear here.</string>
     <string name="open_courses_to_save">Browse course concepts</string>

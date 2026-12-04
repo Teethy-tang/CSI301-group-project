@@ -441,6 +441,7 @@ public final class GraphView extends View {
     }
 
     @Override public boolean onTouchEvent(MotionEvent event) {
+        if (items.isEmpty()) return false;
         int action = event.getActionMasked();
         if (action == MotionEvent.ACTION_DOWN) stopViewportAnimation();
         detector.onTouchEvent(event);
