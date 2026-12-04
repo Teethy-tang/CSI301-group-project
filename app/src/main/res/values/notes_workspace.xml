@@ -24,7 +24,7 @@
     <string name="private_annotation">Private note</string>
     <string name="add_annotation">Add note</string>
     <string name="edit_annotation">Edit note</string>
-    <string name="annotation_hint">Your explanation or question</string>
+    <string name="annotation_hint">Your note</string>
     <string name="annotation_local">Saved on this device and visible in My Notes.</string>
     <string name="annotation_save_failed">Could not save your note. Try again.</string>
     <string name="annotation_limit">Use up to 4,000 characters.</string>

@@ -257,8 +257,13 @@ public class EmulatorAccountTest {
                 VerificationScreenshot.save("private-note-keyboard");
             }
             onView(withId(R.id.concept_note_input)).inRoot(isDialog()).perform(replaceText(note), closeSoftKeyboard());
-            onView(withText(R.string.save)).inRoot(isDialog()).perform(click());
-            awaitMatch(allOf(withId(R.id.study_bookmark), withContentDescription(R.string.remove_bookmark)));
+            onView(withId(R.id.concept_note_input)).inRoot(isDialog())
+                    .check(androidx.test.espresso.assertion.ViewAssertions.matches(withText(note)));
+            var saveButton = allOf(withId(android.R.id.button1), isCompletelyDisplayed(), isEnabled());
+            waitForInDialog(saveButton);
+            onView(saveButton).inRoot(isDialog()).perform(click());
+            onView(isRoot()).inRoot(not(isDialog()))
+                    .perform(awaitView(allOf(withId(R.id.study_bookmark), withContentDescription(R.string.remove_bookmark))));
             onView(withId(R.id.study_bookmark)).perform(click());
             awaitMatch(allOf(withId(R.id.study_bookmark), withContentDescription(R.string.bookmark)));
 
