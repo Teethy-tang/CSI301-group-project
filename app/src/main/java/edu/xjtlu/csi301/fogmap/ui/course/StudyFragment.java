@@ -57,6 +57,11 @@ public final class StudyFragment extends ScreenFragment {
     }};
     @Override public void onViewCreated(@NonNull View view,Bundle saved){super.onViewCreated(view,saved);model=new ViewModelProvider(this).get(StudyViewModel.class);
         if(!model.state.contains("graphResultKey"))model.state.set("graphResultKey",UUID.randomUUID().toString());
+        getChildFragmentManager().setFragmentResultListener(edu.xjtlu.csi301.fogmap.ui.personal.ConceptNoteDialog.SAVED,
+                getViewLifecycleOwner(), (key, result) -> {
+                    var node = data == null ? null : data.node(arg("nodeId"));
+                    if (node != null) loadLearningState(node);
+                });
         getParentFragmentManager().setFragmentResultListener(model.state.get("graphResultKey"),getViewLifecycleOwner(),(key,result)->{Bundle viewport=result.getBundle("viewport");model.state.set("viewport",viewport);if(graph!=null)graph.viewport(viewport);});
         getParentFragmentManager().setFragmentResultListener(conceptResultKey(),getViewLifecycleOwner(),
                 (key,result)->model.state.set("fullConceptViewport",result.getBundle("viewport")));
@@ -507,6 +512,11 @@ public final class StudyFragment extends ScreenFragment {
                 for (String example : node.examples) text(example, 15);
             }
         });
+        button(R.string.private_annotation, () -> {
+            if (account == null || account.uid() == null) { go(R.id.auth, null); return; }
+            edu.xjtlu.csi301.fogmap.ui.personal.ConceptNoteDialog.show(
+                    getChildFragmentManager(), account.uid(), data, node);
+        }).setIconResource(R.drawable.ic_duo_notebook);
         LinearLayout shortcuts = new LinearLayout(requireContext());
         shortcuts.setBaselineAligned(false);
         if (getResources().getConfiguration().fontScale > 1.2f) shortcuts.setOrientation(LinearLayout.VERTICAL);

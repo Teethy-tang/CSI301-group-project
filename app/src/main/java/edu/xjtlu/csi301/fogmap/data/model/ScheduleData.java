@@ -16,6 +16,7 @@ public final class ScheduleData {
     }
     public static final class LearningState {
         public String ownerUid,courseVersionId,targetType="node",targetId,status="none";
+        public String annotation;
         public boolean bookmarked;public long updatedAt=System.currentTimeMillis();
     }
     public record Item(String id,String title,String courseId,String courseVersionId,Long time,String dateOnly,String timeStatus,String sourceStatus,int revision,boolean enabledCourse,boolean demo,boolean personal,String note,CourseData.Event source,Preference preference){}

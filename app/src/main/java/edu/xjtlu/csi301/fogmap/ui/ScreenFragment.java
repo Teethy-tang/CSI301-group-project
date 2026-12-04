@@ -151,6 +151,7 @@ public abstract class ScreenFragment extends Fragment {
         if (primary) {
             view.setBackgroundTintList(android.content.res.ColorStateList.valueOf(requireContext().getColor(R.color.fogmap_primary)));
             view.setTextColor(android.graphics.Color.WHITE);
+            view.setIconTint(android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE));
             view.setStrokeWidth(0);
         }
         view.setOnClickListener(clicked -> action.run());
@@ -172,6 +173,57 @@ public abstract class ScreenFragment extends Fragment {
         return view;
     }
 
+    protected LinearLayout actionRow(int title) {
+        return actionRow(getString(title), 17);
+    }
+
+    protected LinearLayout actionRow(CharSequence title, int textSize) {
+        LinearLayout row = new LinearLayout(requireContext());
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        content.addView(row, new LinearLayout.LayoutParams(-1, -2));
+        TextView heading = new TextView(requireContext());
+        heading.setText(title);
+        heading.setTextColor(requireContext().getColor(R.color.course_info_title));
+        heading.setTextSize(textSize);
+        heading.setTypeface(null, android.graphics.Typeface.BOLD);
+        androidx.core.view.ViewCompat.setAccessibilityHeading(heading, true);
+        row.addView(heading, new LinearLayout.LayoutParams(0, -2, 1));
+        return row;
+    }
+
+    protected ImageButton menuIcon(LinearLayout row, int description,
+                                   java.util.function.Consumer<android.view.Menu> configure) {
+        return menuIcon(row, R.drawable.ic_learning_more, description, configure);
+    }
+
+    protected ImageButton menuIcon(LinearLayout row, int icon, int description,
+                                   Consumer<Menu> configure) {
+        ImageButton anchor = toolIcon(icon, description, () -> {});
+        anchor.setOnClickListener(view -> {
+            var menu = new androidx.appcompat.widget.PopupMenu(requireContext(), anchor);
+            configure.accept(menu.getMenu());
+            menu.show();
+        });
+        row.addView(anchor);
+        return anchor;
+    }
+
+    protected android.view.MenuItem menuAction(android.view.Menu menu, int label, Runnable action) {
+        return menu.add(label).setOnMenuItemClickListener(item -> { action.run(); return true; });
+    }
+
+    protected MaterialButton textAction(int label, Runnable action) {
+        MaterialButton button = new MaterialButton(requireContext(), null,
+                android.R.attr.borderlessButtonStyle);
+        button.setText(label);
+        button.setAllCaps(false);
+        button.setTextColor(requireContext().getColor(R.color.fogmap_primary));
+        button.setMinHeight(dp(48));
+        button.setMinWidth(dp(48));
+        button.setOnClickListener(view -> action.run());
+        return button;
+    }
+
     protected void actions(int[] labels, Runnable... actions) {
         LinearLayout row = new LinearLayout(requireContext());
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -186,7 +238,13 @@ public abstract class ScreenFragment extends Fragment {
         }
     }
     protected TextInputEditText input(int hint,String value,boolean multiline){
-        TextInputLayout box=new TextInputLayout(requireContext());box.setHint(getString(hint));box.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);box.setBoxCornerRadii(dp(14),dp(14),dp(14),dp(14));box.setBoxBackgroundColor(0xffffffff);box.setBoxStrokeColor(0xff4568ab);
+        TextInputLayout box = new TextInputLayout(requireContext());
+        box.setHint(getString(hint));
+        box.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);
+        float radius = getResources().getDimension(R.dimen.fogmap_input_corner_radius);
+        box.setBoxCornerRadii(radius, radius, radius, radius);
+        box.setBoxBackgroundColor(0xffffffff);
+        box.setBoxStrokeColor(0xff4568ab);
         TextInputEditText e=new TextInputEditText(box.getContext());e.setText(value);e.setTextSize(16);e.setMinHeight(dp(56));
         e.setInputType(multiline?android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE:android.text.InputType.TYPE_CLASS_TEXT);
         if(multiline){e.setMinLines(3);e.setGravity(Gravity.TOP);}else e.setSingleLine(true);

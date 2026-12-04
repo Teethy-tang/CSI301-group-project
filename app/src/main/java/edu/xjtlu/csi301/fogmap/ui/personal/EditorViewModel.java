@@ -17,9 +17,12 @@ public final class EditorViewModel extends ViewModel {
         state.set("workspaceOwner", uid);
         state.remove("savedTab");
         state.remove("selectedMaterials");
+        state.remove("editingGraph");
     }
 
-    boolean savedTab() { return Boolean.TRUE.equals(state.get("savedTab")); }
+    boolean savedTab() { return !Boolean.FALSE.equals(state.get("savedTab")); }
+    boolean editingGraph() { return Boolean.TRUE.equals(state.get("editingGraph")); }
+    void editingGraph(boolean editing) { state.set("editingGraph", editing); }
     void savedTab(boolean selected) { state.set("savedTab", selected); }
 
     ArrayList<String> selectedMaterials() { return state.get("selectedMaterials"); }

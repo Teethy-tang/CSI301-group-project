@@ -30,11 +30,12 @@ public final class CommunityFragment extends AuthenticatedFragment {
     private LinearLayout posts;
     private View failure;
     private boolean listing;
+    private boolean copyingPost;
     private CommentDraft commentDraft;
     private PostComments comments;
     private CourseData data;private DocumentSnapshot cursor;private String category;private final Handler handler=new Handler(Looper.getMainLooper());private boolean sending,loading;private int listGeneration;private android.view.View more;
     private final Runnable clearSession=()->{
-        sending=false;loading=false;cursor=null;listGeneration++;more=null;failure=null;listing=false;
+        sending=false;loading=false;copyingPost=false;cursor=null;listGeneration++;more=null;failure=null;listing=false;
         comments = null;
         if (commentDraft != null) commentDraft.bind(null);
         if(pull!=null){pull.setRefreshing(false);pull.setEnabled(false);}
@@ -59,9 +60,22 @@ public final class CommunityFragment extends AuthenticatedFragment {
 
     private void updateToolbar() {
         if (!isResumed()) return;
-        var actions = listing ? List.of(new MainActivity.ToolbarAction(R.string.refresh,
-                getString(R.string.refresh), R.drawable.ic_learning_refresh, true, this::refreshPosts))
-                : List.<MainActivity.ToolbarAction>of();
+        var actions = new ArrayList<MainActivity.ToolbarAction>();
+        if (listing) {
+            actions.add(new MainActivity.ToolbarAction(R.string.refresh, getString(R.string.refresh),
+                    R.drawable.ic_learning_refresh, true, this::refreshPosts));
+            if (!mine()) {
+                actions.add(new MainActivity.ToolbarAction(R.string.my_public_notes,
+                        getString(R.string.my_public_notes), 0, false, () -> {
+                            Bundle args = scope(data.course.id, null, null);
+                            args.putBoolean("mine", true);
+                            go(R.id.community, args);
+                        }));
+                actions.add(new MainActivity.ToolbarAction(R.string.community_share_from_notes,
+                        getString(R.string.community_share_from_notes), 0, false,
+                        () -> go(R.id.personal, scope(data.course.id, null, null))));
+            }
+        }
         ((MainActivity)requireActivity()).setPageToolbar(this, null, actions);
     }
 
@@ -76,7 +90,16 @@ public final class CommunityFragment extends AuthenticatedFragment {
         updateToolbar();
         data=app().courses().get(arg("courseId"));boolean mine=getArguments()!=null&&getArguments().getBoolean("mine");
         if(data==null&&!mine){featureHeader(getString(R.string.community),R.string.style_community_intro,true);section(R.string.choose_course);courseChoices(R.id.community);return;}
-        if(arg("postId")!=null){app().community().get(token,arg("postId"),p->{if(alive()){clear();if(p==null)label(R.string.missing_content);else detail(p);}},this::showError);return;}
+        if (arg("postId") != null) {
+            label(R.string.loading);
+            app().community().get(token, arg("postId"), post -> {
+                if (!alive()) return;
+                clear();
+                if (post == null) label(R.string.missing_content);
+                else detail(post);
+            }, error -> { if (alive()) { clear(); showError(error); button(R.string.retry, this::retryDetail); } });
+            return;
+        }
         if(arg("documentId")!=null){choosePublication();return;}
         listing = true;
         pull.setEnabled(true);
@@ -106,7 +129,7 @@ public final class CommunityFragment extends AuthenticatedFragment {
             }
         });
         resetPosts();
-        pendingRequests();
+        if (mine()) pendingRequests();
     }
 
     private boolean mine() { return getArguments() != null && getArguments().getBoolean("mine"); }
@@ -153,7 +176,8 @@ public final class CommunityFragment extends AuthenticatedFragment {
             try {
                 if (first && result.posts().isEmpty()) label(R.string.empty_community);
                 else rows(result.posts().stream().map(post -> new Row(post.title,
-                        getString(R.string.post_metadata, "", post.revision, post.publicationStatus + " / " + post.moderationStatus),
+                        mine() ? getString(R.string.post_metadata, "", post.revision, post.publicationStatus + " / " + post.moderationStatus)
+                                : getString(R.string.public_category_revision, getString(categoryLabel(post.category)), post.revision),
                         post.authorDisplayName, () -> {
                             Bundle args = scope(post.courseId, null, null);
                             args.putString("postId", post.id);
@@ -184,21 +208,140 @@ public final class CommunityFragment extends AuthenticatedFragment {
             } finally { content = previous; }
         });
     }
-    private void detail(Publication.Post p){heading(p.title);showAuthor(caption(p.authorDisplayName),p.authorUid,p.authorDisplayName);caption(getString(R.string.post_metadata,"",p.revision,p.courseVersionId));remixSource(p, true);if(!p.payload.overallExplanation.isBlank())card(()->{section(R.string.overall);text(p.payload.overallExplanation,16);});
-        if(!p.payload.nodes.isEmpty()){GraphView graph=new GraphView(requireContext());graph.setGraph(p.payload.nodes.stream().map(n->new GraphView.Item(n.id,n.title,n.position.x,n.position.y)).collect(Collectors.toList()),p.payload.edges.stream().map(e->new GraphRules.Link(e.fromNodeId,e.toNodeId,e.type)).collect(Collectors.toList()),true);content.addView(graph,new LinearLayout.LayoutParams(-1,dp(270)));graph.post(graph::focus);button(R.string.fit_full_map,graph::focus);}
-        rows(p.payload.nodes.stream().map(n->new Row(n.title,n.explanation+"\n"+String.join("\n",n.examples),()->new MaterialAlertDialogBuilder(requireContext()).setTitle(n.title).setMessage(n.explanation+"\n"+String.join("\n",n.links)).setPositiveButton(R.string.close,null).show())).collect(Collectors.toList()));
-        bookmarkButton(new Bookmark("post", p.id, p.courseVersionId, p.title, p.authorDisplayName, p.revision));
-        for(Publication.PublicNode n:p.payload.nodes)for(String url:n.links)button(url,()->{try{startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,android.net.Uri.parse(url)));}catch(android.content.ActivityNotFoundException e){showError(e);}});
-        button(R.string.copy_post,()->{try{PersonalDocument d=Publication.copy(p,token.uid());app().local().save(token,d,saved->{if(!alive())return;Bundle b=scope(saved.courseId,null,null);b.putString("documentId",saved.id);go(R.id.personal,b);},this::showError);}catch(Exception e){showError(e);}});
-        button(R.string.feedback,()->{Bundle b=new Bundle();b.putString("targetKind","post");b.putString("targetId",p.id);b.putString("courseVersionId",p.courseVersionId);go(R.id.feedback,b);});
-        if(p.authorUid.equals(token.uid())){
-            button(R.string.withdraw,()->new MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.withdraw).setMessage(R.string.delete_document_body).setNegativeButton(R.string.cancel,null).setPositiveButton(R.string.withdraw,(a,b)->{Publication.Post copy=Publication.GSON.fromJson(Publication.GSON.toJson(p),Publication.Post.class);copy.publicationStatus="withdrawn";copy.revision++;Publication.Request r=new Publication.Request();r.postId=p.id;r.expectedRevision=p.revision;r.snapshot=Publication.GSON.toJson(copy);persistAndSend(r);}).show());
-            app().local().run(token,db->db.dao().record("publication",p.id),record->{if(!alive()||record==null)return;Publication.Request old=Publication.GSON.fromJson(record.payload,Publication.Request.class);if(old.documentId!=null)button(R.string.update_post,()->{Bundle b=scope(p.courseId,null,null);b.putString("documentId",old.documentId);b.putString("updatePostId",p.id);b.putInt("expectedRevision",p.revision);go(R.id.community,b);});},this::showError);
-        }
-        if ("published".equals(p.publicationStatus) && "visible".equals(p.moderationStatus)) {
-            comments = new PostComments(p);
+    private void retryDetail() {
+        clear();
+        renderAccount();
+    }
+
+    private int categoryLabel(String category) {
+        return switch (category) {
+            case "path" -> R.string.category_path;
+            case "explanation" -> R.string.category_explanation;
+            case "pitfall" -> R.string.category_pitfall;
+            default -> R.string.category_resource;
+        };
+    }
+
+    private void detail(Publication.Post post) {
+        LinearLayout title = actionRow(post.title, 22);
+        title.setGravity(android.view.Gravity.TOP);
+        title.addView(bookmarkIcon(new Bookmark("post", post.id, post.courseVersionId,
+                post.title, post.authorDisplayName, post.revision)));
+        menuIcon(title, R.string.shared_note_actions, menu -> {
+            menuAction(menu, R.string.copy_post, () -> copyToMyNotes(post));
+            if (comments != null) menuAction(menu, R.string.post_comment_refresh, comments::refresh);
+            menuAction(menu, R.string.feedback, () -> reportPost(post));
+            if (post.authorUid.equals(token.uid())) {
+                if ("published".equals(post.publicationStatus)) menuAction(menu, R.string.withdraw, () -> confirmWithdraw(post));
+                menuAction(menu, R.string.update_post, () -> updateOwnPost(post));
+            }
+        });
+        showAuthor(caption(getString(R.string.published_by, post.authorDisplayName)), post.authorUid,
+                getString(R.string.published_by, post.authorDisplayName));
+        caption(getString(R.string.public_category_revision, getString(categoryLabel(post.category)), post.revision));
+        remixSource(post, true);
+        renderPostContent(post, true);
+
+        if ("published".equals(post.publicationStatus) && "visible".equals(post.moderationStatus)) {
+            comments = new PostComments(post);
             comments.show();
         }
+    }
+
+    private void renderPostContent(Publication.Post post, boolean interactive) {
+        if (!post.payload.overallExplanation.isBlank()) card(() -> {
+            section(R.string.overall);
+            text(post.payload.overallExplanation, 16);
+        });
+        if (post.payload.nodes.isEmpty()) return;
+        GraphView map = new GraphView(requireContext());
+        map.setGraph(post.payload.nodes.stream().map(node -> new GraphView.Item(node.id, node.title,
+                node.position.x, node.position.y)).toList(), post.payload.edges.stream()
+                .map(edge -> new GraphRules.Link(edge.fromNodeId, edge.toNodeId, edge.type)).toList(), true);
+        LinearLayout header = actionRow(R.string.concept_graph_heading);
+        header.addView(toolIcon(R.drawable.ic_learning_fullscreen, R.string.fit_full_map, map::animateFocus));
+        map.explore(id -> post.payload.nodes.stream().filter(node -> node.id.equals(id)).findFirst()
+                .ifPresent(node -> showPublicNode(node, interactive)), null, true);
+        content.addView(map, new LinearLayout.LayoutParams(-1, dp(230)));
+        map.post(map::focus);
+        disclosure(R.string.directory, () -> rows(post.payload.nodes.stream()
+                .map(node -> new Row(node.title, node.explanation, () -> showPublicNode(node, interactive))).toList()));
+        if (!post.payload.edges.isEmpty()) {
+            Map<String, String> names = new HashMap<>();
+            for (var node : post.payload.nodes) names.put(node.id, node.title);
+            disclosure(R.string.relations, () -> rows(post.payload.edges.stream()
+                    .map(edge -> {
+                        String title = names.get(edge.fromNodeId) + ("related".equals(edge.type) ? " ↔ " : " → ") + names.get(edge.toNodeId);
+                        return new Row(title, edge.reason, () -> new MaterialAlertDialogBuilder(requireContext())
+                                .setTitle(title).setMessage(edge.reason).setPositiveButton(R.string.close, null).show());
+                    }).toList()));
+        }
+    }
+
+    private void showPublicNode(Publication.PublicNode node, boolean openLinks) {
+        String body = String.join("\n\n", node.explanation, String.join("\n", node.examples),
+                openLinks ? "" : String.join("\n", node.links)).trim();
+        var dialog = new MaterialAlertDialogBuilder(requireContext()).setTitle(node.title)
+                .setMessage(body).setPositiveButton(R.string.close, null);
+        if (openLinks && !node.links.isEmpty()) dialog.setNeutralButton(R.string.sources, (window, index) ->
+                new MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.sources)
+                        .setItems(node.links.toArray(String[]::new), (source, position) -> {
+                            try {
+                                startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,
+                                        android.net.Uri.parse(node.links.get(position))));
+                            } catch (android.content.ActivityNotFoundException error) { showError(error); }
+                        }).setNegativeButton(R.string.close, null).show());
+        dialog.show();
+    }
+
+    private void copyToMyNotes(Publication.Post post) {
+        if (copyingPost) return;
+        try {
+            PersonalDocument copy = Publication.copy(post, token.uid());
+            copyingPost = true;
+            app().local().save(token, copy, saved -> {
+                copyingPost = false;
+                if (!alive()) return;
+                Bundle args = scope(saved.courseId, null, null);
+                args.putString("documentId", saved.id);
+                go(R.id.personal, args);
+            }, error -> { copyingPost = false; showError(error); });
+        } catch (Exception error) { showError(error); }
+    }
+
+    private void reportPost(Publication.Post post) {
+        Bundle args = new Bundle();
+        args.putString("targetKind", "post");
+        args.putString("targetId", post.id);
+        args.putString("courseVersionId", post.courseVersionId);
+        go(R.id.feedback, args);
+    }
+
+    private void updateOwnPost(Publication.Post post) {
+        app().local().run(token, db -> db.dao().record("publication", post.id), record -> {
+            if (!alive()) return;
+            Publication.Request saved = record == null ? null : Publication.GSON.fromJson(record.payload, Publication.Request.class);
+            if (saved == null || saved.documentId == null) { message(R.string.missing_content); return; }
+            Bundle args = scope(post.courseId, null, null);
+            args.putString("documentId", saved.documentId);
+            args.putString("updatePostId", post.id);
+            args.putInt("expectedRevision", post.revision);
+            go(R.id.community, args);
+        }, this::showError);
+    }
+
+    private void confirmWithdraw(Publication.Post post) {
+        new MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.withdraw).setMessage(R.string.withdraw_shared_notice)
+                .setNegativeButton(R.string.cancel, null).setPositiveButton(R.string.withdraw, (dialog, action) -> {
+                    Publication.Post copy = Publication.GSON.fromJson(Publication.GSON.toJson(post), Publication.Post.class);
+                    copy.publicationStatus = "withdrawn";
+                    copy.revision++;
+                    Publication.Request request = new Publication.Request();
+                    request.postId = post.id;
+                    request.expectedRevision = post.revision;
+                    request.snapshot = Publication.GSON.toJson(copy);
+                    persistAndSend(request);
+                }).show();
     }
 
     private void remixSource(Publication.Post post, boolean link) {
@@ -242,18 +385,21 @@ public final class CommunityFragment extends AuthenticatedFragment {
         private final PostCommentRepository repository = new PostCommentRepository(app().community(), app().session());
         private final LinearLayout composer = column();
         private final LinearLayout list = column();
-        private final Map<String, LinearLayout> replyLists = new HashMap<>();
+        private record Replies(LinearLayout list, com.google.android.material.button.MaterialButton toggle) {}
+        private final Map<String, Replies> replyLists = new HashMap<>();
         private String showRepliesFor;
         private int generation;
+        private ImageButton writeComment;
 
         PostComments(Publication.Post post) { this.post = post; }
 
         private boolean active() { return comments == this && binding != null && app().session().current(account); }
 
         void show() {
-            section(R.string.post_comments);
+            LinearLayout header = actionRow(R.string.post_comments);
+            writeComment = toolIcon(R.drawable.ic_learning_edit, R.string.post_comment_add, () -> openComposer(null));
+            header.addView(writeComment);
             content.addView(composer);
-            button(R.string.post_comment_refresh, this::refresh);
             content.addView(list);
             CommentSubmission result = commentDraft.result.getValue();
             if (result != null) onSubmission(result);
@@ -267,7 +413,7 @@ public final class CommunityFragment extends AuthenticatedFragment {
             commentDraft.result.setValue(null);
             showComposer(false);
             if (result.confirmed() && replyLists.containsKey(result.parentId())) {
-                refreshReplies(result.parentId(), replyLists.get(result.parentId()));
+                setRepliesVisible(result.parentId(), replyLists.get(result.parentId()), true);
             } else if (result.confirmed() || list.getChildCount() == 0) {
                 showRepliesFor = result.confirmed() ? result.parentId() : null;
                 refresh();
@@ -293,9 +439,15 @@ public final class CommunityFragment extends AuthenticatedFragment {
             load(list, null, null);
         }
 
-        private void refreshReplies(String parentId, LinearLayout replies) {
-            replies.removeAllViews();
-            load(replies, parentId, null);
+        private void setRepliesVisible(String parentId, Replies replies, boolean visible) {
+            LinearLayout list = replies.list();
+            list.setVisibility(visible ? View.VISIBLE : View.GONE);
+            replies.toggle().setText(visible ? R.string.hide_replies_short : R.string.post_replies_show);
+            setExpanded(replies.toggle(), visible);
+            if (visible) {
+                list.removeAllViews();
+                load(list, parentId, null);
+            }
         }
 
         private void load(LinearLayout target, String parentId, DocumentSnapshot cursor) {
@@ -343,27 +495,39 @@ public final class CommunityFragment extends AuthenticatedFragment {
         }
 
         private void showEntry(Entry entry, String parentId) {
-            caption(entry.authorName());
+            LinearLayout tools = new LinearLayout(requireContext());
+            tools.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            content.addView(tools);
+            TextView name = new TextView(requireContext());
+            name.setText(entry.authorName());
+            name.setTextColor(requireContext().getColor(R.color.course_info_title));
+            name.setTypeface(null, android.graphics.Typeface.BOLD);
+            tools.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
+            menuIcon(tools, R.string.comment_actions, menu -> {
+                if (account.uid().equals(entry.authorUid())) menuAction(menu, R.string.withdraw, () -> withdraw(entry, parentId));
+                else menuAction(menu, R.string.post_comment_report, () -> report(entry, parentId));
+            });
             text(entry.body(), 16);
             if (parentId == null) {
-                actions(new int[]{R.string.post_comment_reply, R.string.post_replies_show},
-                        () -> openComposer(entry), () -> {
-                            LinearLayout replies = replyLists.get(entry.id());
-                            refreshReplies(entry.id(), replies);
-                        });
-            }
-            if (account.uid().equals(entry.authorUid())) {
-                button(R.string.withdraw, () -> withdraw(entry, parentId));
-            } else {
-                button(R.string.post_comment_report, () -> report(entry, parentId));
-            }
-            if (parentId == null) {
-                LinearLayout replies = column();
-                content.addView(replies);
+                LinearLayout actions = new LinearLayout(requireContext());
+                if (getResources().getConfiguration().screenWidthDp < 360
+                        || getResources().getConfiguration().fontScale > 1.2f) actions.setOrientation(LinearLayout.VERTICAL);
+                content.addView(actions);
+                actions.addView(textAction(R.string.post_comment_reply, () -> openComposer(entry)));
+                var repliesButton = textAction(R.string.post_replies_show, () -> {});
+                setExpanded(repliesButton, false);
+                repliesButton.setIconGravity(com.google.android.material.button.MaterialButton.ICON_GRAVITY_END);
+                actions.addView(repliesButton);
+                LinearLayout replyList = column();
+                replyList.setVisibility(View.GONE);
+                content.addView(replyList);
+                Replies replies = new Replies(replyList, repliesButton);
                 replyLists.put(entry.id(), replies);
+                repliesButton.setOnClickListener(view ->
+                        setRepliesVisible(entry.id(), replies, replyList.getVisibility() != View.VISIBLE));
                 if (entry.id().equals(showRepliesFor)) {
                     showRepliesFor = null;
-                    refreshReplies(entry.id(), replies);
+                    setRepliesVisible(entry.id(), replies, true);
                 }
             }
         }
@@ -384,11 +548,10 @@ public final class CommunityFragment extends AuthenticatedFragment {
         private void showComposer(boolean focus) {
             var state = commentDraft.state;
             composer.removeAllViews();
+            boolean open = Boolean.TRUE.equals(state.get("open"));
+            writeComment.setVisibility(open ? View.INVISIBLE : View.VISIBLE);
+            if (!open) return;
             in(composer, () -> {
-                if (!Boolean.TRUE.equals(state.get("open"))) {
-                    button(R.string.post_comment_add, () -> openComposer(null));
-                    return;
-                }
                 boolean replying = state.get("parentId") != null;
                 if (replying) caption(getString(R.string.post_comment_reply_to, state.<String>get("parentName")));
                 label(R.string.post_comment_public);
@@ -452,7 +615,8 @@ public final class CommunityFragment extends AuthenticatedFragment {
                             if (!active()) return;
                             if (!task.isSuccessful()) message(loadError(task.getException()));
                             else if (parentId == null) refresh();
-                            else if (replyLists.containsKey(parentId)) refreshReplies(parentId, replyLists.get(parentId));
+                            else if (replyLists.containsKey(parentId))
+                                setRepliesVisible(parentId, replyLists.get(parentId), true);
                         });
                     }).show();
         }
@@ -472,17 +636,114 @@ public final class CommunityFragment extends AuthenticatedFragment {
         }
     }
 
-    private void choosePublication(){
-        app().local().run(token,db->{for(LocalRecord row:db.dao().records("publication")){Publication.Request r=Publication.GSON.fromJson(row.payload,Publication.Request.class);if(Objects.equals(arg("documentId"),r.documentId)&&!"confirmed".equals(r.status)&&!"failed".equals(r.status)&&r.expectedRevision==getArguments().getInt("expectedRevision",0))return r;}return null;},pending->{if(!alive())return;if(pending!=null)preview(pending);else selectPublication();},this::showError);
+    private void choosePublication() {
+        String draftId = arg("publicationDraftId");
+        String requestedId = draftId != null ? draftId : arg("updatePostId");
+        String documentId = arg("documentId");
+        int expectedRevision = requireArguments().getInt("expectedRevision", 0);
+        app().local().run(token, db -> {
+            for (LocalRecord row : db.dao().records("publication")) {
+                var request = Publication.GSON.fromJson(row.payload, Publication.Request.class);
+                if (Objects.equals(documentId, request.documentId)
+                        && (requestedId == null || requestedId.equals(request.postId))
+                        && request.expectedRevision == expectedRevision
+                        && !"confirmed".equals(request.status) && !"failed".equals(request.status)) {
+                    return request;
+                }
+            }
+            return null;
+        }, request -> {
+            if (!alive()) return;
+            if (request != null) preview(request);
+            else if (draftId != null) label(R.string.missing_content);
+            else selectPublication(null);
+        }, this::showError);
     }
-    private void selectPublication(){
-        app().local().run(token,db->db.dao().document(arg("documentId")),row->{if(!alive())return;clear();if(row==null){label(R.string.missing_content);return;}PersonalDocument d=app().local().gson.fromJson(row.payload,PersonalDocument.class);heading(getString(R.string.preview));label(R.string.publication_scope);
-            CheckBox overall=new CheckBox(requireContext());overall.setText(R.string.include_overall);overall.setChecked(true);content.addView(overall);Set<String> selected=new HashSet<>();for(PersonalDocument.Node n:d.nodes){CheckBox check=new CheckBox(requireContext());check.setText(n.title);check.setChecked(true);selected.add(n.id);check.setOnCheckedChangeListener((v,value)->{if(value)selected.add(n.id);else selected.remove(n.id);});content.addView(check);}
-            Spinner type=new Spinner(requireContext());type.setAdapter(new ArrayAdapter<>(requireContext(),android.R.layout.simple_spinner_dropdown_item,new String[]{getString(R.string.category_path),getString(R.string.category_explanation),getString(R.string.category_pitfall),getString(R.string.category_resource)}));content.addView(type);
-            button(R.string.preview,()->{try{List<String> lectures=d.linkedNodeIds.stream().map(data::node).filter(Objects::nonNull).map(n->n.lectureId).distinct().collect(Collectors.toList());String id=arg("updatePostId");Publication.Request request=new Publication.Request();request.postId=id==null?UUID.randomUUID().toString():id;request.documentId=d.id;request.expectedRevision=getArguments().getInt("expectedRevision",0);request.snapshot=Publication.snapshot(d,selected,overall.isChecked(),app().session().displayName(),CATEGORIES[type.getSelectedItemPosition()],data.course.datasetKind,lectures,request.postId,request.expectedRevision);app().local().record(token,"publication",request.postId,request,()->{if(alive())preview(request);},this::showError);}catch(Exception e){showError(e);}});
-        },this::showError);
+
+    private void selectPublication(Publication.Request draft) {
+        String documentId = arg("documentId");
+        String updateId = arg("updatePostId");
+        int expectedRevision = draft == null ? requireArguments().getInt("expectedRevision", 0)
+                : draft.expectedRevision;
+        var previous = draft == null ? null : Publication.GSON.fromJson(draft.snapshot, Publication.Post.class);
+        app().local().run(token, db -> db.dao().document(documentId), row -> {
+            if (!alive()) return;
+            clear();
+            if (row == null) { label(R.string.missing_content); return; }
+            var document = app().local().gson.fromJson(row.payload, PersonalDocument.class);
+            heading(getString(R.string.preview));
+            label(R.string.publication_scope);
+
+            var overall = new CheckBox(requireContext());
+            overall.setText(R.string.include_overall);
+            overall.setChecked(previous == null || !previous.payload.overallExplanation.isEmpty());
+            content.addView(overall);
+            Set<String> selected = new HashSet<>();
+            if (previous == null) document.nodes.forEach(node -> selected.add(node.id));
+            else previous.payload.nodes.forEach(node -> selected.add(node.id));
+            for (PersonalDocument.Node node : document.nodes) {
+                var check = new CheckBox(requireContext());
+                check.setText(node.title);
+                check.setChecked(selected.contains(node.id));
+                check.setOnCheckedChangeListener((view, checked) -> {
+                    if (checked) selected.add(node.id);
+                    else selected.remove(node.id);
+                });
+                content.addView(check);
+            }
+
+            var category = new Spinner(requireContext());
+            category.setAdapter(new ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_dropdown_item,
+                    new String[]{getString(R.string.category_path), getString(R.string.category_explanation),
+                            getString(R.string.category_pitfall), getString(R.string.category_resource)}));
+            if (previous != null) category.setSelection(Arrays.asList(CATEGORIES).indexOf(previous.category));
+            content.addView(category);
+            var prepare = button(R.string.preview, () -> {});
+            prepare.setOnClickListener(view -> {
+                prepare.setEnabled(false);
+                try {
+                    var request = new Publication.Request();
+                    request.documentId = document.id;
+                    request.expectedRevision = expectedRevision;
+                    request.postId = draft != null ? draft.postId
+                            : updateId != null ? updateId : UUID.randomUUID().toString();
+                    var lectures = document.linkedNodeIds.stream().map(data::node).filter(Objects::nonNull)
+                            .map(node -> node.lectureId).distinct().toList();
+                    request.snapshot = Publication.snapshot(document, selected, overall.isChecked(),
+                            app().session().displayName(), CATEGORIES[category.getSelectedItemPosition()],
+                            data.course.datasetKind, lectures, request.postId, expectedRevision);
+                    app().local().record(token, "publication", request.postId, request, () -> {
+                        if (alive()) preview(request);
+                    }, error -> {
+                        if (!alive()) return;
+                        prepare.setEnabled(true);
+                        showError(error);
+                    });
+                } catch (IllegalArgumentException error) {
+                    prepare.setEnabled(true);
+                    showError(error);
+                }
+            });
+        }, this::showError);
     }
-    private void preview(Publication.Request request){clear();Publication.Post p=Publication.GSON.fromJson(request.snapshot,Publication.Post.class);heading(p.title);label(R.string.public_notice);remixSource(p, false);if(!p.payload.overallExplanation.isBlank())card(()->{section(R.string.overall);text(p.payload.overallExplanation,16);});for(Publication.PublicNode n:p.payload.nodes)card(()->{heading(n.title);text(n.explanation,16);for(String example:n.examples){divider();caption(getString(R.string.examples));text(example,15);}for(String link:n.links)caption(link);});for(Publication.PublicEdge e:p.payload.edges)card(()->{String from=p.payload.nodes.stream().filter(n->n.id.equals(e.fromNodeId)).findFirst().orElseThrow().title,to=p.payload.nodes.stream().filter(n->n.id.equals(e.toNodeId)).findFirst().orElseThrow().title;text(from+" → "+to,16);text(e.reason,15);});if("prepared".equals(request.status)){button(R.string.publish,()->persistAndSend(request));button(R.string.cancel,()->app().local().run(token,db->{db.dao().deleteRecord("publication",request.postId);return true;},v->{if(alive())selectPublication();},this::showError));}else{label(R.string.publication_pending);button(R.string.refresh,()->recheck(request));}}
+
+    private void preview(Publication.Request request) {
+        clear();
+        Publication.Post post = Publication.GSON.fromJson(request.snapshot, Publication.Post.class);
+        heading(post.title);
+        label(R.string.public_notice);
+        remixSource(post, false);
+        renderPostContent(post, false);
+        if ("prepared".equals(request.status)) {
+            button(R.string.publish, () -> persistAndSend(request));
+            button(R.string.edit_publication_selection, () -> {
+                if (!sending && "prepared".equals(request.status)) selectPublication(request);
+            });
+        } else {
+            label(R.string.publication_pending);
+            button(R.string.refresh, () -> recheck(request));
+        }
+    }
     private void persistAndSend(Publication.Request request){if(sending)return;if(!app().community().online()){message(R.string.offline);return;}sending=true;request.status="sending";
         app().local().run(token,db->{if(request.documentId==null){LocalRecord old=db.dao().record("publication",request.postId);if(old!=null)request.documentId=Publication.GSON.fromJson(old.payload,Publication.Request.class).documentId;}db.dao().putRecord(new LocalRecord("publication",request.postId,Publication.GSON.toJson(request)));return true;},v->{if(!alive())return;label(R.string.publication_pending);Runnable timeout=()->{if(sending&&alive()){request.status="unknown";saveRequest(request);label(R.string.publication_pending);button(R.string.refresh,()->recheck(request));}};handler.postDelayed(timeout,15000);
             app().community().publish(token,request,state->{sending=false;handler.removeCallbacks(timeout);confirmPublication(request);},e->{sending=false;handler.removeCallbacks(timeout);request.status=e instanceof FirebaseFirestoreException f&&(f.getCode()==FirebaseFirestoreException.Code.PERMISSION_DENIED||f.getCode()==FirebaseFirestoreException.Code.ABORTED)?"failed":"unknown";saveRequest(request);if(alive()){showError(e);button(R.string.retry,()->recheck(request));}});
@@ -494,6 +755,13 @@ public final class CommunityFragment extends AuthenticatedFragment {
         request.status = "confirmed";
         saveRequest(request);
         if (!alive()) return;
+        clear();
+        if (listing) {
+            renderAccount();
+            message(R.string.publication_confirmed);
+            return;
+        }
+        comments = null;
         label(R.string.publication_confirmed);
         var post = Publication.GSON.fromJson(request.snapshot, Publication.Post.class);
         if ("published".equals(post.publicationStatus) && "visible".equals(post.moderationStatus)) {
@@ -504,7 +772,29 @@ public final class CommunityFragment extends AuthenticatedFragment {
             });
         }
     }
-    private void pendingRequests(){app().local().run(token,db->db.dao().records("publication"),records->{if(!alive())return;for(LocalRecord record:records){Publication.Request r=Publication.GSON.fromJson(record.payload,Publication.Request.class);if(!"confirmed".equals(r.status))button(getString(R.string.publication_pending)+"\n"+r.postId,()->recheck(r));}},this::showError);}
+    private void pendingRequests() {
+        var currentList = posts;
+        app().local().run(token, db -> db.dao().records("publication"), records -> {
+            if (!alive() || posts != currentList) return;
+            for (LocalRecord record : records) {
+                var draft = Publication.GSON.fromJson(record.payload, Publication.Request.class);
+                if ("confirmed".equals(draft.status)) continue;
+                var snapshot = Publication.GSON.fromJson(draft.snapshot, Publication.Post.class);
+                if (data != null && !data.course.id.equals(snapshot.courseId)) continue;
+                if ("prepared".equals(draft.status)) {
+                    button(getString(R.string.review_unpublished_note, snapshot.title), () -> {
+                        Bundle args = scope(snapshot.courseId, null, null);
+                        args.putString("documentId", draft.documentId);
+                        args.putString("publicationDraftId", draft.postId);
+                        args.putInt("expectedRevision", draft.expectedRevision);
+                        go(R.id.community, args);
+                    });
+                } else {
+                    button(getString(R.string.recheck_submitted_note, snapshot.title), () -> recheck(draft));
+                }
+            }
+        }, this::showError);
+    }
     private void showError(Throwable e){if(!alive())return;if(e instanceof FirebaseFirestoreException f&&f.getCode()==FirebaseFirestoreException.Code.PERMISSION_DENIED)label(R.string.permission_denied);else if(e instanceof FirebaseFirestoreException f&&f.getCode()==FirebaseFirestoreException.Code.ABORTED)label(R.string.revision_conflict);else if(!app().community().online())label(R.string.offline);else error(e);}
     @Override public void onDestroyView(){handler.removeCallbacksAndMessages(null);loading=false;cursor=null;more=null;failure=null;listing=false;posts=null;pull=null;comments=null;listGeneration++;super.onDestroyView();}
 }

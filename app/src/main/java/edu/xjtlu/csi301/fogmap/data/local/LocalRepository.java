@@ -5,6 +5,7 @@ import android.os.*;
 import androidx.room.Room;
 import com.google.gson.Gson;
 import edu.xjtlu.csi301.fogmap.data.model.PersonalDocument;
+import edu.xjtlu.csi301.fogmap.data.model.ScheduleData.LearningState;
 import edu.xjtlu.csi301.fogmap.data.remote.AccountSession;
 import edu.xjtlu.csi301.fogmap.logic.graph.DocumentRules;
 import java.nio.charset.StandardCharsets;
@@ -32,6 +33,27 @@ public final class LocalRepository {
     public void draft(AccountSession.Token t,PersonalDocument buffer,Consumer<Boolean> done,Consumer<Throwable> failed){PersonalDocument copy=DocumentRules.clone(buffer);run(t,db->{if(!t.uid().equals(copy.ownerUid))throw new SecurityException("Wrong draft owner");DraftEntity draft=new DraftEntity();draft.documentId=copy.id;draft.ownerUid=t.uid();draft.courseId=copy.courseId;draft.baseRevision=copy.revision;draft.payload=gson.toJson(copy);draft.updatedAt=System.currentTimeMillis();db.dao().putDraft(draft);return true;},done,failed);}
     public void record(AccountSession.Token t,String kind,String id,Object value){String json=gson.toJson(value);run(t,db->{db.dao().putRecord(new LocalRecord(kind,id,json));return true;},v->{},e->{});}
     public void record(AccountSession.Token t,String kind,String id,Object value,Runnable done,Consumer<Throwable> failed){String json=gson.toJson(value);run(t,db->{db.dao().putRecord(new LocalRecord(kind,id,json));return true;},v->done.run(),failed);}
+    public void clearLearningMarks(AccountSession.Token token, Runnable done, Consumer<Throwable> failed) {
+        run(token, db -> {
+            db.runInTransaction(() -> {
+                var dao = db.dao();
+                for (LocalRecord row : dao.records("learningState")) {
+                    LearningState state = gson.fromJson(row.payload, LearningState.class);
+                    if (state == null || state.annotation == null || state.annotation.isBlank()) {
+                        dao.deleteRecord(row.kind, row.id);
+                    } else {
+                        state.bookmarked = false;
+                        state.status = "none";
+                        row.payload = gson.toJson(state);
+                        dao.putRecord(row);
+                    }
+                }
+                dao.clearKind("bookmark");
+            });
+            return true;
+        }, ignored -> done.run(), failed);
+    }
+
     public android.content.SharedPreferences preferences(AccountSession.Token token){return context.getSharedPreferences("preferences-"+accountDigest(token.uid()),0);}
     public void statistics(AccountSession.Token token,String id,long foregroundMillis,boolean visit){
         if(token==null||token.uid()==null||!preferences(token).getBoolean("stats",false))return;
