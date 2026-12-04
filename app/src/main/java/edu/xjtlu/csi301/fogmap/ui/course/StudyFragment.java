@@ -78,9 +78,15 @@ public final class StudyFragment extends ScreenFragment {
         String title = node != null ? node.title : lecture != null
                 ? getString(R.string.lecture_format, lecture.numberLabel(), lecture.title)
                 : data.course.name;
-        var titleCard = featureHeader(title, 0, warmCourseAccent(data));
+        var titleCard = node == null ? featureHeader(title, 0, warmCourseAccent(data)) : null;
+        if (node != null) {
+            TextView context = caption(getString(R.string.study_course_and_lecture, data.course.code,
+                    data.lecture(node.lectureId).numberLabel()));
+            context.setTextIsSelectable(false);
+            heading(title);
+        }
         if (demo) caption(getString(R.string.demo));
-        if (lecture != null && node == null) {
+        if (lecture != null && node == null && titleCard != null) {
             titleCard.setClickable(true);
             titleCard.setFocusable(true);
             titleCard.setContentDescription(getString(R.string.lecture_picker_label, title));
@@ -228,12 +234,7 @@ public final class StudyFragment extends ScreenFragment {
         conceptGraph.setId(R.id.concept_map);
         overview.render(conceptGraph);
         LinearLayout header = graphHeader(R.string.course_knowledge_map);
-        header.addView(toolIcon(R.drawable.ic_learning_list, R.string.browse_concepts, () -> {
-            List<CourseData.Node> nodes = overview.nodes();
-            GraphItemPicker.show(requireContext(), R.string.browse_concepts,
-                    nodes.stream().map(n -> n.title).toArray(String[]::new),
-                    index -> openNode(nodes.get(index).id));
-        }));
+        addGraphList(header, conceptGraph, R.string.browse_concepts, this::openNode);
         header.addView(toolIcon(R.drawable.ic_learning_fullscreen, R.string.fullscreen_concept_map, () -> {
             Bundle args = scope(data.course.id, null, null);
             args.putBoolean("conceptOverview", true);
@@ -241,9 +242,12 @@ public final class StudyFragment extends ScreenFragment {
             args.putString("resultKey", conceptResultKey());
             go(R.id.fullscreen_graph_page, args);
         }));
-        toolsMenu(header, R.string.map_actions, Map.of(R.string.graph_legend, this::showLegend));
+        Map<Integer, Runnable> tools = new LinkedHashMap<>();
+        tools.put(R.string.fit_full_map, conceptGraph::animateFocus);
+        tools.put(R.string.graph_legend, this::showLegend);
+        toolsMenu(header, R.string.map_actions, tools);
         attachGraph(conceptGraph, 240, "conceptViewport");
-        exploreGraph(conceptGraph, this::openNode);
+        graphSelection(conceptGraph, this::openNode);
         GraphExploration.connectConcepts(conceptGraph, data);
     }
 
@@ -256,12 +260,13 @@ public final class StudyFragment extends ScreenFragment {
         header.addView(toolIcon(R.drawable.ic_learning_list, R.string.lectures, this::browseLectures));
         header.addView(toolIcon(R.drawable.ic_learning_fullscreen, R.string.fullscreen_graph, () -> fullscreen(graph)));
         Map<Integer, Runnable> tools = new LinkedHashMap<>();
+        tools.put(R.string.fit_full_map, graph::animateFocus);
         if (lectures.hasConnections()) tools.put(R.string.lecture_connections, lectures::browseConnections);
         tools.put(R.string.graph_legend, this::showLegend);
         toolsMenu(header, R.string.map_actions, tools);
         int screenHeight = getResources().getConfiguration().screenHeightDp;
         attachGraph(graph, Math.min(400, Math.max(260, screenHeight - 180)), "viewport");
-        exploreGraph(graph, id -> go(R.id.study, scope(data.course.id, id, null)));
+        graphSelection(graph, id -> go(R.id.study, scope(data.course.id, id, null)));
     }
 
     private LinearLayout graphHeader(int title) {
@@ -290,10 +295,7 @@ public final class StudyFragment extends ScreenFragment {
     }
 
     private void showLegend() {
-        new MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.graph_legend)
-                .setMessage(String.join("\n\n", getString(R.string.graph_gestures), getString(R.string.solid_arrow),
-                        getString(R.string.dashed_line), getString(R.string.dash_dot_arrow)))
-                .setPositiveButton(R.string.close, null).show();
+        GraphExploration.showLegend(requireContext());
     }
 
     private void searchBox(CourseData.Lecture lecture) {
@@ -501,30 +503,19 @@ public final class StudyFragment extends ScreenFragment {
     private Row nodeRow(CourseData.Node n){CourseData.Lecture l=data.lecture(n.lectureId);return new Row(n.title,n.summary,getString(R.string.lecture_format,l.numberLabel(),l.title),()->openNode(n.id));}
     private void openNode(String id){CourseData.Node n=data.node(id);if(n!=null&&!id.equals(arg("nodeId")))go(R.id.study,scope(data.course.id,n.lectureId,n.id));}
     private void renderNode(CourseData.Node node) {
-        caption(getString(R.string.lecture_number_only, data.lecture(node.lectureId).numberLabel())).setTextIsSelectable(false);
-        card(() -> {
-            section(R.string.explanation);
-            text(node.explanation, 16);
-            button(R.string.view_source, () -> chooseSources(node.sources)).setIconResource(R.drawable.ic_learning_document);
-            if (!node.examples.isEmpty()) {
-                divider();
-                section(R.string.examples);
-                for (String example : node.examples) text(example, 15);
-            }
-        });
+        text(node.explanation, 16);
+        button(R.string.view_source, () -> chooseSources(node.sources))
+                .setIconResource(R.drawable.ic_learning_document);
         button(R.string.private_annotation, () -> {
             if (account == null || account.uid() == null) { go(R.id.auth, null); return; }
             edu.xjtlu.csi301.fogmap.ui.personal.ConceptNoteDialog.show(
                     getChildFragmentManager(), account.uid(), data, node);
         }).setIconResource(R.drawable.ic_duo_notebook);
-        LinearLayout shortcuts = new LinearLayout(requireContext());
-        shortcuts.setBaselineAligned(false);
-        if (getResources().getConfiguration().fontScale > 1.2f) shortcuts.setOrientation(LinearLayout.VERTICAL);
-        content.addView(shortcuts);
-        conceptShortcut(shortcuts, R.string.concept_notes_short, R.string.notes_for_concept,
-                R.drawable.ic_duo_notebook, () -> go(R.id.personal, scope(data.course.id, node.lectureId, node.id)));
-        conceptShortcut(shortcuts, R.string.community, R.string.posts_for_concept,
-                R.drawable.ic_duo_chats_circle, () -> go(R.id.community, scope(data.course.id, node.lectureId, node.id)));
+        if (!node.examples.isEmpty()) {
+            disclosure(R.string.examples, () -> {
+                for (String example : node.examples) text(example, 15);
+            });
+        }
 
         Set<String> neighbourhood = GraphRules.neighbours(node.id, links(), model.depth());
         List<CourseData.Node> nodes = data.nodes.stream().filter(item -> neighbourhood.contains(item.id)).collect(Collectors.toList());
@@ -534,20 +525,10 @@ public final class StudyFragment extends ScreenFragment {
             if (edge.fromNodeId.equals(node.id) || edge.toNodeId.equals(node.id)) relation(node, edge);
         }
         disclosure(R.string.directory, () -> rows(nodes.stream().map(this::nodeRow).collect(Collectors.toList())));
-    }
-
-    private void conceptShortcut(LinearLayout row, int label, int description, int icon, Runnable action) {
-        var button = new com.google.android.material.button.MaterialButton(requireContext(), null,
-                com.google.android.material.R.attr.materialButtonOutlinedStyle);
-        button.setText(label);
-        button.setAllCaps(false);
-        button.setMinHeight(dp(48));
-        button.setIconResource(icon);
-        button.setContentDescription(getString(description));
-        button.setOnClickListener(v -> action.run());
-        var params = new LinearLayout.LayoutParams(-2, -2);
-        params.setMarginEnd(dp(8));
-        row.addView(button, params);
+        disclosure(R.string.related_study_actions, () -> {
+            button(R.string.concept_notes_short, () -> go(R.id.personal, scope(data.course.id, node.lectureId, node.id)));
+            button(R.string.community, () -> go(R.id.community, scope(data.course.id, node.lectureId, node.id)));
+        });
     }
 
     private void relation(CourseData.Node node, CourseData.Edge edge) {
@@ -699,8 +680,10 @@ public final class StudyFragment extends ScreenFragment {
         graph=new GraphView(requireContext());
         graph.setGraph(items,links,false);
         LinearLayout header = graphHeader(R.string.concept_graph_heading);
+        addGraphList(header, graph, R.string.browse_concepts, action);
         header.addView(toolIcon(R.drawable.ic_learning_fullscreen, R.string.fullscreen_graph, () -> fullscreen(graph)));
         Map<Integer, Runnable> actions = new LinkedHashMap<>();
+        actions.put(R.string.fit_full_map, graph::animateFocus);
         if (arg("nodeId") != null) {
             actions.put(R.string.expand, () -> changeDepth(model.depth() + 1));
             if (model.depth() > 1) actions.put(R.string.collapse, () -> changeDepth(1));
@@ -708,13 +691,8 @@ public final class StudyFragment extends ScreenFragment {
         actions.put(R.string.graph_legend, this::showLegend);
         toolsMenu(header, R.string.map_actions, actions);
         attachGraph(graph,arg("nodeId")==null?280:220,"viewport");
-        exploreGraph(graph, action);
+        graphSelection(graph, action);
         GraphExploration.connectConcepts(graph, data);
-    }
-    private void exploreGraph(GraphView current, java.util.function.Consumer<String> action) {
-        var focused = button("", () -> {});
-        focused.setVisibility(View.GONE);
-        GraphExploration.configure(current, focused, action, true);
     }
     private void attachGraph(GraphView current,int height,String viewportKey){
         content.addView(current,new LinearLayout.LayoutParams(-1,dp(height)));

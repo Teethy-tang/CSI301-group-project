@@ -154,6 +154,9 @@ public class EmulatorAccountTest {
             awaitText(noteTitle);
             onView(withText(noteTitle)).perform(scrollTo(), click());
             awaitMatch(allOf(withContentDescription(R.string.bookmark), isEnabled()));
+            if ("true".equals(InstrumentationRegistry.getArguments().getString("captureDesign"))) {
+                VerificationScreenshot.save("community-post");
+            }
             onView(withContentDescription(R.string.bookmark)).perform(scrollTo(), click());
             awaitMatch(withContentDescription(R.string.remove_bookmark));
 
@@ -185,6 +188,7 @@ public class EmulatorAccountTest {
                     androidx.test.espresso.assertion.ViewAssertions.matches(withText(noteTitle)));
             onView(withHint(R.string.node_title)).inRoot(isDialog()).perform(replaceText("TTL"));
             onView(withText(R.string.save)).inRoot(isDialog()).perform(click());
+            onView(withText(R.string.map_details)).perform(scrollTo(), click());
             onView(withHint(R.string.title)).perform(scrollTo(), replaceText(mapTitle));
             shareOpenMap();
 
@@ -244,6 +248,10 @@ public class EmulatorAccountTest {
             awaitText(app.getString(R.string.private_annotation));
             onView(withText(R.string.private_annotation)).perform(scrollTo(), click());
             waitForInDialog(allOf(withId(R.id.concept_note_input), isEnabled()));
+            onView(withId(R.id.concept_note_input)).inRoot(isDialog()).perform(click());
+            if ("true".equals(InstrumentationRegistry.getArguments().getString("captureDesign"))) {
+                VerificationScreenshot.save("private-note-keyboard");
+            }
             onView(withId(R.id.concept_note_input)).inRoot(isDialog()).perform(replaceText(note), closeSoftKeyboard());
             onView(withText(R.string.save)).inRoot(isDialog()).perform(click());
             awaitMatch(allOf(withId(R.id.study_bookmark), withContentDescription(R.string.remove_bookmark)));

@@ -1,6 +1,5 @@
 package edu.xjtlu.csi301.fogmap;
 
-import android.graphics.Bitmap;
 import android.view.*;
 import android.widget.TextView;
 import androidx.test.core.app.ActivityScenario;
@@ -17,14 +16,16 @@ import static androidx.test.espresso.matcher.ViewMatchers.*;
 import static androidx.test.espresso.assertion.ViewAssertions.*;
 import static org.hamcrest.Matchers.*;
 import edu.xjtlu.csi301.fogmap.ui.MainActivity;
-import java.io.*;
 import java.util.concurrent.*;
 
 @RunWith(AndroidJUnit4.class)
 public class LearningFlowTest {
     private void awaitText(String text){onView(isRoot()).perform(new ViewAction(){public Matcher<View> getConstraints(){return isRoot();}public String getDescription(){return "wait for rendered text: "+text;}public void perform(UiController c,View root){long end=android.os.SystemClock.uptimeMillis()+15000;while(android.os.SystemClock.uptimeMillis()<end){if(hasText(root,text))return;c.loopMainThreadForAtLeast(50);}throw new AssertionError("Timed out: "+text);}});}
     private static boolean hasText(View v,String text){if(v instanceof TextView t&&t.getText().toString().contains(text))return true;if(v instanceof ViewGroup group)for(int i=0;i<group.getChildCount();i++)if(hasText(group.getChildAt(i),text))return true;return false;}
-    private void shot(String name)throws Exception{var inst=InstrumentationRegistry.getInstrumentation();Bitmap image=inst.getUiAutomation().takeScreenshot();File dir=new File(inst.getTargetContext().getExternalFilesDir(null),"verification");dir.mkdirs();try(OutputStream out=new FileOutputStream(new File(dir,name+"-api"+android.os.Build.VERSION.SDK_INT+".png"))){image.compress(Bitmap.CompressFormat.PNG,100,out);}image.recycle();}
+    private void shot(String name) throws Exception {
+        VerificationScreenshot.save(name + "-api" + android.os.Build.VERSION.SDK_INT);
+    }
+
     @Test public void guestCourseSearchNodePdfAndBackSurviveRecreation()throws Exception{
         try(ActivityScenario<MainActivity> activity=ActivityScenario.launch(MainActivity.class)){
             FogMapApp app=(FogMapApp)InstrumentationRegistry.getInstrumentation().getTargetContext().getApplicationContext();
@@ -122,6 +123,34 @@ public class LearningFlowTest {
             awaitRenderedPage(app.getString(R.string.page_format, source.pageNumber, material.pageCount));
             onView(withId(R.id.pdf_view)).check(matches(isDisplayed()));
             shot("aip304-lstm-pdf");
+        }
+    }
+
+    @Test public void followsLogisticRegressionPrerequisiteToTheExactSlides() throws Exception {
+        try (var activity = ActivityScenario.launch(MainActivity.class)) {
+            awaitText("AIP304");
+            var app = (FogMapApp) InstrumentationRegistry.getInstrumentation()
+                    .getTargetContext().getApplicationContext();
+            var course = app.courses().get("aip304");
+            var logistic = course.node(course.course.courseVersionId + ":logistic");
+            var gradient = course.node(course.course.courseVersionId + ":gradient");
+            onView(withText(course.course.name)).perform(scrollTo(), click());
+            onView(withId(R.id.search_input)).perform(replaceText(logistic.title), closeSoftKeyboard());
+            onView(allOf(withText(logistic.title), withId(R.id.row_title))).perform(scrollTo(), click());
+            awaitText(logistic.explanation);
+            onView(allOf(withText(gradient.title), not(withId(R.id.row_title)))).perform(scrollTo(), click());
+            awaitText(gradient.explanation);
+            var cited = gradient.sources.get(0);
+            org.junit.Assert.assertEquals(32, cited.pageNumber.intValue());
+            var material = course.material(cited.materialId);
+            onView(withText(R.string.view_source)).perform(scrollTo(), click());
+            awaitText(app.getString(R.string.reader_page_indicator, 32, material.pageCount));
+            awaitRenderedPage(app.getString(R.string.page_format, 32, material.pageCount));
+            shot("aip304-gradient-page-32");
+            Espresso.pressBack();
+            awaitText(gradient.explanation);
+            Espresso.pressBack();
+            awaitText(logistic.explanation);
         }
     }
 

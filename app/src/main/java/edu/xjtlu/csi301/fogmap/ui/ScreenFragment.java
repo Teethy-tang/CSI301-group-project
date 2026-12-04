@@ -1,6 +1,8 @@
 package edu.xjtlu.csi301.fogmap.ui;
 
 import android.os.Bundle;
+import edu.xjtlu.csi301.fogmap.ui.graph.GraphExploration;
+import edu.xjtlu.csi301.fogmap.ui.graph.GraphView;
 import android.text.*;
 import android.view.*;
 import android.widget.*;
@@ -27,13 +29,13 @@ public abstract class ScreenFragment extends Fragment {
     protected FogMapApp app(){return application;}
     protected String arg(String key){return getArguments()==null?null:getArguments().getString(key);}
     protected void clear(){content.removeAllViews();}
-    protected TextView text(CharSequence value,int sp){TextView t=new TextView(requireContext());t.setText(value);t.setTextSize(sp);t.setLineSpacing(dp(3),1.12f);t.setTextColor(0xff263449);t.setPadding(0,dp(4),0,dp(8));t.setTextIsSelectable(true);content.addView(t);return t;}
+    protected TextView text(CharSequence value,int sp){TextView t=new TextView(requireContext());t.setText(value);t.setTextSize(sp);t.setLineSpacing(dp(3),1.12f);t.setTextColor(requireContext().getColor(R.color.fogmap_ink));t.setPadding(0,dp(4),0,dp(8));t.setTextIsSelectable(true);content.addView(t);return t;}
     protected TextView heading(CharSequence value){TextView t=text(value,26);t.setTypeface(null,android.graphics.Typeface.BOLD);t.setPadding(0,dp(4),0,dp(10));androidx.core.view.ViewCompat.setAccessibilityHeading(t,true);return t;}
     protected TextView label(int res){return text(getString(res),15);}
     protected TextView section(int res){TextView title=text(getString(res),17);title.setTypeface(null,android.graphics.Typeface.BOLD);title.setPadding(0,dp(12),0,dp(8));androidx.core.view.ViewCompat.setAccessibilityHeading(title,true);return title;}
     protected TextView caption(CharSequence value){TextView t=text(value,13);t.setTextColor(0xff657084);return t;}
-    protected void divider(){View line=new View(requireContext());line.setBackgroundColor(0xffe8e3dc);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,dp(1));lp.setMargins(0,dp(8),0,dp(8));content.addView(line,lp);}
-    protected void card(Runnable render){LinearLayout parent=content;com.google.android.material.card.MaterialCardView card=new com.google.android.material.card.MaterialCardView(requireContext());card.setRadius(getResources().getDimension(R.dimen.fogmap_corner_radius));card.setCardElevation(0);card.setStrokeWidth(dp(1));card.setStrokeColor(0xffe8e3dc);card.setCardBackgroundColor(requireContext().getColor(R.color.fogmap_surface));LinearLayout body=new LinearLayout(requireContext());body.setOrientation(LinearLayout.VERTICAL);body.setPadding(dp(18),dp(12),dp(18),dp(12));card.addView(body);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.setMargins(0,dp(4),0,dp(10));parent.addView(card,lp);content=body;try{render.run();}finally{content=parent;}}
+    protected void divider(){View line=new View(requireContext());line.setBackgroundColor(requireContext().getColor(R.color.fogmap_divider));LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,dp(1));lp.setMargins(0,dp(8),0,dp(8));content.addView(line,lp);}
+    protected void card(Runnable render){LinearLayout parent=content;com.google.android.material.card.MaterialCardView card=new com.google.android.material.card.MaterialCardView(requireContext());card.setRadius(getResources().getDimension(R.dimen.fogmap_corner_radius));card.setCardElevation(0);card.setStrokeWidth(dp(1));card.setStrokeColor(requireContext().getColor(R.color.fogmap_divider));card.setCardBackgroundColor(requireContext().getColor(R.color.fogmap_surface));LinearLayout body=new LinearLayout(requireContext());body.setOrientation(LinearLayout.VERTICAL);body.setPadding(dp(18),dp(12),dp(18),dp(12));card.addView(body);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.setMargins(0,dp(4),0,dp(10));parent.addView(card,lp);content=body;try{render.run();}finally{content=parent;}}
     protected void titleIcon(TextView title,int resource){
         android.graphics.drawable.Drawable icon=androidx.appcompat.content.res.AppCompatResources.getDrawable(requireContext(),resource);
         if(icon==null||!(title.getParent() instanceof LinearLayout))return;
@@ -83,6 +85,10 @@ public abstract class ScreenFragment extends Fragment {
     }
     protected void field(int name,CharSequence value){caption(getString(name));text(value,15);}
     protected void disclosure(int title, Runnable render) {
+        disclosure(title, false, render);
+    }
+
+    protected void disclosure(int title, boolean expanded, Runnable render) {
         LinearLayout parent = content;
         LinearLayout body = new LinearLayout(requireContext());
         body.setOrientation(LinearLayout.VERTICAL);
@@ -95,14 +101,18 @@ public abstract class ScreenFragment extends Fragment {
         parent.addView(body);
         content = body;
         try { render.run(); } finally { content = parent; }
-        body.setVisibility(View.GONE);
+        body.setVisibility(expanded ? View.VISIBLE : View.GONE);
+        setExpanded(toggle, expanded);
     }
 
     protected MaterialButton disclosureHeader(CharSequence title) {
         MaterialButton view = createButton(title, false, () -> {});
+        view.setBackgroundTintList(android.content.res.ColorStateList.valueOf(android.graphics.Color.TRANSPARENT));
+        view.setStrokeWidth(0);
+        view.setTextColor(requireContext().getColor(R.color.fogmap_ink));
         view.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
         view.setIconGravity(MaterialButton.ICON_GRAVITY_END);
-        view.setPadding(dp(12), 0, dp(10), 0);
+        view.setPadding(0, 0, dp(6), 0);
         content.addView(view, new LinearLayout.LayoutParams(-1, -2));
         setExpanded(view, false);
         return view;
@@ -173,6 +183,18 @@ public abstract class ScreenFragment extends Fragment {
         return view;
     }
 
+    protected void addGraphList(LinearLayout row, GraphView graph,
+                                int label, Consumer<String> open) {
+        row.addView(toolIcon(R.drawable.ic_learning_list, label,
+                () -> GraphExploration.browseItems(graph, label, open)));
+    }
+
+    protected void graphSelection(GraphView graph, Consumer<String> open) {
+        var selected = createButton("", true, () -> {});
+        content.addView(selected, new LinearLayout.LayoutParams(-1, -2));
+        GraphExploration.configure(graph, selected, open, true);
+    }
+
     protected LinearLayout actionRow(int title) {
         return actionRow(getString(title), 17);
     }
@@ -237,25 +259,23 @@ public abstract class ScreenFragment extends Fragment {
             row.addView(view, params);
         }
     }
-    protected TextInputEditText input(int hint,String value,boolean multiline){
-        TextInputLayout box = new TextInputLayout(requireContext());
-        box.setHint(getString(hint));
-        box.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);
-        float radius = getResources().getDimension(R.dimen.fogmap_input_corner_radius);
-        box.setBoxCornerRadii(radius, radius, radius, radius);
-        box.setBoxBackgroundColor(0xffffffff);
-        box.setBoxStrokeColor(0xff4568ab);
-        TextInputEditText e=new TextInputEditText(box.getContext());e.setText(value);e.setTextSize(16);e.setMinHeight(dp(56));
-        e.setInputType(multiline?android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE:android.text.InputType.TYPE_CLASS_TEXT);
-        if(multiline){e.setMinLines(3);e.setGravity(Gravity.TOP);}else e.setSingleLine(true);
-        box.addView(e,new LinearLayout.LayoutParams(-1,-2));LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.setMargins(0,dp(4),0,dp(10));content.addView(box,lp);return e;
+    protected TextInputEditText input(int hint, String value, boolean multiline) {
+        return FogMapField.add(content, hint, value, multiline);
     }
+
+    protected LinearLayout dialogForm() {
+        LinearLayout form = new LinearLayout(requireContext());
+        form.setOrientation(LinearLayout.VERTICAL);
+        form.setPadding(dp(24), dp(8), dp(24), dp(8));
+        return form;
+    }
+
     protected void watch(EditText e,Consumer<String> consumer){e.addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence s,int a,int c,int f){}public void onTextChanged(CharSequence s,int a,int b,int c){consumer.accept(s.toString());}public void afterTextChanged(Editable e){}});}
     protected void go(int destination,Bundle args){((MainActivity)requireActivity()).navigate(destination,args);}
     protected void back(){NavHostFragment.findNavController(this).popBackStack();}
     protected Bundle scope(String courseId,String lectureId,String nodeId){Bundle b=new Bundle();b.putString("courseId",courseId);b.putString("lectureId",lectureId);b.putString("nodeId",nodeId);return b;}
     protected void message(int res){Toast.makeText(requireContext(),res,Toast.LENGTH_LONG).show();}
-    protected void error(Throwable e){if(isAdded())text(getString(R.string.operation_error,e.getMessage()),16);}
+    protected void error(Throwable error) { if (isAdded()) label(R.string.try_again); }
     protected int dp(float value){return Math.round(value*getResources().getDisplayMetrics().density);}
     public record Row(String title,String detail,String metadata,Runnable action,String authorUid){public Row(String title,String detail,String metadata,Runnable action){this(title,detail,metadata,action,null);}public Row(String title,String detail,Runnable action){this(title,detail,"",action,null);}}
     protected void bindAuthor(Row row,TextView target){}

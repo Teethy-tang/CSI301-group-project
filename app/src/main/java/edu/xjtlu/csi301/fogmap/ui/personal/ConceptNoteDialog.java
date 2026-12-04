@@ -3,7 +3,9 @@ package edu.xjtlu.csi301.fogmap.ui.personal;
 import android.app.Dialog;
 import android.os.Bundle;
 import android.text.InputFilter;
-import android.widget.EditText;
+import android.view.WindowManager;
+import com.google.android.material.textfield.TextInputEditText;
+import edu.xjtlu.csi301.fogmap.ui.FogMapField;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
@@ -21,7 +23,7 @@ public final class ConceptNoteDialog extends DialogFragment {
     public static final String SAVED = "conceptNoteSaved";
     static final String SHARE = "shareConceptNote";
     private static final int MAX_CHARS = 4000;
-    private EditText input;
+    private TextInputEditText input;
     private boolean loaded;
 
     public static void show(FragmentManager manager, String owner, CourseData course, CourseData.Node node) {
@@ -35,6 +37,7 @@ public final class ConceptNoteDialog extends DialogFragment {
         args.putString("version", course.course.courseVersionId);
         args.putString("concept", node.id);
         args.putString("title", node.title);
+        args.putString("courseCode", course.course.code);
         args.putBoolean("canShare", canShare);
         var dialog = new ConceptNoteDialog();
         dialog.setArguments(args);
@@ -45,24 +48,26 @@ public final class ConceptNoteDialog extends DialogFragment {
         LinearLayout form = new LinearLayout(requireContext());
         form.setOrientation(LinearLayout.VERTICAL);
         int padding = Math.round(24 * getResources().getDisplayMetrics().density);
-        form.setPadding(padding, 0, padding, 0);
+        form.setPadding(padding, 0, padding, padding / 3);
         TextView helper = new TextView(requireContext());
-        helper.setText(R.string.annotation_local);
+        String courseCode = requireArguments().getString("courseCode");
+        helper.setText(courseCode == null ? getText(R.string.private_annotation)
+                : getString(R.string.private_note_context, courseCode));
+        helper.setTextColor(requireContext().getColor(R.color.course_info_title));
         form.addView(helper);
-        input = new EditText(requireContext());
+        input = FogMapField.add(form, R.string.annotation_hint, "", true);
         input.setId(R.id.concept_note_input);
-        input.setHint(R.string.annotation_hint);
-        input.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE);
-        input.setGravity(android.view.Gravity.TOP);
-        input.setMinLines(4);
+        input.setMaxLines(5);
         input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(MAX_CHARS)});
-        form.addView(input, new LinearLayout.LayoutParams(-1, -2));
         var builder = new MaterialAlertDialogBuilder(requireContext()).setTitle(requireArguments().getString("title"))
                 .setView(form).setPositiveButton(R.string.save, null).setNegativeButton(R.string.cancel, null);
         boolean canShare = requireArguments().getBoolean("canShare");
         if (canShare) builder.setNeutralButton(R.string.annotation_share, null);
         var dialog = builder.create();
         dialog.setOnShowListener(view -> {
+            if (dialog.getWindow() != null) {
+                dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+            }
             var save = dialog.getButton(Dialog.BUTTON_POSITIVE);
             var share = canShare ? dialog.getButton(Dialog.BUTTON_NEUTRAL) : null;
             if (share != null) share.setVisibility(android.view.View.GONE);
@@ -87,6 +92,16 @@ public final class ConceptNoteDialog extends DialogFragment {
                 input.setText(state != null && state.containsKey("draft") ? state.getString("draft") : note);
                 input.setEnabled(true);
                 loaded = true;
+                input.requestFocus();
+                input.setSelection(input.length());
+                if (dialog.getWindow() != null) {
+                    input.post(() -> {
+                        if (input != null && dialog.isShowing()) {
+                            androidx.core.view.WindowCompat.getInsetsController(dialog.getWindow(), input)
+                                    .show(androidx.core.view.WindowInsetsCompat.Type.ime());
+                        }
+                    });
+                }
                 save.setEnabled(true);
                 if (share != null && !note.isBlank()) {
                     share.setVisibility(android.view.View.VISIBLE);

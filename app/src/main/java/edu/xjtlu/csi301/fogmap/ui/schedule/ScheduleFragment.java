@@ -13,6 +13,7 @@ import edu.xjtlu.csi301.fogmap.R;
 import edu.xjtlu.csi301.fogmap.data.local.*;
 import edu.xjtlu.csi301.fogmap.data.model.*;
 import edu.xjtlu.csi301.fogmap.ui.ScreenFragment;
+import edu.xjtlu.csi301.fogmap.ui.FogMapField;
 import edu.xjtlu.csi301.fogmap.logic.schedule.ScheduleFilter;
 import edu.xjtlu.csi301.fogmap.logic.schedule.SchedulePresentation;
 import java.time.*;
@@ -161,18 +162,125 @@ public final class ScheduleFragment extends ScreenFragment {
             button(R.string.edit,()->app().local().run(app().session().token(),db->db.dao().record("personalEvent",item.id()),record->{if(binding!=null&&record!=null)editPersonal(app().local().gson.fromJson(record.payload,ScheduleData.PersonalEvent.class));},this::error));
             button(R.string.delete,()->new MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.delete).setMessage(item.title()).setNegativeButton(R.string.cancel,null).setPositiveButton(R.string.delete,(d,w)->app().local().run(app().session().token(),db->{db.dao().deleteRecord("personalEvent",item.id());db.dao().deleteRecord("eventPreference",item.id());return true;},ok->{app().alarms().reconcile();if(binding!=null)back();},this::error)).show());
         } else button(R.string.override_time,()->pickTime(item.time(),value->{item.preference().hasTimeOverride=true;item.preference().overrideStartAt=value;item.preference().conflict=false;savePreference(item);}));
-        if(item.source()!=null){button(R.string.edit_note,()->{EditText field=new EditText(requireContext());field.setHint(R.string.note);field.setText(item.preference().note);new MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.edit_note).setView(field).setNegativeButton(R.string.cancel,null).setPositiveButton(R.string.save,(dialog,which)->{item.preference().note=field.getText().toString();savePreference(item);}).show();});button(R.string.feedback,()->{Bundle b=new Bundle();b.putString("targetKind","course_event");b.putString("targetId",item.id());b.putString("courseVersionId",item.courseVersionId());go(R.id.feedback,b);});}
+        if (item.source() != null) {
+            button(R.string.edit_note, () -> editEventNote(item));
+            button(R.string.feedback, () -> {
+                Bundle args = new Bundle();
+                args.putString("targetKind", "course_event");
+                args.putString("targetId", item.id());
+                args.putString("courseVersionId", item.courseVersionId());
+                go(R.id.feedback, args);
+            });
+        }
         var t=app().session().token();app().local().run(t,db->db.dao().record("suggestion",item.id()),row->{if(binding==null||row==null)return;ScheduleData.LearningState s=app().local().gson.fromJson(row.payload,ScheduleData.LearningState.class);CourseData c=app().courses().get(item.courseId());CourseData.Node n=c==null?null:c.node(s.targetId);if(n==null)return;label(R.string.suggested_review);button(n.title,()->go(R.id.study,scope(c.course.id,n.lectureId,n.id)));button(R.string.dismiss_note,()->app().local().record(t,"ignoredNote",s.targetId,true,()->message(R.string.saved),this::error));},this::error);
         label(R.string.reminder_inexact);
     }
     private void savePreference(ScheduleData.Item item){item.preference().baseSourceRevision=item.revision();if(item.source()!=null)edu.xjtlu.csi301.fogmap.logic.schedule.ScheduleRules.acceptSource(item.source(),item.preference());app().schedule().savePreference(app().session().token(),item.preference(),this::load,this::error);}
     private void setStatus(ScheduleData.Item item,String status){if(item.personal())app().local().run(app().session().token(),db->{LocalRecord r=db.dao().record("personalEvent",item.id());ScheduleData.PersonalEvent e=app().local().gson.fromJson(r.payload,ScheduleData.PersonalEvent.class);e.status=status;e.revision++;db.dao().putRecord(new LocalRecord("personalEvent",e.id,app().local().gson.toJson(e)));return true;},ok->{app().alarms().reconcile();load();},this::error);else {item.preference().personalStatus=status;savePreference(item);}}
-    private void editPersonal(ScheduleData.PersonalEvent existing){ScheduleData.PersonalEvent event=existing==null?new ScheduleData.PersonalEvent():app().local().gson.fromJson(app().local().gson.toJson(existing),ScheduleData.PersonalEvent.class);event.ownerUid=app().session().token().uid();
-        LinearLayout old=content,form=new LinearLayout(requireContext());form.setOrientation(LinearLayout.VERTICAL);form.setPadding(dp(16),0,dp(16),0);content=form;TextInputEditText title=input(R.string.title,event.title,false),note=input(R.string.note,event.note,true);
-        List<CourseData> courses=app().courses().state().getValue().courses();List<String> labels=new ArrayList<>();labels.add(getString(R.string.no_course));courses.forEach(c->labels.add(c.course.code));Spinner course=new Spinner(requireContext());course.setAdapter(new ArrayAdapter<>(requireContext(),android.R.layout.simple_spinner_dropdown_item,labels));for(int i=0;i<courses.size();i++)if(Objects.equals(courses.get(i).course.id,event.courseId))course.setSelection(i+1);form.addView(course);
-        TextView when=text(event.startAt==null?getString(R.string.no_time):Instant.ofEpochMilli(event.startAt).atZone(ZoneId.of(event.zoneId)).toString(),16);
-        button(R.string.set_time,()->pickTime(event.startAt == null ? model.selectedDay().atTime(LocalTime.now(SchedulePresentation.CALENDAR_ZONE)).atZone(SchedulePresentation.CALENDAR_ZONE).toInstant().toEpochMilli() : event.startAt,value->{event.startAt=value;when.setText(Instant.ofEpochMilli(value).atZone(ZoneId.of(event.zoneId)).toString());}));button(R.string.clear_time,()->{event.startAt=null;when.setText(R.string.no_time);});content=old;
-        ScrollView scroll=new ScrollView(requireContext());scroll.addView(form);var dialog=new MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.new_event).setView(scroll).setPositiveButton(R.string.save,null).setNegativeButton(R.string.cancel,null).create();dialog.setOnShowListener(v->dialog.getButton(-1).setOnClickListener(w->{event.title=title.getText().toString().trim();event.note=note.getText().toString();if(event.title.isEmpty()){title.setError(getString(R.string.required_title));return;}int index=course.getSelectedItemPosition();event.courseId=index==0?null:courses.get(index-1).course.id;event.courseVersionId=index==0?null:courses.get(index-1).course.courseVersionId;event.revision++;event.updatedAt=System.currentTimeMillis();app().local().run(app().session().token(),db->{db.dao().putRecord(new LocalRecord("personalEvent",event.id,app().local().gson.toJson(event)));return true;},ok->{dialog.dismiss();if(existing==null&&event.startAt!=null)model.selectDay(Instant.ofEpochMilli(event.startAt).atZone(SchedulePresentation.CALENDAR_ZONE).toLocalDate());app().alarms().reconcile();load();},this::error);}));dialog.show();
+    private void editEventNote(ScheduleData.Item item) {
+        var form = dialogForm();
+        var field = FogMapField.add(form, R.string.note, item.preference().note, true);
+        new MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.edit_note)
+                .setView(form).setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.save, (dialog, which) -> {
+                    item.preference().note = field.getText().toString();
+                    savePreference(item);
+                }).show();
     }
+
+    private void editPersonal(ScheduleData.PersonalEvent existing) {
+        var account = app().session().token();
+        var event = existing == null ? new ScheduleData.PersonalEvent()
+                : app().local().gson.fromJson(app().local().gson.toJson(existing), ScheduleData.PersonalEvent.class);
+        event.ownerUid = account.uid();
+        if (existing == null) {
+            var now = ZonedDateTime.now(SchedulePresentation.CALENDAR_ZONE);
+            var selected = model.selectedDay();
+            var time = LocalTime.of(9, 0);
+            if (selected.equals(now.toLocalDate()) && now.toLocalTime().isAfter(time)) {
+                time = now.toLocalTime().withSecond(0).withNano(0);
+            }
+            event.startAt = selected.atTime(time).atZone(SchedulePresentation.CALENDAR_ZONE).toInstant().toEpochMilli();
+        }
+        LinearLayout parent = content;
+        LinearLayout form = dialogForm();
+        content = form;
+        List<CourseData> courses = app().courses().state().getValue().courses();
+        var labels = new ArrayList<String>();
+        labels.add(getString(R.string.no_course));
+        courses.forEach(course -> labels.add(course.course.code));
+        Spinner course = new Spinner(requireContext());
+        course.setMinimumHeight(dp(48));
+        course.setContentDescription(getString(R.string.filter_course));
+        course.setAdapter(new ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_dropdown_item, labels));
+        for (int i = 0; i < courses.size(); i++) {
+            if (Objects.equals(courses.get(i).course.id, event.courseId)) course.setSelection(i + 1);
+        }
+
+        var title = input(R.string.title, event.title, false);
+        TextView when = text(personalTime(event), 16);
+        button(R.string.set_time, () -> pickTime(event.startAt, value -> {
+            event.startAt = value;
+            when.setText(personalTime(event));
+        }));
+        var note = new TextInputEditText[1];
+        disclosure(R.string.event_details, event.courseId != null || !event.note.isBlank(), () -> {
+            content.addView(course);
+            note[0] = input(R.string.note, event.note, true);
+            button(R.string.clear_time, () -> {
+                event.startAt = null;
+                when.setText(personalTime(event));
+            });
+        });
+        content = parent;
+
+        ScrollView scroll = new ScrollView(requireContext());
+        scroll.addView(form);
+        var dialog = new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(existing == null ? R.string.new_event : R.string.edit_event)
+                .setView(scroll).setPositiveButton(R.string.save, null)
+                .setNegativeButton(R.string.cancel, null).create();
+        dialog.setOnShowListener(view -> {
+            var save = dialog.getButton(Dialog.BUTTON_POSITIVE);
+            save.setOnClickListener(clicked -> {
+                event.title = title.getText().toString().trim();
+                if (event.title.isEmpty()) {
+                    title.setError(getString(R.string.required_title));
+                    return;
+                }
+                event.note = note[0].getText().toString();
+                int index = course.getSelectedItemPosition();
+                event.courseId = index <= 0 ? null : courses.get(index - 1).course.id;
+                event.courseVersionId = index <= 0 ? null : courses.get(index - 1).course.courseVersionId;
+                event.revision++;
+                event.updatedAt = System.currentTimeMillis();
+                save.setEnabled(false);
+                app().local().run(account, db -> {
+                    db.dao().putRecord(new LocalRecord("personalEvent", event.id, app().local().gson.toJson(event)));
+                    return true;
+                }, ok -> {
+                    dialog.dismiss();
+                    if (binding == null) return;
+                    if (existing == null && event.startAt != null) {
+                        model.selectDay(Instant.ofEpochMilli(event.startAt).atZone(SchedulePresentation.CALENDAR_ZONE).toLocalDate());
+                    }
+                    app().alarms().reconcile();
+                    load();
+                }, failure -> {
+                    if (!dialog.isShowing()) return;
+                    save.setEnabled(true);
+                    message(R.string.try_again);
+                });
+            });
+        });
+        dialog.show();
+    }
+
+    private String personalTime(ScheduleData.PersonalEvent event) {
+        return event.startAt == null ? getString(R.string.no_time)
+                : Instant.ofEpochMilli(event.startAt).atZone(ZoneId.of(event.zoneId))
+                        .format(DateTimeFormatter.ofPattern("EEE, d MMM · HH:mm z", Locale.ENGLISH));
+    }
+
     private void pickTime(Long initial,Consumer<Long> chosen){ZonedDateTime now=(initial==null?Instant.now():Instant.ofEpochMilli(initial)).atZone(SchedulePresentation.CALENDAR_ZONE);new DatePickerDialog(requireContext(),(date,y,m,d)->new TimePickerDialog(requireContext(),(clock,h,min)->chosen.accept(ZonedDateTime.of(y,m+1,d,h,min,0,0,SchedulePresentation.CALENDAR_ZONE).toInstant().toEpochMilli()),now.getHour(),now.getMinute(),true).show(),now.getYear(),now.getMonthValue()-1,now.getDayOfMonth()).show();}
 }

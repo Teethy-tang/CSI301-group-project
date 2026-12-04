@@ -1,1 +1,2 @@
-<resources><item name="search_input" type="id"/><item name="pdf_view" type="id"/><item name="page_label" type="id"/><item name="schedule_results" type="id"/><item name="schedule_course_filter" type="id"/><item name="lecture_map" type="id"/><item name="concept_map" type="id"/></resources>
+<resources><item name="search_input" type="id"/><item name="pdf_view" type="id"/><item name="page_label" type="id"/><item name="schedule_results" type="id"/><item name="schedule_course_filter" type="id"/><item name="lecture_map" type="id"/><item name="concept_map" type="id"/>    <item name="graph_accessibility_tools" type="id"/>
+</resources>

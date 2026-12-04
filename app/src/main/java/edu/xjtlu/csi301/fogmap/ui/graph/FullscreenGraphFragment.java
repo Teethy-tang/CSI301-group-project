@@ -2,7 +2,6 @@ package edu.xjtlu.csi301.fogmap.ui.graph;
 
 import android.os.Bundle;
 import android.view.View;
-import androidx.core.view.ViewCompat;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.*;
@@ -32,24 +31,13 @@ public final class FullscreenGraphFragment extends Fragment {
         graph=view.findViewById(R.id.fullscreen_graph_view);graph.setMinimumHeight(0);
         view.findViewById(R.id.graph_focus).setOnClickListener(v->graph.animateFocus());
         graph.setBackgroundColor(requireContext().getColor(R.color.fogmap_graph_canvas));
-        ViewCompat.addAccessibilityAction(graph, getString(R.string.zoom_in), (v, args) -> {
-            graph.zoomIn();
-            return true;
-        });
-        ViewCompat.addAccessibilityAction(graph, getString(R.string.zoom_out), (v, args) -> {
-            graph.zoomOut();
-            return true;
-        });
         View listButton = view.findViewById(R.id.graph_list);
         View connections = view.findViewById(R.id.graph_connections);
-        listButton.setOnClickListener(v -> {
-            List<GraphView.Item> choices = items;
-            int title = requireArguments().getBoolean("conceptOverview")
-                    ? R.string.browse_concepts : R.string.graph_items;
-            GraphItemPicker.show(requireContext(), title,
-                    choices.stream().map(item -> item.title).toArray(String[]::new),
-                    index -> open(choices.get(index).id));
-        });
+        view.findViewById(R.id.graph_legend_tool).setOnClickListener(v ->
+                GraphExploration.showLegend(requireContext()));
+        listButton.setOnClickListener(v -> GraphExploration.browseItems(graph,
+                requireArguments().getBoolean("conceptOverview") ? R.string.browse_concepts : R.string.graph_items,
+                this::open));
         FogMapApp app=(FogMapApp)requireActivity().getApplication();
         app.courses().state().observe(getViewLifecycleOwner(),state->{
             if(state.loading())return;

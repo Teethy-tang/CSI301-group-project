@@ -341,7 +341,7 @@ public final class LayoutFlowTest {
             activity.onActivity(a->{var host=(androidx.navigation.fragment.NavHostFragment)a.getSupportFragmentManager().findFragmentById(R.id.nav_host);var f=host.getChildFragmentManager().getPrimaryNavigationFragment();var vm=new androidx.lifecycle.ViewModelProvider(f).get(edu.xjtlu.csi301.fogmap.ui.course.StudyViewModel.class);Bundle b=vm.state.get("viewport");org.junit.Assert.assertEquals(1.6f,b.getFloat("zoom"),.001f);});
             onView(withContentDescription(R.string.fullscreen_graph)).perform(scrollTo(),click());onView(withId(R.id.graph_list)).perform(click());onView(withText(app.getString(R.string.lecture_format,c.lectures.get(0).lectureNumber,c.lectures.get(0).title))).perform(click());
             onView(withContentDescription(R.string.fullscreen_graph)).perform(scrollTo(),click());assertToolbarTitle(app.getString(R.string.graph_detail_scope, "CAN201", c.lectures.get(0).title));shot("lecture-fullscreen");
-            onView(withId(R.id.graph_list)).perform(click());onView(withText(c.nodes.get(0).title)).perform(click());await(app.getString(R.string.explanation));Espresso.pressBack();onView(withId(R.id.fullscreen_graph_view)).check(matches(isDisplayed()));Espresso.pressBack();onView(withId(R.id.bottom_nav)).check(matches(isDisplayed()));
+            onView(withId(R.id.graph_list)).perform(click());onView(withText(c.nodes.get(0).title)).perform(click());await(c.nodes.get(0).explanation);Espresso.pressBack();onView(withId(R.id.fullscreen_graph_view)).check(matches(isDisplayed()));Espresso.pressBack();onView(withId(R.id.bottom_nav)).check(matches(isDisplayed()));
         }
     }
 }

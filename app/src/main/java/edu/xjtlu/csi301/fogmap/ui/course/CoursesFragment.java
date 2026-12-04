@@ -2,7 +2,9 @@ package edu.xjtlu.csi301.fogmap.ui.course;
 
 import android.os.Bundle;
 import android.graphics.Typeface;
+import android.view.Gravity;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
@@ -32,40 +34,82 @@ public final class CoursesFragment extends ScreenFragment {
         content = header.findViewById(R.id.campus_header_copy);
         try {
             TextView title = heading(getString(R.string.discovery_title));
-            title.setTextSize(27);
-            title.setLineSpacing(0, 1.05f);
-            title.setPadding(0, 0, 0, dp(8));
-            text(getString(R.string.discovery_subtitle), 15);
+            title.setTextSize(28);
+            title.setLetterSpacing(-.025f);
+            title.setLineSpacing(dp(1), 1.04f);
+            title.setPadding(0, 0, 0, dp(5));
+            title.setTextIsSelectable(false);
+            text(getString(R.string.discovery_subtitle), 15).setTextIsSelectable(false);
         } finally {
             content = parent;
         }
     }
-    private void courseCard(CourseData data){
-        MaterialCardView card=new MaterialCardView(requireContext());
-        card.setRadius(getResources().getDimension(R.dimen.fogmap_corner_radius));card.setCardElevation(0);card.setStrokeWidth(0);
-        card.setCardBackgroundColor(requireContext().getColor(
-                warmCourseAccent(data) ? R.color.discovery_peach : R.color.discovery_blue));
-        LinearLayout.LayoutParams outer=new LinearLayout.LayoutParams(-1,-2);
-        outer.setMargins(0,dp(2),0,dp(12));content.addView(card,outer);
-        LinearLayout body=new LinearLayout(requireContext());body.setOrientation(LinearLayout.VERTICAL);
-        body.setPadding(dp(20),dp(14),dp(20),dp(14));card.addView(body);
-        LinearLayout parent=content;content=body;
-        try{
-            LinearLayout top=new LinearLayout(requireContext());top.setGravity(android.view.Gravity.CENTER_VERTICAL);body.addView(top);
-            TextView code=new TextView(requireContext());code.setText(data.course.code);code.setTextSize(13);code.setTypeface(null,Typeface.BOLD);code.setLetterSpacing(.08f);code.setTextColor(0xff34465f);top.addView(code,new LinearLayout.LayoutParams(0,-2,1));
-            View illustration=new ConnectionArt(requireContext());illustration.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);top.addView(illustration,new LinearLayout.LayoutParams(dp(72),dp(45)));
-            TextView name=heading(data.course.name);titleIcon(name,courseIcon(data.course.name));name.setTextIsSelectable(false);name.setTextSize(21);name.setPadding(0,dp(10),0,dp(12));
-            if (!data.lectures.isEmpty()) {
-                TextView coverage = caption(getString(data.manifest.coverage.isCompleteCourse
-                        ? R.string.discovery_complete : R.string.discovery_sample, lectureRanges(data)));
-                coverage.setTextIsSelectable(false);
-            }
-            TextView action=text(getString(R.string.discovery_explore),14);action.setTextIsSelectable(false);action.setTypeface(null,Typeface.BOLD);action.setTextColor(0xff365898);action.setPadding(0,dp(10),0,0);
-        }finally{content=parent;}
-        card.setClickable(true);card.setFocusable(true);
-        android.util.TypedValue ripple=new android.util.TypedValue();requireContext().getTheme().resolveAttribute(android.R.attr.selectableItemBackground,ripple,true);card.setForeground(androidx.appcompat.content.res.AppCompatResources.getDrawable(requireContext(),ripple.resourceId));
-        card.setOnClickListener(v->go(R.id.study,scope(data.course.id,null,null)));
+    private void courseCard(CourseData data) {
+        boolean warm = warmCourseAccent(data);
+        int accent = requireContext().getColor(warm ? R.color.fogmap_warm_accent : R.color.fogmap_primary);
+        var card = new MaterialCardView(requireContext());
+        card.setRadius(getResources().getDimension(R.dimen.fogmap_corner_radius));
+        card.setCardElevation(0);
+        card.setStrokeWidth(0);
+        card.setCardBackgroundColor(requireContext().getColor(warm ? R.color.discovery_peach : R.color.discovery_blue));
+        var outer = new LinearLayout.LayoutParams(-1, -2);
+        outer.bottomMargin = dp(12);
+        content.addView(card, outer);
+
+        var entry = new LinearLayout(requireContext());
+        entry.setGravity(Gravity.CENTER_VERTICAL);
+        entry.setPaddingRelative(dp(16), dp(14), dp(13), dp(14));
+        card.addView(entry);
+        var courseSymbol = new ImageView(requireContext());
+        courseSymbol.setImageResource(courseIcon(data.course.name));
+        courseSymbol.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        var symbolParams = new LinearLayout.LayoutParams(dp(26), dp(26));
+        symbolParams.setMarginEnd(dp(13));
+        entry.addView(courseSymbol, symbolParams);
+
+        var copy = new LinearLayout(requireContext());
+        copy.setOrientation(LinearLayout.VERTICAL);
+        entry.addView(copy, new LinearLayout.LayoutParams(0, -2, 1));
+
+        var code = new TextView(requireContext());
+        code.setText(data.course.code);
+        code.setTextSize(12);
+        code.setTextColor(accent);
+        code.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        code.setLetterSpacing(.09f);
+        copy.addView(code);
+
+        var name = new TextView(requireContext());
+        name.setText(data.course.name);
+        name.setTextSize(20);
+        name.setTextColor(requireContext().getColor(R.color.fogmap_ink));
+        name.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        name.setPadding(0, dp(2), 0, 0);
+        copy.addView(name);
+
+        if (!data.lectures.isEmpty()) {
+            var coverage = new TextView(requireContext());
+            coverage.setText(getString(data.manifest.coverage.isCompleteCourse
+                    ? R.string.discovery_complete : R.string.discovery_sample, lectureRanges(data)));
+            coverage.setTextSize(13);
+            coverage.setTextColor(requireContext().getColor(R.color.fogmap_ink));
+            coverage.setPadding(0, dp(5), 0, 0);
+            copy.addView(coverage);
+        }
+
+        var arrow = new ImageView(requireContext());
+        arrow.setImageResource(R.drawable.ic_learning_forward);
+        arrow.setColorFilter(accent);
+        arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        var arrowParams = new LinearLayout.LayoutParams(dp(22), dp(22));
+        arrowParams.setMarginStart(dp(8));
+        entry.addView(arrow, arrowParams);
+
+        card.setFocusable(true);
+        card.setOnClickListener(view -> go(R.id.study, scope(data.course.id, null, null)));
+        androidx.core.view.ViewCompat.setScreenReaderFocusable(card, true);
     }
+
     private String lectureRanges(CourseData data) {
         int[] numbers = data.lectures.stream().mapToInt(lecture -> lecture.lectureNumber)
                 .distinct().sorted().toArray();
@@ -76,11 +120,5 @@ public final class CoursesFragment extends ScreenFragment {
                     : numbers[start] + "\u2013" + numbers[end]);
         }
         return ranges.toString();
-    }
-    /** Small decorative knowledge-connection motif; carries no course-data meaning. */
-    private static final class ConnectionArt extends View{
-        private final android.graphics.Paint paint=new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-        ConnectionArt(android.content.Context c){super(c);}
-        @Override protected void onDraw(android.graphics.Canvas canvas){super.onDraw(canvas);float w=getWidth(),h=getHeight();paint.setStrokeWidth(h*.045f);paint.setColor(0xff879bb9);canvas.drawLine(w*.15f,h*.65f,w*.48f,h*.25f,paint);canvas.drawLine(w*.48f,h*.25f,w*.85f,h*.6f,paint);canvas.drawLine(w*.15f,h*.65f,w*.85f,h*.6f,paint);float[][] points={{.15f,.65f},{.48f,.25f},{.85f,.6f}};for(int i=0;i<points.length;i++){paint.setColor(i==1?0xff5273ac:0xfffdfaf5);canvas.drawCircle(w*points[i][0],h*points[i][1],h*(i==1?.18f:.14f),paint);}}
     }
 }

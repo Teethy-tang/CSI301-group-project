@@ -2,4 +2,11 @@
     <dimen name="fogmap_corner_radius">12dp</dimen>
     <dimen name="fogmap_input_corner_radius">16dp</dimen>
     <dimen name="fogmap_button_text_size">14sp</dimen>
+    <dimen name="fogmap_field_height">56dp</dimen>
+    <dimen name="fogmap_field_gap">8dp</dimen>
+    <dimen name="fogmap_page_gutter">20dp</dimen>
+    <dimen name="fogmap_campus_photo_height">140dp</dimen>
+    <dimen name="fogmap_campus_fade_top">56dp</dimen>
+    <dimen name="fogmap_campus_fade_height">84dp</dimen>
+    <dimen name="fogmap_campus_copy_top">91dp</dimen>
 </resources>

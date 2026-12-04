@@ -1,0 +1,6 @@
+<resources>
+    <dimen name="fogmap_campus_photo_height">176dp</dimen>
+    <dimen name="fogmap_campus_fade_top">68dp</dimen>
+    <dimen name="fogmap_campus_fade_height">108dp</dimen>
+    <dimen name="fogmap_campus_copy_top">118dp</dimen>
+</resources>

@@ -156,12 +156,28 @@ public final class GraphView extends View {
         for(Item item:items)itemsById.put(item.id,item);
         highlight(itemsById.get(highlighted));
     }
+    List<Item> items() { return items; }
+
+    public boolean hasItems() { return !items.isEmpty(); }
+
     public void setSelected(String id){selected=id;invalidate();}
     public void setOnSelect(Consumer<String> select){onSelect=select;}
     public void explore(Consumer<String> open, Consumer<Item> focusChanged, boolean embedded) {
         this.embedded = embedded;
         onSelect = open;
         onFocusChanged = focusChanged;
+        if (focusChanged != null) focusChanged.accept(itemsById.get(highlighted));
+        if (getTag(R.id.graph_accessibility_tools) == null) {
+            androidx.core.view.ViewCompat.addAccessibilityAction(this, getContext().getString(R.string.zoom_in), (view, args) -> {
+                zoomIn();
+                return true;
+            });
+            androidx.core.view.ViewCompat.addAccessibilityAction(this, getContext().getString(R.string.zoom_out), (view, args) -> {
+                zoomOut();
+                return true;
+            });
+            setTag(R.id.graph_accessibility_tools, Boolean.TRUE);
+        }
     }
     private void highlight(Item item) {
         highlighted = item == null ? null : item.id;
@@ -447,10 +463,10 @@ public final class GraphView extends View {
         detector.onTouchEvent(event);
         switch (action) {
             case MotionEvent.ACTION_DOWN -> {
-                if (!embedded) getParent().requestDisallowInterceptTouchEvent(true);
                 lastX = downX = event.getX();
                 lastY = downY = event.getY();
                 dragged = editing ? hit(downX, downY) : null;
+                if (!embedded || dragged != null) getParent().requestDisallowInterceptTouchEvent(true);
                 moved = scaled = horizontalGesture = false;
             }
             case MotionEvent.ACTION_POINTER_DOWN -> {
@@ -466,7 +482,7 @@ public final class GraphView extends View {
                         getParent().requestDisallowInterceptTouchEvent(true);
                     }
                 }
-                if (!scaled && event.getPointerCount()==1 && (!embedded || horizontalGesture)) {
+                if (!scaled && event.getPointerCount() == 1 && (!embedded || dragged != null || horizontalGesture)) {
                     float dx = (event.getX()-lastX)/density, dy = (event.getY()-lastY)/density;
                     if (dragged != null) {
                         dragged.x += dx/zoom;

@@ -15,33 +15,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:layout_marginBottom="6dp"
-            android:gravity="center_vertical">
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/graph_open_focused"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_weight="1"
-                android:ellipsize="end"
-                android:singleLine="true"
-                android:letterSpacing="0"
-                android:textSize="14sp"
-                android:textAllCaps="false"
-                android:textColor="@color/fogmap_primary"
-                android:visibility="invisible" />
-
-            <androidx.appcompat.widget.AppCompatImageButton
-                android:id="@+id/graph_connections"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_marginEnd="8dp"
-                android:background="@drawable/bg_graph_picker_row"
-                android:contentDescription="@string/lecture_connections"
-                android:padding="12dp"
-                android:tooltipText="@string/lecture_connections"
-                android:visibility="gone"
-                app:srcCompat="@drawable/ic_duo_network" />
+            android:gravity="end|center_vertical">
 
             <androidx.appcompat.widget.AppCompatImageButton
                 android:id="@+id/graph_list"
@@ -52,7 +26,19 @@
                 android:enabled="false"
                 android:padding="12dp"
                 android:tooltipText="@string/graph_items"
-                app:srcCompat="@drawable/ic_duo_notebook" />
+                app:srcCompat="@drawable/ic_learning_list" />
+
+            <androidx.appcompat.widget.AppCompatImageButton
+                android:id="@+id/graph_connections"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_graph_picker_row"
+                android:contentDescription="@string/lecture_connections"
+                android:padding="12dp"
+                android:tooltipText="@string/lecture_connections"
+                android:visibility="gone"
+                app:srcCompat="@drawable/ic_duo_network" />
 
             <androidx.appcompat.widget.AppCompatImageButton
                 android:id="@+id/graph_focus"
@@ -64,6 +50,16 @@
                 android:padding="12dp"
                 android:tooltipText="@string/fit_full_map"
                 app:srcCompat="@drawable/ic_learning_fullscreen" />
+            <androidx.appcompat.widget.AppCompatImageButton
+                android:id="@+id/graph_legend_tool"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_graph_picker_row"
+                android:contentDescription="@string/graph_legend"
+                android:tooltipText="@string/graph_legend"
+                android:padding="12dp"
+                app:srcCompat="@drawable/ic_learning_more" />
         </LinearLayout>
 
         <edu.xjtlu.csi301.fogmap.ui.graph.GraphView
@@ -71,6 +67,17 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/graph_open_focused"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:minHeight="48dp"
+            android:gravity="start|center_vertical"
+            android:letterSpacing="0"
+            android:textAllCaps="false"
+            android:visibility="invisible" />
 
     </LinearLayout>
 </FrameLayout>

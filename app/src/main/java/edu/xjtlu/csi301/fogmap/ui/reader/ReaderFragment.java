@@ -8,7 +8,7 @@ import android.util.SparseArray;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.EditText;
+import edu.xjtlu.csi301.fogmap.ui.FogMapField;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
@@ -202,13 +202,14 @@ public final class ReaderFragment extends Fragment {
         if (adapter == null) return;
         binding.pdfView.stopScroll();
         int count = adapter.getItemCount();
-        var field = new EditText(requireContext());
-        field.setHint(R.string.page_number);
-        field.setInputType(InputType.TYPE_CLASS_NUMBER);
-        field.setText(String.format(java.util.Locale.ROOT, "%d", currentPage));
+        var form = new LinearLayout(requireContext());
+        form.setOrientation(LinearLayout.VERTICAL);
+        form.setPadding(dp(24), dp(8), dp(24), dp(8));
+        var field = FogMapField.add(form, R.string.page_number, Integer.toString(currentPage),
+                InputType.TYPE_CLASS_NUMBER);
         field.setSelectAllOnFocus(true);
         var dialog = new MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.jump)
-                .setView(field).setPositiveButton(R.string.jump, null)
+                .setView(form).setPositiveButton(R.string.jump, null)
                 .setNegativeButton(R.string.cancel, null).create();
         dialog.setOnShowListener(view -> dialog.getButton(-1).setOnClickListener(click -> {
             try {

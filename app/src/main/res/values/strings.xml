@@ -41,6 +41,8 @@
     <string name="lecture_number_only">Lecture %1$s</string>
     <string name="concept_with_lecture">%1$s · %2$s</string>
     <string name="full_knowledge_map_accessibility">Full course knowledge map, grouped by lecture. Drag to explore, choose Fit full map for the overview, or use Browse graph items.</string>
+    <string name="map_details">Map details</string>
+    <string name="node_more_details">Examples and links</string>
     <string name="fit_full_map">Fit full map</string>
     <string name="switch_lecture">Switch lecture</string>
     <string name="lecture_switch_scope">%1$s · Current lecture: %2$s</string>
@@ -121,7 +123,7 @@
     <string name="course_version">Course version</string>
     <string name="lectures">Lectures</string>
     <string name="graph_guide">Graph guide</string>
-    <string name="graph_gestures">Tap a node to highlight its connections, then tap it again to open. Tap a line for its relationship. Pinch to zoom.</string>
+    <string name="graph_gestures">Tap a node to highlight its connections and reveal its details. Tap a line to see the relationship. Pinch to zoom.</string>
     <string name="solid_arrow">Solid arrow · prerequisite → target</string>
     <string name="dashed_line">Dashed line · related concepts</string>
     <string name="dash_dot_arrow">Dash-dot arrow · personal learning sequence</string>
@@ -153,7 +155,10 @@
     <string name="calendar_active_day">%1$s, active events</string>
     <string name="calendar_no_events">No events on this day.</string>
     <string name="calendar_other_plans">Other study plans</string>
-    <string name="graph_open_focused">Open %1$s →</string>
+    <string name="graph_open_focused">Open %1$s</string>
     <string name="graph_endpoints_related">%1$s ↔ %2$s</string>
     <string name="graph_endpoints_directed">%1$s → %2$s</string>
+    <string name="event_details">Event details</string>
+    <string name="edit_event">Edit event</string>
+    <string name="try_again">Something went wrong. Try again.</string>
 </resources>

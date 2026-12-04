@@ -2,6 +2,6 @@
     <gradient
         android:angle="270"
         android:startColor="#00F8F6F1"
-        android:centerColor="#DDF8F6F1"
+        android:centerColor="#C9F8F6F1"
         android:endColor="@color/discovery_background" />
 </shape>

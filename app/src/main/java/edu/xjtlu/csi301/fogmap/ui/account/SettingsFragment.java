@@ -22,9 +22,10 @@ public final class SettingsFragment extends AuthenticatedFragment {
     }
     private void editProfile(){
         var request=token;
-        android.widget.LinearLayout form=new android.widget.LinearLayout(requireContext());form.setOrientation(android.widget.LinearLayout.VERTICAL);form.setPadding(dp(20),dp(8),dp(20),0);
+        var form = dialogForm();
         android.widget.TextView preview=new android.widget.TextView(requireContext());preview.setTextSize(44);preview.setGravity(android.view.Gravity.CENTER);form.addView(preview);
-        android.widget.EditText name=new android.widget.EditText(requireContext());name.setHint(R.string.display_name);name.setSingleLine(true);name.setText(profile==null?app().session().displayName():profile.name());form.addView(name);
+        var name = edu.xjtlu.csi301.fogmap.ui.FogMapField.add(form, R.string.display_name,
+                profile == null ? app().session().displayName() : profile.name(), false);
         String[] selected={profile==null?"fox":profile.avatar()};preview.setText(edu.xjtlu.csi301.fogmap.logic.ProfileRules.symbol(selected[0]));
         String[] ids=edu.xjtlu.csi301.fogmap.logic.ProfileRules.AVATARS.toArray(String[]::new);
         int[] names={R.string.avatar_fox,R.string.avatar_cat,R.string.avatar_panda,R.string.avatar_owl,R.string.avatar_koala,R.string.avatar_rabbit};

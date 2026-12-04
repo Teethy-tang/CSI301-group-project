@@ -3,7 +3,7 @@
         <item name="colorPrimary">@color/fogmap_primary</item><item name="colorOnPrimary">#FFFFFF</item>
         <item name="colorPrimaryContainer">#E3EAF9</item><item name="colorOnPrimaryContainer">#263449</item>
         <item name="colorSecondary">#8B6249</item><item name="colorSecondaryContainer">#F9E4D4</item><item name="colorOnSecondaryContainer">#553D30</item>
-        <item name="colorSurface">@color/fogmap_surface</item><item name="colorOnSurface">#263449</item>
+        <item name="colorSurface">@color/fogmap_surface</item><item name="colorOnSurface">@color/fogmap_ink</item>
         <item name="colorOnSurfaceVariant">#657084</item><item name="colorSurfaceContainer">#F5F1E9</item>
         <item name="colorOutline">#9A9CA6</item><item name="colorOutlineVariant">#E8E3DC</item>
         <item name="android:windowBackground">@color/discovery_background</item><item name="android:fontFamily">sans</item>

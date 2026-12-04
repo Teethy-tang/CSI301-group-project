@@ -18,7 +18,11 @@ public final class EditorViewModel extends ViewModel {
         state.remove("savedTab");
         state.remove("selectedMaterials");
         state.remove("editingGraph");
+        state.remove("viewport");
     }
+
+    android.os.Bundle viewport() { return state.get("viewport"); }
+    void viewport(android.os.Bundle viewport) { state.set("viewport", viewport); }
 
     boolean savedTab() { return !Boolean.FALSE.equals(state.get("savedTab")); }
     boolean editingGraph() { return Boolean.TRUE.equals(state.get("editingGraph")); }

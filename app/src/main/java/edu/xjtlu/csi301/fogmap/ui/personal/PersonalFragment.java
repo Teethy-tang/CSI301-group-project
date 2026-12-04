@@ -16,6 +16,7 @@ import edu.xjtlu.csi301.fogmap.logic.graph.*;
 import edu.xjtlu.csi301.fogmap.ui.account.AuthenticatedFragment;
 import edu.xjtlu.csi301.fogmap.ui.MainActivity;
 import edu.xjtlu.csi301.fogmap.ui.graph.GraphView;
+import edu.xjtlu.csi301.fogmap.ui.graph.GraphExploration;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -51,7 +52,7 @@ public final class PersonalFragment extends AuthenticatedFragment {
     @Override protected void renderAccount(){
         model.bindWorkspace(token.uid());
         if(!Objects.equals(model.uid,token.uid())){model.document=null;model.loaded=false;model.dirty=false;model.uid=token.uid();}
-        if(arg("courseId")==null){featureHeader(getString(R.string.personal),R.string.style_personal_intro,false);button(R.string.review_short,()->go(R.id.review,null)).setIconResource(R.drawable.ic_duo_arrow_counter_clockwise);section(R.string.choose_course);courseChoices(R.id.personal);return;}
+        if(arg("courseId")==null){button(R.string.review_short,()->go(R.id.review,null)).setIconResource(R.drawable.ic_duo_arrow_counter_clockwise);section(R.string.choose_course);courseChoices(R.id.personal);return;}
         data=app().courses().get(arg("courseId"));if(data==null){label(R.string.loading);return;}
         if(arg("documentId")!=null){if(model.loaded){editor();return;}loadDocument();return;}
         renderWorkspace();
@@ -341,6 +342,8 @@ public final class PersonalFragment extends AuthenticatedFragment {
         clear();
         PersonalDocument document = model.document;
         if (document == null) return;
+        TextView mapTitle = heading(document.title);
+        mapTitle.setTextIsSelectable(false);
         caption(getString(R.string.local_short));
         if (document.origin != null && "shared".equals(document.origin.kind) && document.origin.sourceId != null
                 && !document.origin.sourceId.isBlank() && !document.origin.sourceId.contains("/")) {
@@ -349,31 +352,35 @@ public final class PersonalFragment extends AuthenticatedFragment {
             button(R.string.open_original_note, () -> openSharedNote(document.origin.sourceId));
         }
 
-        TextInputEditText title = input(R.string.title, document.title, false);
-        TextInputEditText overall = input(R.string.overall, document.overallExplanation, true);
-        watch(title, value -> { document.title = value; changed(); });
-        watch(overall, value -> { document.overallExplanation = value; changed(); });
-        status = label(model.dirty ? R.string.draft_saved : R.string.saved);
-        content.addView(createButton(getString(R.string.save), true, () -> save(null)),
-                new LinearLayout.LayoutParams(-2, -2));
-
+        graph = graphFor(document);
         LinearLayout header = actionRow(R.string.concept_graph_heading);
         if (!document.nodes.isEmpty()) {
-            header.addView(toolIcon(R.drawable.ic_learning_fullscreen, R.string.fit_full_map, () -> {
-                if (graph != null) graph.animateFocus();
-            }));
+            addGraphList(header, graph, R.string.graph_items, this::openMapNode);
         }
         if (model.editingGraph()) {
             menuIcon(header, R.drawable.ic_learning_add, R.string.graph_add_items, menu -> {
                 menuAction(menu, R.string.add_node, () -> editNode(null));
                 if (document.nodes.size() > 1) menuAction(menu, R.string.add_edge, this::addEdge);
             });
-            header.addView(textAction(R.string.done_editing_map, this::toggleGraphEditing),
-                    new LinearLayout.LayoutParams(-2, -2));
+            header.addView(toolIcon(R.drawable.ic_learning_check, R.string.done_editing_map,
+                    this::toggleGraphEditing));
         } else {
             header.addView(toolIcon(R.drawable.ic_learning_edit, R.string.edit_map, this::toggleGraphEditing));
         }
+        menuIcon(header, R.string.map_actions, menu -> {
+            if (!document.nodes.isEmpty()) menuAction(menu, R.string.fit_full_map, graph::animateFocus);
+            menuAction(menu, R.string.graph_legend, () -> GraphExploration.showLegend(requireContext()));
+        });
         renderMapCanvas(document);
+        disclosure(R.string.map_details, !document.overallExplanation.isBlank(), () -> {
+            TextInputEditText title = input(R.string.title, document.title, false);
+            TextInputEditText overall = input(R.string.overall, document.overallExplanation, true);
+            watch(title, value -> { document.title = value; mapTitle.setText(value); changed(); });
+            watch(overall, value -> { document.overallExplanation = value; changed(); });
+        });
+        status = label(model.dirty ? R.string.draft_saved : R.string.saved);
+        content.addView(createButton(getString(R.string.save), true, () -> save(null)),
+                new LinearLayout.LayoutParams(-2, -2));
 
         if (!document.nodes.isEmpty()) {
             disclosure(R.string.directory, () -> rows(document.nodes.stream().map(node -> new Row(node.title,
@@ -393,9 +400,13 @@ public final class PersonalFragment extends AuthenticatedFragment {
         if (backCallback != null) backCallback.setEnabled(model.dirty);
     }
 
-    private void renderMapCanvas(PersonalDocument document) {
+    private void openMapNode(String id) {
+        model.document.nodes.stream().filter(node -> node.id.equals(id)).findFirst()
+                .ifPresent(node -> { if (model.editingGraph()) editNode(node); else previewNode(node); });
+    }
+
+    private GraphView graphFor(PersonalDocument document) {
         GraphView canvas = new GraphView(requireContext());
-        graph = canvas;
         canvas.setGraph(document.nodes.stream().map(node -> new GraphView.Item(node.id, node.title,
                 node.position.x, node.position.y)).toList(), document.edges.stream()
                 .map(edge -> new GraphRules.Link(edge.fromNodeId, edge.toNodeId, edge.type)).toList(), true);
@@ -407,10 +418,19 @@ public final class PersonalFragment extends AuthenticatedFragment {
                 break;
             }
         });
-        canvas.explore(id -> document.nodes.stream().filter(node -> node.id.equals(id)).findFirst()
-                .ifPresent(node -> { if (model.editingGraph()) editNode(node); else previewNode(node); }),
-                null, !model.editingGraph());
+        canvas.setOnLinkSelect(link -> document.edges.stream()
+                .filter(edge -> edge.fromNodeId.equals(link.from()) && edge.toNodeId.equals(link.to())
+                        && edge.type.equals(link.type()))
+                .findFirst().ifPresent(edge -> {
+                    if (model.editingGraph()) editEdge(edge);
+                    else GraphExploration.showRelationship(requireContext(), link,
+                            nodeTitle(link.from()), nodeTitle(link.to()), edge.reason);
+                }));
+        return canvas;
+    }
 
+    private void renderMapCanvas(PersonalDocument document) {
+        GraphView canvas = graph;
         FrameLayout panel = new FrameLayout(requireContext());
         panel.addView(canvas, new FrameLayout.LayoutParams(-1, -1));
         content.addView(panel, new LinearLayout.LayoutParams(-1, dp(250)));
@@ -424,7 +444,12 @@ public final class PersonalFragment extends AuthenticatedFragment {
             hint.setPadding(dp(24), dp(12), dp(24), dp(12));
             panel.addView(hint, new FrameLayout.LayoutParams(-1, -1));
         } else {
-            canvas.post(canvas::focus);
+            graphSelection(canvas, this::openMapNode);
+            Bundle viewport = model.viewport();
+            canvas.post(() -> {
+                if (viewport == null) canvas.focus();
+                else canvas.viewport(viewport);
+            });
         }
     }
 
@@ -563,16 +588,59 @@ public final class PersonalFragment extends AuthenticatedFragment {
     private void discardDraft(Runnable after){handler.removeCallbacksAndMessages(null);app().local().run(token,db->{db.dao().deleteDraft(model.document.id);return db.dao().document(model.document.id);},v->{model.document=v==null?null:app().local().gson.fromJson(v.payload,PersonalDocument.class);model.loaded=false;model.dirty=false;if(backCallback!=null)backCallback.setEnabled(false);after.run();},this::error);}
     private List<String> lines(EditText e){return Arrays.stream(e.getText().toString().split("\\R")).map(String::trim).filter(s->!s.isEmpty()).collect(Collectors.toCollection(ArrayList::new));}
     private void editNode(PersonalDocument.Node original){ editNode(original, ""); }
-    private void editNode(PersonalDocument.Node original, String initialTitle){
-        PersonalDocument.Node node=original==null?new PersonalDocument.Node():app().local().gson.fromJson(app().local().gson.toJson(original),PersonalDocument.Node.class);
+    private void editNode(PersonalDocument.Node original, String initialTitle) {
+        PersonalDocument.Node node = original == null ? new PersonalDocument.Node()
+                : app().local().gson.fromJson(app().local().gson.toJson(original), PersonalDocument.Node.class);
         if (original == null) node.title = initialTitle;
-        LinearLayout old=content,form=new LinearLayout(requireContext());form.setOrientation(LinearLayout.VERTICAL);form.setPadding(dp(20),0,dp(20),0);content=form;
-        TextInputEditText title=input(R.string.node_title,node.title,false),explanation=input(R.string.node_explanation,node.explanation,true),examples=input(R.string.node_examples,String.join("\n",node.examples),true),links=input(R.string.node_links,String.join("\n",node.links),true);content=old;
-        ScrollView scroll=new ScrollView(requireContext());scroll.addView(form);
-        var builder=new MaterialAlertDialogBuilder(requireContext()).setTitle(original==null?R.string.add_node:R.string.edit).setView(scroll).setPositiveButton(R.string.save,null).setNegativeButton(R.string.cancel,null);
-        if(original!=null)builder.setNeutralButton(R.string.delete,(a,b)->deleteNode(original));
-        var dialog=builder.create();dialog.setOnShowListener(v->dialog.getButton(-1).setOnClickListener(w->{node.title=title.getText().toString().trim();node.explanation=explanation.getText().toString();node.examples=lines(examples);node.links=lines(links);if(node.title.isBlank()){title.setError(getString(R.string.required_title));return;}if(node.links.stream().anyMatch(s->!s.matches("https?://[^\\s]+"))){links.setError(getString(R.string.node_links));return;}
-            if(original!=null)model.document.nodes.set(model.document.nodes.indexOf(original),node);else{node.position=new PersonalDocument.Position((model.document.nodes.size()%2)*200,(model.document.nodes.size()/2)*125);model.document.nodes.add(node);}changed();dialog.dismiss();refreshEditor();}));dialog.show();
+        LinearLayout form = dialogForm();
+        LinearLayout parent = content;
+        content = form;
+        TextInputEditText title;
+        TextInputEditText explanation;
+        TextInputEditText[] references = new TextInputEditText[2];
+        try {
+            title = input(R.string.node_title, node.title, false);
+            explanation = input(R.string.node_explanation, node.explanation, true);
+            disclosure(R.string.node_more_details, !node.examples.isEmpty() || !node.links.isEmpty(), () -> {
+                references[0] = input(R.string.node_examples, String.join("\n", node.examples), true);
+                references[1] = input(R.string.node_links, String.join("\n", node.links), true);
+            });
+        } finally {
+            content = parent;
+        }
+
+        ScrollView scroll = new ScrollView(requireContext());
+        scroll.addView(form);
+        var builder = new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(original == null ? R.string.add_node : R.string.edit)
+                .setView(scroll).setPositiveButton(R.string.save, null).setNegativeButton(R.string.cancel, null);
+        if (original != null) builder.setNeutralButton(R.string.delete, (window, which) -> deleteNode(original));
+        var dialog = builder.create();
+        dialog.setOnShowListener(view -> dialog.getButton(-1).setOnClickListener(clicked -> {
+            node.title = title.getText().toString().trim();
+            node.explanation = explanation.getText().toString();
+            node.examples = lines(references[0]);
+            node.links = lines(references[1]);
+            if (node.title.isBlank()) {
+                title.setError(getString(R.string.required_title));
+                return;
+            }
+            if (node.links.stream().anyMatch(link -> !link.matches("https?://[^\\s]+"))) {
+                references[1].setError(getString(R.string.node_links));
+                return;
+            }
+            List<PersonalDocument.Node> nodes = model.document.nodes;
+            if (original == null) {
+                node.position = new PersonalDocument.Position((nodes.size() % 2) * 200, (nodes.size() / 2) * 125);
+                nodes.add(node);
+            } else {
+                nodes.set(nodes.indexOf(original), node);
+            }
+            changed();
+            dialog.dismiss();
+            refreshEditor();
+        }));
+        dialog.show();
     }
     private void deleteNode(PersonalDocument.Node node){int count=(int)model.document.edges.stream().filter(e->e.fromNodeId.equals(node.id)||e.toNodeId.equals(node.id)).count();new MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.delete).setMessage(getString(R.string.delete_node_body,count)).setNegativeButton(R.string.cancel,null).setPositiveButton(R.string.delete,(a,b)->{model.document.edges.removeIf(e->e.fromNodeId.equals(node.id)||e.toNodeId.equals(node.id));model.document.nodes.remove(node);changed();editor();}).show();}
     private void addEdge() {
@@ -657,11 +725,20 @@ public final class PersonalFragment extends AuthenticatedFragment {
 
     private void refreshEditor() {
         int scroll = binding.scroll.getScrollY();
+        if (graph != null && graph.hasItems() && graph.getWidth() > 0) {
+            model.viewport(graph.viewport());
+        }
         editor();
         binding.scroll.post(() -> { if (binding != null) binding.scroll.scrollTo(0, scroll); });
     }
 
     @Override public void onStop(){persistDraft();super.onStop();}
-    @Override public void onSaveInstanceState(@NonNull Bundle out){persistDraft();super.onSaveInstanceState(out);}
+    @Override public void onSaveInstanceState(@NonNull Bundle out) {
+        if (graph != null && graph.hasItems() && graph.getWidth() > 0) {
+            model.viewport(graph.viewport());
+        }
+        persistDraft();
+        super.onSaveInstanceState(out);
+    }
     @Override public void onDestroyView(){handler.removeCallbacksAndMessages(null);workspacePane=null;workspaceGeneration++;creatingMap=false;status=null;graph=null;super.onDestroyView();}
 }

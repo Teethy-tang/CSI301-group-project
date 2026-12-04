@@ -22,6 +22,7 @@ import edu.xjtlu.csi301.fogmap.logic.publishing.Publication;
 import edu.xjtlu.csi301.fogmap.logic.graph.GraphRules;
 import edu.xjtlu.csi301.fogmap.ui.account.AuthenticatedFragment;
 import edu.xjtlu.csi301.fogmap.ui.graph.GraphView;
+import edu.xjtlu.csi301.fogmap.ui.graph.GraphExploration;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -89,7 +90,7 @@ public final class CommunityFragment extends AuthenticatedFragment {
         pull.setEnabled(false);
         updateToolbar();
         data=app().courses().get(arg("courseId"));boolean mine=getArguments()!=null&&getArguments().getBoolean("mine");
-        if(data==null&&!mine){featureHeader(getString(R.string.community),R.string.style_community_intro,true);section(R.string.choose_course);courseChoices(R.id.community);return;}
+        if(data==null&&!mine){section(R.string.choose_course);courseChoices(R.id.community);return;}
         if (arg("postId") != null) {
             label(R.string.loading);
             app().community().get(token, arg("postId"), post -> {
@@ -259,16 +260,27 @@ public final class CommunityFragment extends AuthenticatedFragment {
                 node.position.x, node.position.y)).toList(), post.payload.edges.stream()
                 .map(edge -> new GraphRules.Link(edge.fromNodeId, edge.toNodeId, edge.type)).toList(), true);
         LinearLayout header = actionRow(R.string.concept_graph_heading);
-        header.addView(toolIcon(R.drawable.ic_learning_fullscreen, R.string.fit_full_map, map::animateFocus));
-        map.explore(id -> post.payload.nodes.stream().filter(node -> node.id.equals(id)).findFirst()
-                .ifPresent(node -> showPublicNode(node, interactive)), null, true);
+        java.util.function.Consumer<String> open = id -> post.payload.nodes.stream()
+                .filter(node -> node.id.equals(id)).findFirst()
+                .ifPresent(node -> showPublicNode(node, interactive));
+        addGraphList(header, map, R.string.graph_items, open);
+        menuIcon(header, R.string.map_actions, menu -> {
+            menuAction(menu, R.string.fit_full_map, map::animateFocus);
+            menuAction(menu, R.string.graph_legend, () -> GraphExploration.showLegend(requireContext()));
+        });
         content.addView(map, new LinearLayout.LayoutParams(-1, dp(230)));
+        graphSelection(map, open);
         map.post(map::focus);
         disclosure(R.string.directory, () -> rows(post.payload.nodes.stream()
                 .map(node -> new Row(node.title, node.explanation, () -> showPublicNode(node, interactive))).toList()));
         if (!post.payload.edges.isEmpty()) {
             Map<String, String> names = new HashMap<>();
             for (var node : post.payload.nodes) names.put(node.id, node.title);
+            map.setOnLinkSelect(link -> post.payload.edges.stream()
+                    .filter(edge -> edge.fromNodeId.equals(link.from()) && edge.toNodeId.equals(link.to())
+                            && edge.type.equals(link.type()))
+                    .findFirst().ifPresent(edge -> GraphExploration.showRelationship(requireContext(),
+                            link, names.get(link.from()), names.get(link.to()), edge.reason)));
             disclosure(R.string.relations, () -> rows(post.payload.edges.stream()
                     .map(edge -> {
                         String title = names.get(edge.fromNodeId) + ("related".equals(edge.type) ? " ↔ " : " → ") + names.get(edge.toNodeId);

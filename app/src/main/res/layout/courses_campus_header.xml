@@ -6,15 +6,15 @@
 
     <ImageView
         android:layout_width="match_parent"
-        android:layout_height="184dp"
+        android:layout_height="@dimen/fogmap_campus_photo_height"
         android:src="@drawable/xjtlu_campus_panorama"
         android:importantForAccessibility="no"
         android:scaleType="centerCrop" />
 
     <View
         android:layout_width="match_parent"
-        android:layout_height="116dp"
-        android:layout_marginTop="68dp"
+        android:layout_height="@dimen/fogmap_campus_fade_height"
+        android:layout_marginTop="@dimen/fogmap_campus_fade_top"
         android:background="@drawable/bg_campus_header_fade" />
 
     <LinearLayout
@@ -22,5 +22,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingTop="124dp" />
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="@dimen/fogmap_campus_copy_top" />
 </FrameLayout>
