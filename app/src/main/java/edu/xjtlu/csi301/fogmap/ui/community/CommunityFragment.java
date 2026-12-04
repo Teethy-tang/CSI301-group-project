@@ -648,16 +648,97 @@ public final class CommunityFragment extends AuthenticatedFragment {
         }
     }
 
-    private void choosePublication(){
-        app().local().run(token,db->{for(LocalRecord row:db.dao().records("publication")){Publication.Request r=Publication.GSON.fromJson(row.payload,Publication.Request.class);if(Objects.equals(arg("documentId"),r.documentId)&&!"confirmed".equals(r.status)&&!"failed".equals(r.status)&&r.expectedRevision==getArguments().getInt("expectedRevision",0))return r;}return null;},pending->{if(!alive())return;if(pending!=null)preview(pending);else selectPublication();},this::showError);
+    private void choosePublication() {
+        String draftId = arg("publicationDraftId");
+        String requestedId = draftId != null ? draftId : arg("updatePostId");
+        String documentId = arg("documentId");
+        int expectedRevision = requireArguments().getInt("expectedRevision", 0);
+        app().local().run(token, db -> {
+            for (LocalRecord row : db.dao().records("publication")) {
+                var request = Publication.GSON.fromJson(row.payload, Publication.Request.class);
+                if (Objects.equals(documentId, request.documentId)
+                        && (requestedId == null || requestedId.equals(request.postId))
+                        && request.expectedRevision == expectedRevision
+                        && !"confirmed".equals(request.status) && !"failed".equals(request.status)) {
+                    return request;
+                }
+            }
+            return null;
+        }, request -> {
+            if (!alive()) return;
+            if (request != null) preview(request);
+            else if (draftId != null) label(R.string.missing_content);
+            else selectPublication(null);
+        }, this::showError);
     }
-    private void selectPublication(){
-        app().local().run(token,db->db.dao().document(arg("documentId")),row->{if(!alive())return;clear();if(row==null){label(R.string.missing_content);return;}PersonalDocument d=app().local().gson.fromJson(row.payload,PersonalDocument.class);heading(getString(R.string.preview));label(R.string.publication_scope);
-            CheckBox overall=new CheckBox(requireContext());overall.setText(R.string.include_overall);overall.setChecked(true);content.addView(overall);Set<String> selected=new HashSet<>();for(PersonalDocument.Node n:d.nodes){CheckBox check=new CheckBox(requireContext());check.setText(n.title);check.setChecked(true);selected.add(n.id);check.setOnCheckedChangeListener((v,value)->{if(value)selected.add(n.id);else selected.remove(n.id);});content.addView(check);}
-            Spinner type=new Spinner(requireContext());type.setAdapter(new ArrayAdapter<>(requireContext(),android.R.layout.simple_spinner_dropdown_item,new String[]{getString(R.string.category_path),getString(R.string.category_explanation),getString(R.string.category_pitfall),getString(R.string.category_resource)}));content.addView(type);
-            button(R.string.preview,()->{try{List<String> lectures=d.linkedNodeIds.stream().map(data::node).filter(Objects::nonNull).map(n->n.lectureId).distinct().collect(Collectors.toList());String id=arg("updatePostId");Publication.Request request=new Publication.Request();request.postId=id==null?UUID.randomUUID().toString():id;request.documentId=d.id;request.expectedRevision=getArguments().getInt("expectedRevision",0);request.snapshot=Publication.snapshot(d,selected,overall.isChecked(),app().session().displayName(),CATEGORIES[type.getSelectedItemPosition()],data.course.datasetKind,lectures,request.postId,request.expectedRevision);app().local().record(token,"publication",request.postId,request,()->{if(alive())preview(request);},this::showError);}catch(Exception e){showError(e);}});
-        },this::showError);
+
+    private void selectPublication(Publication.Request draft) {
+        String documentId = arg("documentId");
+        String updateId = arg("updatePostId");
+        int expectedRevision = draft == null ? requireArguments().getInt("expectedRevision", 0)
+                : draft.expectedRevision;
+        var previous = draft == null ? null : Publication.GSON.fromJson(draft.snapshot, Publication.Post.class);
+        app().local().run(token, db -> db.dao().document(documentId), row -> {
+            if (!alive()) return;
+            clear();
+            if (row == null) { label(R.string.missing_content); return; }
+            var document = app().local().gson.fromJson(row.payload, PersonalDocument.class);
+            heading(getString(R.string.preview));
+            label(R.string.publication_scope);
+
+            var overall = new CheckBox(requireContext());
+            overall.setText(R.string.include_overall);
+            overall.setChecked(previous == null || !previous.payload.overallExplanation.isEmpty());
+            content.addView(overall);
+            Set<String> selected = new HashSet<>();
+            if (previous == null) document.nodes.forEach(node -> selected.add(node.id));
+            else previous.payload.nodes.forEach(node -> selected.add(node.id));
+            for (PersonalDocument.Node node : document.nodes) {
+                var check = new CheckBox(requireContext());
+                check.setText(node.title);
+                check.setChecked(selected.contains(node.id));
+                check.setOnCheckedChangeListener((view, checked) -> {
+                    if (checked) selected.add(node.id);
+                    else selected.remove(node.id);
+                });
+                content.addView(check);
+            }
+
+            var category = new Spinner(requireContext());
+            category.setAdapter(new ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_dropdown_item,
+                    new String[]{getString(R.string.category_path), getString(R.string.category_explanation),
+                            getString(R.string.category_pitfall), getString(R.string.category_resource)}));
+            if (previous != null) category.setSelection(Arrays.asList(CATEGORIES).indexOf(previous.category));
+            content.addView(category);
+            var prepare = button(R.string.preview, () -> {});
+            prepare.setOnClickListener(view -> {
+                prepare.setEnabled(false);
+                try {
+                    var request = new Publication.Request();
+                    request.documentId = document.id;
+                    request.expectedRevision = expectedRevision;
+                    request.postId = draft != null ? draft.postId
+                            : updateId != null ? updateId : UUID.randomUUID().toString();
+                    var lectures = document.linkedNodeIds.stream().map(data::node).filter(Objects::nonNull)
+                            .map(node -> node.lectureId).distinct().toList();
+                    request.snapshot = Publication.snapshot(document, selected, overall.isChecked(),
+                            app().session().displayName(), CATEGORIES[category.getSelectedItemPosition()],
+                            data.course.datasetKind, lectures, request.postId, expectedRevision);
+                    app().local().record(token, "publication", request.postId, request, () -> {
+                        if (alive()) preview(request);
+                    }, error -> {
+                        if (!alive()) return;
+                        prepare.setEnabled(true);
+                        showError(error);
+                    });
+                } catch (IllegalArgumentException error) {
+                    prepare.setEnabled(true);
+                    showError(error);
+                }
+            });
+        }, this::showError);
     }
+
     private void preview(Publication.Request request) {
         clear();
         Publication.Post post = Publication.GSON.fromJson(request.snapshot, Publication.Post.class);
@@ -667,10 +748,9 @@ public final class CommunityFragment extends AuthenticatedFragment {
         renderPostContent(post, false);
         if ("prepared".equals(request.status)) {
             button(R.string.publish, () -> persistAndSend(request));
-            button(R.string.edit_publication_selection, () -> app().local().run(token, db -> {
-                db.dao().deleteRecord("publication", request.postId);
-                return true;
-            }, done -> { if (alive()) selectPublication(); }, this::showError));
+            button(R.string.edit_publication_selection, () -> {
+                if (!sending && "prepared".equals(request.status)) selectPublication(request);
+            });
         } else {
             label(R.string.publication_pending);
             button(R.string.refresh, () -> recheck(request));
@@ -688,6 +768,12 @@ public final class CommunityFragment extends AuthenticatedFragment {
         saveRequest(request);
         if (!alive()) return;
         clear();
+        if (listing) {
+            renderAccount();
+            message(R.string.publication_confirmed);
+            return;
+        }
+        comments = null;
         label(R.string.publication_confirmed);
         var post = Publication.GSON.fromJson(request.snapshot, Publication.Post.class);
         if ("published".equals(post.publicationStatus) && "visible".equals(post.moderationStatus)) {
@@ -699,8 +785,9 @@ public final class CommunityFragment extends AuthenticatedFragment {
         }
     }
     private void pendingRequests() {
+        var currentList = posts;
         app().local().run(token, db -> db.dao().records("publication"), records -> {
-            if (!alive()) return;
+            if (!alive() || posts != currentList) return;
             for (LocalRecord record : records) {
                 var draft = Publication.GSON.fromJson(record.payload, Publication.Request.class);
                 if ("confirmed".equals(draft.status)) continue;
@@ -710,6 +797,7 @@ public final class CommunityFragment extends AuthenticatedFragment {
                     button(getString(R.string.review_unpublished_note, snapshot.title), () -> {
                         Bundle args = scope(snapshot.courseId, null, null);
                         args.putString("documentId", draft.documentId);
+                        args.putString("publicationDraftId", draft.postId);
                         args.putInt("expectedRevision", draft.expectedRevision);
                         go(R.id.community, args);
                     });

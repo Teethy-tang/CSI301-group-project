@@ -14,6 +14,7 @@ import static androidx.test.espresso.action.ViewActions.*;
 import static androidx.test.espresso.matcher.RootMatchers.isDialog;
 import static androidx.test.espresso.matcher.ViewMatchers.*;
 import static org.hamcrest.Matchers.allOf;
+import static org.hamcrest.Matchers.not;
 import androidx.test.platform.app.InstrumentationRegistry;
 import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.auth.*;
@@ -24,7 +25,9 @@ import java.util.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicBoolean;
 import edu.xjtlu.csi301.fogmap.data.remote.AccountSession;
+import edu.xjtlu.csi301.fogmap.data.local.LocalRecord;
 import edu.xjtlu.csi301.fogmap.data.model.PersonalDocument;
+import edu.xjtlu.csi301.fogmap.data.model.ScheduleData.LearningState;
 import edu.xjtlu.csi301.fogmap.logic.publishing.Publication;
 
 @RunWith(AndroidJUnit4.class)
@@ -267,6 +270,40 @@ public class EmulatorAccountTest {
             awaitText(note);
             assertTrue(local(account, db -> db.dao().records("publication")).isEmpty());
             assertTrue(local(account, db -> db.dao().documents("can201")).isEmpty());
+
+            local(account, db -> {
+                var dao = db.dao();
+                var saved = app.local().gson.fromJson(dao.record("learningState", conceptId).payload, LearningState.class);
+                saved.status = "stuck";
+                saved.bookmarked = true;
+                dao.putRecord(new LocalRecord("learningState", conceptId, app.local().gson.toJson(saved)));
+                var ordinary = new LearningState();
+                ordinary.ownerUid = account.uid();
+                ordinary.targetId = conceptId + "-cache";
+                ordinary.courseVersionId = saved.courseVersionId;
+                ordinary.bookmarked = true;
+                dao.putRecord(new LocalRecord("learningState", ordinary.targetId, app.local().gson.toJson(ordinary)));
+                dao.putRecord(new LocalRecord("bookmark", "old-post", "{}"));
+                return true;
+            });
+            activity.onActivity(screen -> screen.navigate(R.id.settings, new Bundle()));
+            onView(withText(R.string.clear_feature)).perform(scrollTo(), click());
+            onView(withText(R.string.clear_marks)).inRoot(isDialog()).perform(click());
+            onView(withText(R.string.clear_marks_body)).inRoot(isDialog())
+                    .check(androidx.test.espresso.assertion.ViewAssertions.matches(isDisplayed()));
+            onView(withId(android.R.id.button1)).inRoot(isDialog()).perform(click());
+            local(account, db -> {
+                var dao = db.dao();
+                assertNull(dao.record("learningState", conceptId + "-cache"));
+                assertNull(dao.record("bookmark", "old-post"));
+                var saved = app.local().gson.fromJson(dao.record("learningState", conceptId).payload, LearningState.class);
+                assertEquals(note, saved.annotation);
+                assertEquals("none", saved.status);
+                assertFalse(saved.bookmarked);
+                return true;
+            });
+            androidx.test.espresso.Espresso.pressBack();
+            awaitText(note);
             onView(withContentDescription(R.string.edit_annotation)).perform(scrollTo(), click());
             waitForInDialog(allOf(withId(R.id.concept_note_input), isEnabled()));
             onView(withId(R.id.concept_note_input)).inRoot(isDialog())
@@ -297,6 +334,115 @@ public class EmulatorAccountTest {
             InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> app.session().signOut());
             session(null);
         }
+    }
+
+    @Test public void restoredUpdateKeepsItsPostIdAndConfirmationKeepsSharedNotesUsable() throws Exception {
+        String suffix = UUID.randomUUID().toString();
+        var account = createLearner("update-" + suffix + "@example.invalid", suffix + "Aa9!");
+        String title = "Saved update " + suffix.substring(0, 8);
+        var document = new PersonalDocument();
+        document.ownerUid = account.uid();
+        document.courseId = "can201";
+        document.courseVersionId = "can201-2025-26-s1";
+        document.title = title;
+        document.overallExplanation = "Explanation to exclude from the next revision";
+        var node = new PersonalDocument.Node();
+        node.title = "A selected concept";
+        document.nodes.add(node);
+        CompletableFuture<PersonalDocument> saved = new CompletableFuture<>();
+        app.local().save(account, document, saved::complete, saved::completeExceptionally);
+        var original = saved.get(15, TimeUnit.SECONDS);
+
+        try (var activity = ActivityScenario.launch(MainActivity.class)) {
+            var request = new Publication.Request();
+            request.documentId = original.id;
+            request.postId = UUID.randomUUID().toString();
+            request.snapshot = Publication.snapshot(original, Set.of(node.id), true, "Test author",
+                    "explanation", "reference", List.of(), request.postId, 0);
+            CompletableFuture<String> published = new CompletableFuture<>();
+            app.community().publish(account, request, published::complete, published::completeExceptionally);
+            assertEquals("confirmed", published.get(20, TimeUnit.SECONDS));
+            request.status = "confirmed";
+            local(account, db -> {
+                db.dao().putRecord(new LocalRecord("publication", request.postId, Publication.GSON.toJson(request)));
+                return true;
+            });
+
+            awaitText("CAN201");
+            activity.onActivity(screen -> {
+                Bundle args = new Bundle();
+                args.putString("courseId", original.courseId);
+                args.putString("postId", request.postId);
+                screen.navigate(R.id.community, args);
+            });
+            awaitText(title);
+            onView(withContentDescription(R.string.shared_note_actions)).perform(scrollTo(), click());
+            onView(withText(R.string.update_post)).perform(click());
+            awaitText(app.getString(R.string.publication_scope));
+            onView(withText(R.string.include_overall)).perform(scrollTo(), click());
+            onView(allOf(withText(R.string.preview), isAssignableFrom(android.widget.Button.class)))
+                    .perform(scrollTo(), click());
+            awaitText(app.getString(R.string.public_notice));
+
+            openMySharedNotes(activity);
+            String review = app.getString(R.string.review_unpublished_note, title);
+            awaitText(review);
+            onView(withText(review)).perform(scrollTo(), click());
+            awaitText(app.getString(R.string.public_notice));
+            onView(withText(R.string.edit_publication_selection)).perform(scrollTo(), click());
+            awaitText(app.getString(R.string.publication_scope));
+            onView(withText(R.string.include_overall))
+                    .check(androidx.test.espresso.assertion.ViewAssertions.matches(isNotChecked()));
+            onView(allOf(withText(node.title), isAssignableFrom(android.widget.CheckBox.class)))
+                    .check(androidx.test.espresso.assertion.ViewAssertions.matches(isChecked()));
+            onView(allOf(withText(R.string.preview), isAssignableFrom(android.widget.Button.class)))
+                    .perform(scrollTo(), click());
+            awaitText(app.getString(R.string.public_notice));
+            onView(withText(R.string.publish)).perform(scrollTo(), click());
+            awaitText(app.getString(R.string.publication_confirmed));
+
+            CompletableFuture<Publication.Post> uploaded = new CompletableFuture<>();
+            app.community().get(account, request.postId, uploaded::complete, uploaded::completeExceptionally);
+            var current = uploaded.get(20, TimeUnit.SECONDS);
+            assertEquals(2, current.revision);
+            assertEquals("", current.payload.overallExplanation);
+            assertEquals(1, current.payload.nodes.size());
+            local(account, db -> {
+                var records = db.dao().records("publication");
+                assertEquals(1, records.size());
+                var confirmed = Publication.GSON.fromJson(records.get(0).payload, Publication.Request.class);
+                assertEquals(request.postId, confirmed.postId);
+                assertEquals(original.id, confirmed.documentId);
+                confirmed.status = "unknown";
+                db.dao().putRecord(new LocalRecord("publication", confirmed.postId, Publication.GSON.toJson(confirmed)));
+                return true;
+            });
+
+            openMySharedNotes(activity);
+            String recheck = app.getString(R.string.recheck_submitted_note, title);
+            awaitText(recheck);
+            onView(withText(recheck)).perform(scrollTo(), click());
+            awaitMatch(allOf(isRoot(), hasDescendant(withText(title)), not(hasDescendant(withText(recheck)))));
+            onView(withContentDescription(R.string.refresh)).perform(click());
+            awaitText(title);
+            local(account, db -> {
+                var checked = db.dao().record("publication", request.postId);
+                assertEquals("confirmed", Publication.GSON.fromJson(checked.payload, Publication.Request.class).status);
+                return true;
+            });
+        } finally {
+            InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> app.session().signOut());
+            session(null);
+        }
+    }
+
+    private void openMySharedNotes(ActivityScenario<MainActivity> activity) {
+        activity.onActivity(screen -> {
+            Bundle args = new Bundle();
+            args.putString("courseId", "can201");
+            args.putBoolean("mine", true);
+            screen.navigate(R.id.community, args);
+        });
     }
 
     private void shareOpenMap() {
